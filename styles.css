@@ -575,3 +575,106 @@
     animation: none;
   }
 }
+
+/* =================================
+   STUDYSPACE — STREAK AWAKENING
+================================= */
+
+.streak-panel {
+  --awakening-glow: 0;
+  --awakening-color: 255, 107, 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* Cracked dormant surface */
+.streak-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background:
+    linear-gradient(115deg, transparent 48%, #777 49%, transparent 50%),
+    linear-gradient(35deg, transparent 47%, #555 48%, transparent 49%),
+    linear-gradient(160deg, transparent 48%, #666 49%, transparent 50%),
+    linear-gradient(75deg, transparent 48%, #555 49%, transparent 50%);
+  background-size: 95px 75px, 120px 90px, 145px 110px, 110px 130px;
+  mask-image: linear-gradient(135deg, black, transparent 95%);
+  transition: opacity 0.8s ease;
+}
+
+/* Dormant — no completed topics */
+.streak-panel.awakening-0 {
+  --awakening-glow: 0;
+  background:
+    radial-gradient(circle at 80% 25%, #343432, transparent 48%),
+    linear-gradient(135deg, #20211f, #111311);
+  border-color: rgba(160, 160, 150, 0.18);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.35);
+}
+
+.streak-panel.awakening-0 .streak-flame {
+  filter: grayscale(1);
+  opacity: 0.35;
+  animation: none;
+}
+
+/* First spark */
+.streak-panel.awakening-1 {
+  --awakening-glow: 0.25;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 107, 0, 0.13), transparent 48%),
+    linear-gradient(135deg, #24221e, #111311);
+  border-color: rgba(255, 130, 40, 0.25);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.08);
+}
+
+/* Growing light */
+.streak-panel.awakening-2 {
+  --awakening-glow: 0.6;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 107, 0, 0.28), transparent 52%),
+    linear-gradient(135deg, #30231b, #141411);
+  border-color: rgba(255, 145, 40, 0.45);
+  box-shadow: 0 0 28px rgba(255, 107, 0, 0.16);
+}
+
+/* Fully awakened */
+.streak-panel.awakening-3 {
+  --awakening-glow: 1;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 180, 50, 0.38), transparent 55%),
+    linear-gradient(135deg, #402416, #17130f);
+  border-color: rgba(255, 180, 65, 0.65);
+  box-shadow:
+    0 0 35px rgba(255, 107, 0, 0.25),
+    inset 0 0 30px rgba(255, 107, 0, 0.08);
+}
+
+.streak-panel.awakening-1 .streak-flame,
+.streak-panel.awakening-2 .streak-flame,
+.streak-panel.awakening-3 .streak-flame {
+  filter: none;
+  opacity: 1;
+  animation: streakFlameFloat 2.4s ease-in-out infinite;
+}
+
+.streak-panel.awakening-2::after {
+  opacity: 0.5;
+}
+
+.streak-panel.awakening-3::after {
+  opacity: 0.75;
+  filter: sepia(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-panel,
+  .streak-panel::after {
+    transition: none;
+  }
+}
