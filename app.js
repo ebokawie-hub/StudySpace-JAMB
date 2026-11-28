@@ -90,7 +90,35 @@ window.addEventListener("online", async () => {
   await loadStudentCloudProgress(cloudUser);
 });
 
-function loadState(){try{state={...state,...JSON.parse(localStorage.getItem("studyspace-jamb-2027")||"{}")}}catch(e){};state.progress||={};state.tasks||=[];state.notes||=[];state.quizHistory||=[];if(!Array.isArray(state.selectedSubjects))state.selectedSubjects=["Use of English","Mathematics","Physics","Chemistry"]}
+
+function loadState() {
+  try {
+    state = {
+      ...state,
+      ...JSON.parse(
+        localStorage.getItem("studyspace-jamb-2027") || "{}"
+      )
+    };
+  } catch (e) {}
+
+  state.progress ||= {};
+  state.tasks ||= [];
+  state.notes ||= [];
+  state.quizHistory ||= [];
+
+  if (!Array.isArray(state.selectedSubjects)) {
+    state.selectedSubjects = [
+      "Use of English",
+      "Mathematics",
+      "Physics",
+      "Chemistry"
+    ];
+  }
+
+  // Daily study activity
+  state.studyActivity ||= {};
+  state.dailyGoal ||= 3;
+}
 
 function allTopics() {
   const subjects = state.selectedSubjects || [];
@@ -110,6 +138,18 @@ function completed() {
       state.progress[name + "|" + topic.topic] === "Completed"
     ).length;
   }, 0);
+}
+
+function recordStudyActivity(topicKey) {
+  const today = new Date().toLocaleDateString("en-CA");
+
+  state.studyActivity ||= {};
+
+  state.studyActivity[today] ||= [];
+
+  if (!state.studyActivity[today].includes(topicKey)) {
+    state.studyActivity[today].push(topicKey);
+  }
 }
 
 function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
@@ -155,8 +195,24 @@ function renderTopics(){if(!$("#topicResults"))return;let subj=$("#subjectFilter
 Object.entries(syllabus).filter(([n])=>subj==="all"||subj===n).forEach(([n,arr])=>{let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><input type="checkbox" data-topic="${esc(key)}" ${status==="Completed"?"checked":""} aria-label="Mark ${esc(x.topic)} complete"><div><h4>${esc(x.topic)}</h4><p>${esc(x.detail)}</p></div><select class="status-select field" data-status="${esc(key)}" style="min-width:125px;padding:7px"><option ${status==="Not started"?"selected":""}>Not started</option><option ${status==="In progress"?"selected":""}>In progress</option><option ${status==="Completed"?"selected":""}>Completed</option></select></div>`}).join("")}</div>`});let remote=selectedSubjects().filter(n=>(syllabus[n]||[]).length===0&&(subj==="all"||subj===n));
  if(remote.length)html+=remote.map(n=>`<div class="panel official-syllabus"><h3>${esc(n)}</h3><p class="muted">The in-app topic checklist for ${esc(n)} has not been added yet. This subject will appear here when its syllabus content is included in a future update.</p></div>`).join("");
  $("#topicResults").innerHTML=html||'<div class="empty">No matching topics. Try another search or filter.</div>';
-$$("[data-topic]").forEach(el=>el.onchange=()=>{let k=el.dataset.topic;state.progress[k]=el.checked?"Completed":"Not started";save();renderTopics()});$$("[data-status]").forEach(el=>el.onchange=()=>{state.progress[el.dataset.status]=el.value;save();renderTopics()})
-}
+
+
+$$("[data-topic]").forEach(el=>el.onchange=()=>{
+  let k=el.dataset.topic;
+
+  state.progress[k] = el.checked
+    ? "Completed"
+    : "Not started";
+
+  if (el.checked) {
+    recordStudyActivity(k);
+  }
+
+  save();
+  renderTopics();
+});
+
+
 function plannerView(){$("#view").innerHTML=`<div class="section-head"><div><h2>Build a realistic study routine</h2><p class="muted">Add study goals and tick them off when finished.</p></div></div><form id="taskForm" class="panel planner-form"><input class="field" name="title" placeholder="What will you study?" required><select class="field" name="subject">${subjectSelectOptions()}<option>General revision</option></select><input class="field" type="date" name="date"><input class="field" type="time" name="time"><textarea class="field" name="detail" placeholder="Optional: chapter, target or reminder"></textarea><button class="btn">＋ Add study task</button></form><div class="section-head"><h2>Your study tasks</h2><span class="pill">${state.tasks.filter(t=>!t.done).length} remaining</span></div><div>${state.tasks.length?state.tasks.map((t,i)=>`<div class="task-card ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><div class="task-text"><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${esc(t.date||"No date")} ${esc(t.time||"")} ${t.detail?" · "+esc(t.detail):""}</small></div><button class="btn ghost" data-delete-task="${i}">Remove</button></div>`).join(""):'<div class="empty panel">Your planner is empty. Add your first study task above.</div>'}</div>`;
 $("#taskForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);state.tasks.push({title:d.get("title"),subject:d.get("subject"),date:d.get("date"),time:d.get("time"),detail:d.get("detail"),done:false});save();plannerView();toast("Study task added")};$$("[data-task]").forEach(el=>el.onchange=()=>{state.tasks[+el.dataset.task].done=el.checked;save();plannerView()});$$("[data-delete-task]").forEach(el=>el.onclick=()=>{state.tasks.splice(+el.dataset.deleteTask,1);save();plannerView()})}
 function notesView(){$("#view").innerHTML=`<div class="section-head"><div><h2>Your personal notes</h2><p class="muted">Keep formulas, definitions, tricky concepts and revision reminders.</p></div></div><form id="noteForm" class="panel note-form"><input class="field" name="title" placeholder="Note title" required><select class="field" name="subject">${subjectSelectOptions()}<option>General</option></select><textarea class="field" name="body" placeholder="Write your notes here…" required></textarea><button class="btn">＋ Save note</button></form><div class="grid note-grid">${state.notes.map((n,i)=>`<article class="note-card"><h4>${esc(n.title)}</h4><span class="pill">${esc(n.subject)}</span><p>${esc(n.body)}</p><small>${esc(n.date)}</small><div style="text-align:right"><button class="btn ghost" data-delete-note="${i}">Delete</button></div></article>`).join("")||'<div class="empty panel">No notes yet. Your saved notes will be available offline on this device.</div>'}</div>`;
