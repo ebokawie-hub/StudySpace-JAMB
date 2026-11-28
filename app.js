@@ -91,8 +91,27 @@ window.addEventListener("online", async () => {
 });
 
 function loadState(){try{state={...state,...JSON.parse(localStorage.getItem("studyspace-jamb-2027")||"{}")}}catch(e){};state.progress||={};state.tasks||=[];state.notes||=[];state.quizHistory||=[];if(!Array.isArray(state.selectedSubjects))state.selectedSubjects=["Use of English","Mathematics","Physics","Chemistry"]}
-function allTopics(){return Object.values(syllabus).reduce((a,b)=>a+b.length,0)}
-function completed(){return Object.values(state.progress).filter(x=>x==="Completed").length}
+
+function allTopics() {
+  const subjects = state.selectedSubjects || [];
+
+  return subjects.reduce((total, name) => {
+    return total + (syllabus[name] || []).length;
+  }, 0);
+}
+
+function completed() {
+  const subjects = state.selectedSubjects || [];
+
+  return subjects.reduce((total, name) => {
+    const topics = syllabus[name] || [];
+
+    return total + topics.filter(topic =>
+      state.progress[name + "|" + topic.topic] === "Completed"
+    ).length;
+  }, 0);
+}
+
 function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
