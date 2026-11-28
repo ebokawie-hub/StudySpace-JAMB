@@ -1,5 +1,5 @@
 
-const CACHE = "studyspace-jamb-v7";
+const CACHE = "studyspace-jamb-v8";
 const FILES = [
   "./",
   "./index.html",
