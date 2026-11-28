@@ -150,6 +150,7 @@ function recordStudyActivity(topicKey) {
   if (!state.studyActivity[today].includes(topicKey)) {
     state.studyActivity[today].push(topicKey);
   }
+ checkFireSprintGoal();
 }
 
 function getStudyStreak() {
@@ -192,6 +193,66 @@ function getTodayCompletedTopics() {
   return (state.studyActivity?.[today] || []).length;
 }
 
+function showFireSprint() {
+  const streak = getStudyStreak();
+
+  const overlay = document.createElement("div");
+  overlay.className = "fire-sprint-overlay";
+
+  overlay.innerHTML = `
+    <div class="fire-sprint-burst">
+      <span class="fire-sprint-core"></span>
+      <span class="fire-sprint-ember ember-one"></span>
+      <span class="fire-sprint-ember ember-two"></span>
+      <span class="fire-sprint-ember ember-three"></span>
+      <span class="fire-sprint-ember ember-four"></span>
+    </div>
+
+    <div class="fire-sprint-message">
+      <p>DAILY GOAL COMPLETE</p>
+      <strong>${streak}</strong>
+      <span>DAY STREAK 🔥</span>
+      <p>You're building something amazing!</p>
+    </div>
+
+    <small>Tap anywhere to skip</small>
+  `;
+
+  document.body.appendChild(overlay);
+
+  if (navigator.vibrate) {
+    navigator.vibrate(80);
+  }
+
+  let timer;
+
+  function finish() {
+    if (overlay.classList.contains("is-leaving")) return;
+
+    overlay.classList.add("is-leaving");
+    clearTimeout(timer);
+
+    setTimeout(() => overlay.remove(), 500);
+  }
+
+  overlay.addEventListener("click", finish);
+
+  timer = setTimeout(finish, 4000);
+}
+
+function checkFireSprintGoal() {
+  const today = new Date().toLocaleDateString("en-CA");
+  const goal = Math.max(1, Number(state.dailyGoal) || 3);
+  const count = getTodayCompletedTopics();
+
+  state.fireSprintShown ||= {};
+
+  if (count >= goal && !state.fireSprintShown[today]) {
+    state.fireSprintShown[today] = true;
+    showFireSprint();
+  }
+}
+
 function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
@@ -199,7 +260,16 @@ function setView(v){view=v;document.querySelector(".sidebar").classList.remove("
 
 function render(){const names={overview:"Good study day!",subjects:"Choose your UTME subjects",syllabus:"Your syllabus tracker",planner:"Your study planner",notes:"Your study notes",cbt:"CBT practice"};$("#pageTitle").textContent=names[view];({overview:overview,subjects:subjectsView,syllabus:syllabusView,planner:plannerView,notes:notesView,cbt:cbtView}[view])()}
 function overview(){
-let total=allTopics(),done=completed(),pct=total?Math.round(done/total*100):0;
+
+let total = allTopics();
+let done = completed();
+let pct = total ? Math.round(done / total * 100) : 0;
+
+let streak = getStudyStreak();
+let todayCount = getTodayCompletedTopics();
+let goal = state.dailyGoal || 3;
+let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
+
 $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="section-head"><h2>Your four subjects</h2><button class="btn secondary" data-go="subjects">Change subjects</button></div><div class="grid subject-grid">${selectedSubjects().map(n=>{let s=subjectStats(n),c=subjectColour(n);return `<article class="subject-card" data-subject="${esc(n)}"><div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div><h3>${esc(n)}</h3><p>${s.total?s.done+" of "+s.total+" topics completed":"Syllabus not added yet"}</p><div class="bar"><i style="width:${s.pct}%;background:${c[1]}"></i></div><div class="subject-foot"><span>${s.total?s.pct+"% complete":"Not added yet"}</span><span>Open →</span></div></article>`}).join("")}</div>
