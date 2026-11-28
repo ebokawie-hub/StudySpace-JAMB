@@ -1,5 +1,40 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let syllabus={}, state={progress:{},tasks:[],notes:[],quizHistory:[]}, view="overview", quiz=null;
+// STUDENT DATA STORAGE MANAGER
+
+const STORAGE_PREFIX = "studyspace-jamb-2027";
+const GUEST_STORAGE_KEY = `${STORAGE_PREFIX}:guest`;
+const ACTIVE_USER_KEY = `${STORAGE_PREFIX}:active-user`;
+
+function getStudentStorageKey(userId = null) {
+  return userId
+    ? `${STORAGE_PREFIX}:user:${userId}`
+    : GUEST_STORAGE_KEY;
+}
+
+function saveStudentBackup(data, label = "safety") {
+  const backupKey =
+    `${STORAGE_PREFIX}:backup:${label}:${Date.now()}`;
+
+  localStorage.setItem(backupKey, JSON.stringify(data));
+}
+
+function readStudentStorage(userId = null) {
+  const key = getStudentStorageKey(userId);
+
+  try {
+    return JSON.parse(localStorage.getItem(key) || "{}");
+  } catch (error) {
+    console.error("Student storage read failed:", error);
+    return {};
+  }
+}
+
+function writeStudentStorage(data, userId = null) {
+  const key = getStudentStorageKey(userId);
+
+  localStorage.setItem(key, JSON.stringify(data));
+}
 const colors={"Mathematics":["#eeeaff","#6558d3","∑"],"Physics":["#e5f4ff","#338bd0","ϕ"],"Chemistry":["#fff0e2","#d68a32","⚗"], "Use of English":["#ffeaf2","#d65d91","Aa"],
 "Biology":["#e8f7ed","#24965b","B"],"Agriculture":["#edf7e8","#5c9b42","Ag"],
 "Government":["#e9efff","#5474c9","G"],"Economics":["#fff4df","#c18a2b","₦"],
@@ -36,21 +71,27 @@ let cloudUser = null;
 let cloudSaveTimer = null;
 
 
-function save(){
-  localStorage.setItem("studyspace-jamb-2027", JSON.stringify(state));
+function save() {
+  const userId = cloudUser?.id || null;
+  const savedData = JSON.parse(JSON.stringify(state));
+
+  // Save to this student's separate local storage
+  writeStudentStorage(savedData, userId);
+
   $("#saveState").textContent = "● Saved locally";
 
-  if (!cloudUser || !supabaseClient) return;
+  if (!userId || !supabaseClient) return;
 
   clearTimeout(cloudSaveTimer);
 
   cloudSaveTimer = setTimeout(async () => {
-    const savedData = JSON.parse(JSON.stringify(state));
-    const userId = cloudUser.id;
-
     async function uploadProgress(attempt = 1) {
+      // Prevent saving to the wrong account
+      if (!cloudUser || cloudUser.id !== userId) return;
+
       if (!navigator.onLine) {
-        $("#saveState").textContent = "● Saved locally — waiting for internet";
+        $("#saveState").textContent =
+          "● Saved locally — waiting for internet";
         return;
       }
 
@@ -93,13 +134,28 @@ window.addEventListener("online", async () => {
 
 function loadState() {
   try {
+    const legacyKey = "studyspace-jamb-2027";
+
+    // Preserve existing progress in Guest storage
+    // only if Guest storage does not already exist.
+    if (localStorage.getItem(GUEST_STORAGE_KEY) === null) {
+      const oldData = localStorage.getItem(legacyKey);
+
+      if (oldData !== null) {
+        JSON.parse(oldData); // Validate before copying
+        localStorage.setItem(GUEST_STORAGE_KEY, oldData);
+      }
+    }
+
+    // Load Guest progress
     state = {
       ...state,
-      ...JSON.parse(
-        localStorage.getItem("studyspace-jamb-2027") || "{}"
-      )
+      ...readStudentStorage()
     };
-  } catch (e) {}
+
+  } catch (error) {
+    console.error("Local progress migration failed:", error);
+  }
 
   state.progress ||= {};
   state.tasks ||= [];
@@ -115,11 +171,10 @@ function loadState() {
     ];
   }
 
-  // Daily study activity
   state.studyActivity ||= {};
   state.dailyGoal ||= 3;
 }
-
+ 
 function allTopics() {
   const subjects = state.selectedSubjects || [];
 
@@ -512,14 +567,16 @@ async function loginStudent() {
   const password = $("#accountPassword").value;
 
   if (!email || !password) {
-    $("#accountMessage").textContent = "Enter your email and password.";
+    $("#accountMessage").textContent =
+      "Enter your email and password.";
     return;
   }
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
   if (error) {
     $("#accountMessage").textContent = error.message;
@@ -527,12 +584,18 @@ async function loginStudent() {
   }
 
   cloudUser = data.user;
+
+  $("#accountMessage").textContent =
+    "Loading your personal StudySpace data...";
+
+  await loadStudentCloudProgress(cloudUser);
+
   $("#accountPanel").classList.remove("active");
   $("#accountBtn").textContent = "Account";
 
-  $("#accountMessage").textContent = "Signed in successfully!";
-}
-
+  $("#accountMessage").textContent =
+    "Signed in successfully!";
+} 
 async function loginWithGoogle() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
@@ -587,10 +650,16 @@ async function restoreStudentSession() {
 async function loadStudentCloudProgress(user) {
   if (!user || !supabaseClient) return;
 
+  const userId = user.id;
+
+  // Read only this account's local storage
+  const accountState = readStudentStorage(userId);
+
+  // Retrieve only this account's cloud record
   const { data, error } = await supabaseClient
     .from("student_progress")
     .select("data")
-    .eq("user_id", user.id)
+    .eq("user_id", userId)
     .maybeSingle();
 
   if (error) {
@@ -598,80 +667,48 @@ async function loadStudentCloudProgress(user) {
     return;
   }
 
-if (!data) {
-  console.log("No cloud record yet. Preparing to upload local progress.");
-}
-
-  const localState = JSON.parse(
-    localStorage.getItem("studyspace-jamb-2027") || "{}"
-  );
-
   const cloudState = data?.data || {};
 
-  // Merge topic progress from both devices
-  const mergedProgress = {
-    ...(cloudState.progress || {}),
-    ...(localState.progress || {})
-  };
+  // Never automatically mix Guest data into an account
+  if (Object.keys(accountState).length > 0) {
+    state = { ...state, ...accountState };
+  } else if (Object.keys(cloudState).length > 0) {
+    state = { ...state, ...cloudState };
 
-  for (const key of Object.keys(mergedProgress)) {
-    if (
-      cloudState.progress?.[key] === "Completed" ||
-      localState.progress?.[key] === "Completed"
-    ) {
-      mergedProgress[key] = "Completed";
-    }
+    // Cache this account's own cloud data locally
+    writeStudentStorage(state, userId);
+  } else {
+    // A new account starts with fresh progress
+    state = {
+      progress: {},
+      tasks: [],
+      notes: [],
+      quizHistory: [],
+      selectedSubjects: [
+        "Use of English",
+        "Mathematics",
+        "Physics",
+        "Chemistry"
+      ],
+      studyActivity: {},
+      dailyGoal: 3
+    };
+
+    writeStudentStorage(state, userId);
   }
 
-  // Combine arrays without removing existing entries
-  function mergeArrays(local, cloud) {
-    const combined = [...(cloud || []), ...(local || [])];
-
-    return combined.filter((item, index, array) =>
-      array.findIndex(other =>
-        JSON.stringify(other) === JSON.stringify(item)
-      ) === index
-    );
-  }
-
-  // Build the merged student record
-  state = {
-    ...cloudState,
-    ...localState,
-
-    progress: mergedProgress,
-
-    tasks: mergeArrays(
-      localState.tasks,
-      cloudState.tasks
-    ),
-
-    notes: mergeArrays(
-      localState.notes,
-      cloudState.notes
-    ),
-
-    quizHistory: mergeArrays(
-      localState.quizHistory,
-      cloudState.quizHistory
-    )
-  };
-
-  // Save the merged record locally
-  localStorage.setItem(
-    "studyspace-jamb-2027",
-    JSON.stringify(state)
-  );
-
-  // Upload the merged record back to the cloud
-  save();
+  state.progress ||= {};
+  state.tasks ||= [];
+  state.notes ||= [];
+  state.quizHistory ||= [];
+  state.studyActivity ||= {};
+  state.dailyGoal ||= 3;
 
   render();
 
-  console.log("Cloud and local progress merged successfully!");
+  console.log("Account-specific progress loaded.");
 }
-
-
+ 
 // DISPLAY STUDENT PROFILE
 
 function openStudentProfile() {
@@ -738,18 +775,9 @@ $("#editProfileBtn").addEventListener("click", async () => {
 $("#profileCloseBtn").addEventListener("click", () => {
   $("#profilePanel").classList.remove("active");
 });
-
 $("#signOutBtn").addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    $("#profileSync").textContent = error.message;
-    return;
-  }
-
-  cloudUser = null;
-  $("#profilePanel").classList.remove("active");
-  $("#accountBtn").textContent = "Sign in";
+  $("#profileSync").textContent =
+    "Sign-out protection is being prepared.";
 });
 
 (async () => {
