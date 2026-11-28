@@ -275,6 +275,10 @@ let streakMessage =
   streak <= 3 ? "You're building a habit! 💪" :
   streak <= 6 ? "Your consistency is catching fire! 🔥" :
   "You're unstoppable. Keep that streak alive! 🚀";
+ let awakeningStage =
+  todayCount >= goal ? 3 :
+  todayCount >= Math.ceil(goal * 0.66) ? 2 :
+  todayCount > 0 ? 1 : 0;
 $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="grid two-col streak-goal-grid">
