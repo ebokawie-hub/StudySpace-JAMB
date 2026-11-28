@@ -212,6 +212,20 @@ $$("[data-topic]").forEach(el=>el.onchange=()=>{
   renderTopics();
 });
 
+$$("[data-status]").forEach(el => {
+  el.onchange = () => {
+    const key = el.dataset.status;
+
+    state.progress[key] = el.value;
+
+    if (el.value === "Completed") {
+      recordStudyActivity(key);
+    }
+
+    save();
+    renderTopics();
+  };
+});
 
 function plannerView(){$("#view").innerHTML=`<div class="section-head"><div><h2>Build a realistic study routine</h2><p class="muted">Add study goals and tick them off when finished.</p></div></div><form id="taskForm" class="panel planner-form"><input class="field" name="title" placeholder="What will you study?" required><select class="field" name="subject">${subjectSelectOptions()}<option>General revision</option></select><input class="field" type="date" name="date"><input class="field" type="time" name="time"><textarea class="field" name="detail" placeholder="Optional: chapter, target or reminder"></textarea><button class="btn">＋ Add study task</button></form><div class="section-head"><h2>Your study tasks</h2><span class="pill">${state.tasks.filter(t=>!t.done).length} remaining</span></div><div>${state.tasks.length?state.tasks.map((t,i)=>`<div class="task-card ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><div class="task-text"><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${esc(t.date||"No date")} ${esc(t.time||"")} ${t.detail?" · "+esc(t.detail):""}</small></div><button class="btn ghost" data-delete-task="${i}">Remove</button></div>`).join(""):'<div class="empty panel">Your planner is empty. Add your first study task above.</div>'}</div>`;
 $("#taskForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);state.tasks.push({title:d.get("title"),subject:d.get("subject"),date:d.get("date"),time:d.get("time"),detail:d.get("detail"),done:false});save();plannerView();toast("Study task added")};$$("[data-task]").forEach(el=>el.onchange=()=>{state.tasks[+el.dataset.task].done=el.checked;save();plannerView()});$$("[data-delete-task]").forEach(el=>el.onclick=()=>{state.tasks.splice(+el.dataset.deleteTask,1);save();plannerView()})}
