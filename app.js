@@ -269,7 +269,12 @@ let streak = getStudyStreak();
 let todayCount = getTodayCompletedTopics();
 let goal = state.dailyGoal || 3;
 let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
-
+let streakMessage =
+  streak === 0 ? "Your journey starts today. 🌱" :
+  streak === 1 ? "A great start. Keep the momentum!" :
+  streak <= 3 ? "You're building a habit! 💪" :
+  streak <= 6 ? "Your consistency is catching fire! 🔥" :
+  "You're unstoppable. Keep that streak alive! 🚀";
 $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="grid two-col streak-goal-grid">
@@ -280,8 +285,7 @@ $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. �
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
       </div>
       <span class="streak-flame">🔥</span>
-    </div>
-    <p>Keep your study momentum going!</p>
+    </div><p>${streakMessage}</p>
   </section>
 
   <section class="panel daily-goal-panel">
