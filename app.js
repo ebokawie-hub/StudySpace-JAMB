@@ -152,6 +152,46 @@ function recordStudyActivity(topicKey) {
   }
 }
 
+function getStudyStreak() {
+  const activity = state.studyActivity || {};
+  const dates = Object.keys(activity)
+    .filter(date => activity[date]?.length > 0)
+    .sort()
+    .reverse();
+
+  if (!dates.length) return 0;
+
+  const today = new Date();
+  const dateKey = date =>
+    date.toLocaleDateString("en-CA");
+
+  const todayKey = dateKey(today);
+
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayKey = dateKey(yesterday);
+
+  if (dates[0] !== todayKey && dates[0] !== yesterdayKey) {
+    return 0;
+  }
+
+  let streak = 0;
+  let checkDate = new Date(dates[0] + "T12:00:00");
+
+  while (activity[dateKey(checkDate)]?.length > 0) {
+    streak++;
+    checkDate.setDate(checkDate.getDate() - 1);
+  }
+
+  return streak;
+}
+
+function getTodayCompletedTopics() {
+  const today = new Date().toLocaleDateString("en-CA");
+
+  return (state.studyActivity?.[today] || []).length;
+}
+
 function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
