@@ -253,3 +253,237 @@
   font-size: 17px;
   font-weight: 800;
 }
+
+/* FIRE SPRINT CELEBRATION */
+.fire-sprint-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(10, 10, 12, 0.90);
+  opacity: 1;
+  isolation: isolate;
+  transition: opacity 0.5s ease;
+}
+
+.fire-sprint-overlay.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fire-sprint-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 700px);
+  height: min(90vw, 700px);
+  transform: translate(-50%, -50%) scale(0.2);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 243, 176, 0.95) 0 5%,
+    rgba(255, 107, 0, 0.9) 15%,
+    rgba(208, 0, 0, 0.75) 35%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  opacity: 0;
+  animation: fireSprintBurst 3.2s cubic-bezier(.16, .75, .3, 1) forwards;
+}
+
+.fire-sprint-burst::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 45% 55% 40% 60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    #d00000,
+    #ff6b00,
+    #fff3b0,
+    #ff6b00,
+    #d00000,
+    transparent
+  );
+  filter: blur(12px);
+  animation: fireSweep 1s ease-out both;
+}
+
+.fire-sprint-core {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff3b0 0%,
+    #ffcf45 20%,
+    #ff6b00 48%,
+    #d00000 72%,
+    transparent 75%
+  );
+  box-shadow:
+    0 0 45px #ff6b00,
+    0 0 100px rgba(208, 0, 0, 0.9);
+  animation: fireCorePulse 0.65s ease-in-out infinite alternate;
+}
+
+.fire-sprint-ember {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 14px #ff6b00;
+  animation: emberRise 1.6s ease-out infinite;
+}
+
+.ember-one {
+  left: 20%;
+  top: 60%;
+}
+
+.ember-two {
+  left: 75%;
+  top: 55%;
+  animation-delay: 0.3s;
+}
+
+.ember-three {
+  left: 40%;
+  top: 75%;
+  animation-delay: 0.6s;
+}
+
+.ember-four {
+  left: 65%;
+  top: 25%;
+  animation-delay: 0.9s;
+}
+
+.fire-sprint-message {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 20px;
+  animation: messageReveal 0.7s 0.35s both;
+}
+
+.fire-sprint-message p:first-child {
+  color: #ffcf45;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.fire-sprint-message strong {
+  display: block;
+  font-size: clamp(4rem, 16vw, 9rem);
+  line-height: 1;
+  color: #fff3b0;
+  text-shadow:
+    0 0 20px #ff6b00,
+    0 0 55px #d00000;
+}
+
+.fire-sprint-message span {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.fire-sprint-message p:last-child {
+  color: #f3e5d5;
+  margin-top: 18px;
+}
+
+.fire-sprint-overlay small {
+  position: absolute;
+  z-index: 3;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+}
+
+@keyframes fireSprintBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.85;
+  }
+}
+
+@keyframes fireSweep {
+  from {
+    transform: rotate(-90deg) scale(0.2);
+  }
+  to {
+    transform: rotate(270deg) scale(1.1);
+  }
+}
+
+@keyframes fireCorePulse {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(30px) scale(0.4);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes messageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire-sprint-overlay,
+  .fire-sprint-burst,
+  .fire-sprint-burst::before,
+  .fire-sprint-core,
+  .fire-sprint-ember,
+  .fire-sprint-message {
+    animation: none;
+    transition: none;
+  }
+
+  .fire-sprint-burst {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
