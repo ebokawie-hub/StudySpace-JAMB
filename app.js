@@ -272,8 +272,54 @@ let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
 
 $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
-<div class="section-head"><h2>Your four subjects</h2><button class="btn secondary" data-go="subjects">Change subjects</button></div><div class="grid subject-grid">${selectedSubjects().map(n=>{let s=subjectStats(n),c=subjectColour(n);return `<article class="subject-card" data-subject="${esc(n)}"><div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div><h3>${esc(n)}</h3><p>${s.total?s.done+" of "+s.total+" topics completed":"Syllabus not added yet"}</p><div class="bar"><i style="width:${s.pct}%;background:${c[1]}"></i></div><div class="subject-foot"><span>${s.total?s.pct+"% complete":"Not added yet"}</span><span>Open →</span></div></article>`}).join("")}</div>
-<div class="grid two-col"><div><div class="section-head"><h2>Coming up in your planner</h2><button class="btn ghost" data-go="planner">View planner</button></div><div class="panel">${state.tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="quick-row"><span class="dot"></span><span>${esc(t.title)}</span><span class="muted" style="margin-left:auto">${esc(t.date||"")}</span></div>`).join("")||'<div class="empty">No upcoming tasks yet. Add your first study goal.</div>'}</div></div><div><div class="section-head"><h2>Quick actions</h2></div><div class="panel quick-list"><button class="btn" data-go="syllabus">Continue syllabus checklist</button><button class="btn secondary" data-go="planner">Plan a study session</button><button class="btn secondary" data-go="cbt">Start CBT practice</button></div></div></div>`;
+<div class="grid two-col streak-goal-grid">
+  <section class="panel streak-panel">
+    <div class="streak-heading">
+      <div>
+        <span class="eyebrow">YOUR STUDY STREAK</span>
+        <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
+      </div>
+      <span class="streak-flame">🔥</span>
+    </div>
+    <p>Keep your study momentum going!</p>
+  </section>
+
+  <section class="panel daily-goal-panel">
+    <div class="section-head">
+      <h2>Today's goal</h2>
+      <strong>${todayCount}/${goal}</strong>
+    </div>
+    <div class="bar">
+      <i style="width:${goalPct}%"></i>
+    </div>
+    <p>${todayCount >= goal
+      ? "Daily goal completed! 🔥"
+      : `${goal - todayCount} more topic(s) to reach today's goal.`}</p>
+  </section>
+</div>
+<div class="section-head">
+  <h2>Your four subjects</h2>
+  <button class="btn secondary" data-go="subjects">Change subjects</button>
+</div>
+
+<div class="grid subject-grid">${selectedSubjects().map(n=>{let s=subjectStats(n),c=subjectColour(n);return `<article class="subject-card" data-subject="${esc(n)}"><div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div><h3>${esc(n)}</h3><p>${s.total?s.done+" of "+s.total+" topics completed":"Syllabus not added yet"}</p><div class="bar"><i style="width:${s.pct}%;background:${c[1]}"></i></div><div class="subject-foot"><span>${s.total?s.pct+"% complete":"Not added yet"}</span><span>Open →</span></div></article>`}).join("")}</div>
+<div class="grid two-col">
+  <div>
+    <div class="section-head">
+      <h2>Coming up in your planner</h2>
+      <button class="btn ghost" data-go="planner">View planner</button>
+    </div>
+    <div class="panel">${state.tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="quick-row"><span class="dot"></span><span>${esc(t.title)}</span><span class="muted" style="margin-left:auto">${esc(t.date||"")}</span></div>`).join("")||'<div class="empty">No upcoming tasks yet. Add your first study goal.</div>'}</div>
+  </div>
+  <div>
+    <div class="section-head"><h2>Quick actions</h2></div>
+    <div class="panel quick-list">
+      <button class="btn" data-go="syllabus">Continue syllabus checklist</button>
+      <button class="btn secondary" data-go="planner">Plan a study session</button>
+      <button class="btn secondary" data-go="cbt">Start CBT practice</button>
+    </div>
+  </div>
+</div>`;
 $$("[data-subject]").forEach(el=>el.onclick=()=>{setView("syllabus");$("#subjectFilter").value=el.dataset.subject;renderTopics()});$$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
 }
 
