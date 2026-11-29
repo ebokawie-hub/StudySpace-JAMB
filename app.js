@@ -13,6 +13,8 @@ const PENDING_ACCOUNT_USER_KEY =
   `${STORAGE_PREFIX}:pending-account-user`;
 const PENDING_ACCOUNT_DATA_KEY =
   `${STORAGE_PREFIX}:pending-account-data`;
+const PENDING_ACCOUNT_TARGET_USER_KEY =
+  `${STORAGE_PREFIX}:pending-account-target-user`;
 function getStudentStorageKey(userId = null) {
   return userId
     ? `${STORAGE_PREFIX}:user:${userId}`
@@ -591,23 +593,18 @@ async function loginStudent() {
     return;
   }
 
-  cloudUser = data.user;
-
-localStorage.setItem(
-  ACTIVE_USER_KEY,
-  cloudUser.id
-);
   $("#accountMessage").textContent =
     "Loading your personal StudySpace data...";
 
-  await loadStudentCloudProgress(cloudUser);
+  await handleStudentLogin(data.user);
 
-  $("#accountPanel").classList.remove("active");
-  $("#accountBtn").textContent = "Account";
+  if (cloudUser?.id === data.user.id) {
+    $("#accountPanel").classList.remove("active");
 
-  $("#accountMessage").textContent =
-    "Signed in successfully!";
-} 
+    $("#accountMessage").textContent =
+      "Signed in successfully!";
+  }
+}
 async function loginWithGoogle() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
@@ -638,6 +635,338 @@ $("#emailLoginBtn").addEventListener("click", loginStudent);
 $("#googleLoginBtn").addEventListener("click", loginWithGoogle);
 // RESTORE STUDENT LOGIN SESSION
 
+// CHECK FOR A PENDING ACCOUNT SWITCH
+function getPendingAccountChoice() {
+  const choice = localStorage.getItem(
+    PENDING_ACCOUNT_CHOICE_KEY
+  );
+
+  const previousUser = localStorage.getItem(
+    PENDING_ACCOUNT_USER_KEY
+  );
+
+  const pendingData = localStorage.getItem(
+    PENDING_ACCOUNT_DATA_KEY
+  );
+
+  if (!choice || !previousUser || !pendingData) {
+    return null;
+  }
+
+  try {
+    return {
+      choice,
+      previousUser,
+      pendingData: JSON.parse(pendingData)
+    };
+  } catch (error) {
+    console.error(
+      "Pending account data could not be read:",
+      error
+    );
+    return null;
+  }
+}
+// CLEAR ACCOUNT SWITCH INFORMATION AFTER SUCCESS
+function clearPendingAccountChoice() {
+  localStorage.removeItem(PENDING_ACCOUNT_CHOICE_KEY);
+  localStorage.removeItem(PENDING_ACCOUNT_USER_KEY);
+  localStorage.removeItem(PENDING_ACCOUNT_DATA_KEY);
+  localStorage.removeItem(PENDING_ACCOUNT_TARGET_USER_KEY);
+}
+// CHECK WHETHER THIS IS A DIFFERENT ACCOUNT
+function isAccountSwitch(user) {
+  const pending = getPendingAccountChoice();
+
+  if (!pending || !user) return false;
+
+  if (pending.previousUser === user.id) {
+    return false;
+  }
+
+  const handledUser = localStorage.getItem(
+    PENDING_ACCOUNT_TARGET_USER_KEY
+  );
+
+if (
+  pending.choice === "later" &&
+  handledUser
+) {
+  return false;
+}
+  return true;
+}
+
+// FIND CONFLICTING SYLLABUS PROGRESS
+function findProgressConflicts(currentData, nextData) {
+  const currentProgress = currentData.progress || {};
+  const nextProgress = nextData.progress || {};
+
+  const conflicts = [];
+
+  Object.keys(currentProgress).forEach(key => {
+    if (
+      Object.prototype.hasOwnProperty.call(nextProgress, key) &&
+      currentProgress[key] !== nextProgress[key]
+    ) {
+      conflicts.push({
+        key,
+        currentValue: currentProgress[key],
+        nextValue: nextProgress[key]
+      });
+    }
+  });
+
+  return conflicts;
+}
+// SHOW MERGE CONFLICT REVIEW
+function showProgressConflictReview(conflicts) {
+  const panel = document.createElement("div");
+
+  panel.id = "progressConflictPanel";
+  panel.className = "account-panel active";
+
+  panel.innerHTML = `
+    <div class="account-card">
+      <h2>Review Progress Differences</h2>
+      <p>
+        Some syllabus topics have different statuses
+        in the two accounts. Choose which status to keep.
+      </p>
+
+      <div id="progressConflictList"></div>
+
+      <button id="confirmProgressMerge">
+        Confirm my choices
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const list = panel.querySelector("#progressConflictList");
+
+  conflicts.forEach((conflict, index) => {
+    const item = document.createElement("div");
+
+    item.style.marginBottom = "16px";
+
+    const heading = document.createElement("p");
+    heading.textContent = conflict.key;
+
+    const select = document.createElement("select");
+    select.dataset.conflict = index;
+
+    select.innerHTML = `
+      <option value="current">Keep current account status</option>
+      <option value="next">Keep new account status</option>
+    `;
+
+    item.appendChild(heading);
+    item.appendChild(select);
+    list.appendChild(item);
+  });
+
+   return new Promise(resolve => {
+    panel.querySelector("#confirmProgressMerge")
+      .addEventListener("click", () => {
+        const choices = {};
+
+        panel.querySelectorAll("[data-conflict]")
+          .forEach(select => {
+            const conflict = conflicts[
+              Number(select.dataset.conflict)
+            ];
+
+            choices[conflict.key] =
+              select.value === "current"
+                ? conflict.currentValue
+                : conflict.nextValue;
+          });
+
+        panel.remove();
+        resolve(choices);
+      });
+  });
+}
+// MERGE TWO STUDENT PROGRESS RECORDS
+async function mergeStudentProgressData(currentData, nextData) {
+ currentData ||= {};
+nextData ||= {};
+
+const conflicts = findProgressConflicts(
+  currentData,
+  nextData
+);
+
+  let choices = {};
+
+  if (conflicts.length > 0) {
+    choices = await showProgressConflictReview(conflicts);
+  }
+
+  // Merge syllabus progress
+  const progress = {
+    ...(nextData.progress || {}),
+    ...(currentData.progress || {})
+  };
+
+  Object.entries(choices).forEach(([key, value]) => {
+    progress[key] = value;
+  });
+
+  // Combine arrays without exact duplicates
+function combineUnique(first, second) {
+  first = Array.isArray(first) ? first : [];
+  second = Array.isArray(second) ? second : [];
+
+  const combined = [...first, ...second];
+    const seen = new Set();
+
+    return combined.filter(item => {
+      const signature = JSON.stringify(item);
+
+      if (seen.has(signature)) return false;
+
+      seen.add(signature);
+      return true;
+    });
+  }
+
+  // Merge study activity by date
+  const studyActivity = {
+    ...(nextData.studyActivity || {})
+  };
+
+ Object.entries(
+  currentData.studyActivity &&
+  typeof currentData.studyActivity === "object" &&
+  !Array.isArray(currentData.studyActivity)
+    ? currentData.studyActivity
+    : {}
+)
+    .forEach(([date, topics]) => {
+      studyActivity[date] = [
+        ...new Set([
+...(Array.isArray(studyActivity[date])
+  ? studyActivity[date]
+  : []),
+...(Array.isArray(topics) ? topics : [])
+        ])
+      ];
+    });
+
+ return {
+  ...nextData,
+  selectedSubjects:
+    Array.isArray(currentData.selectedSubjects)
+      ? currentData.selectedSubjects
+      : (nextData.selectedSubjects || []),
+  dailyGoal:
+    currentData.dailyGoal ?? nextData.dailyGoal ?? 3,
+  progress,
+    tasks: combineUnique(
+      nextData.tasks || [],
+      currentData.tasks || []
+    ),
+    notes: combineUnique(
+      nextData.notes || [],
+      currentData.notes || []
+    ),
+    quizHistory: combineUnique(
+      nextData.quizHistory || [],
+      currentData.quizHistory || []
+    ),
+    studyActivity
+  };
+}
+async function handleStudentLogin(user) {
+  if (!user || !supabaseClient) return;
+
+  cloudUser = user;
+
+  localStorage.setItem(
+    ACTIVE_USER_KEY,
+    user.id
+  );
+
+  $("#accountBtn").textContent = "Account";
+
+  try {
+    const pending = getPendingAccountChoice();
+
+    // A deferred choice already assigned to this account
+    if (
+      pending?.choice === "later" &&
+      localStorage.getItem(
+        PENDING_ACCOUNT_TARGET_USER_KEY
+      ) === user.id
+    ) {
+      await loadStudentCloudProgress(user);
+      showDeferredAccountReview(user);
+      return;
+    }
+
+    if (isAccountSwitch(user)) {
+      switch (pending.choice) {
+        case "replace":
+          await applyReplaceChoice(user);
+          clearPendingAccountChoice();
+          break;
+
+        case "keep":
+          await applyKeepChoice(user);
+          clearPendingAccountChoice();
+          break;
+
+        case "merge": {
+          const confirmed = window.confirm(
+            "Merge the previous progress into this account and upload the merged result?"
+          );
+
+          if (!confirmed) {
+            await loadStudentCloudProgress(user);
+            return;
+          }
+
+          await applyMergeChoice(user);
+
+          if (cloudUser?.id !== user.id) {
+            throw new Error("Account changed during merging.");
+          }
+
+          const { error } = await supabaseClient
+            .from("student_progress")
+            .upsert({
+              user_id: user.id,
+              data: state,
+              updated_at: new Date().toISOString()
+            });
+
+          if (error) throw error;
+
+          clearPendingAccountChoice();
+          break;
+        }
+
+        case "later":
+          await applyLaterChoice(user);
+          showDeferredAccountReview(user);
+          break;
+
+        default:
+          await loadStudentCloudProgress(user);
+      }
+    } else {
+      await loadStudentCloudProgress(user);
+    }
+  } catch (error) {
+    console.error("Account restoration failed:", error);
+
+    $("#accountMessage").textContent =
+      "Account data could not be restored: " + error.message;
+  }
+}
 async function restoreStudentSession() {
   if (!supabaseClient) return;
 
@@ -649,21 +978,16 @@ async function restoreStudentSession() {
     return;
   }
 
-  cloudUser = data.session?.user || null;
+  const user = data.session?.user || null;
 
-  $("#accountBtn").textContent = cloudUser
-    ? "Account"
-    : "Sign in";
-
-  if (cloudUser) {
-    localStorage.setItem(
-      ACTIVE_USER_KEY,
-      cloudUser.id
-    );
-
-    await loadStudentCloudProgress(cloudUser);
+  if (user) {
+    await handleStudentLogin(user);
   } else {
+    cloudUser = null;
+
     localStorage.removeItem(ACTIVE_USER_KEY);
+
+    $("#accountBtn").textContent = "Sign in";
   }
 }
 
@@ -673,7 +997,70 @@ async function loadStudentCloudProgress(user) {
 
   const userId = user.id;
 
-  const accountState = readStudentStorage(userId);
+  try {
+    const localData = readStudentStorage(userId);
+
+    const cloudData = await readStudentCloudProgress(userId);
+
+    if (cloudUser?.id !== userId) {
+      throw new Error("Account changed during data loading.");
+    }
+
+    const hasLocalData =
+      Object.keys(localData).length > 0;
+
+    const hasCloudData =
+      cloudData && Object.keys(cloudData).length > 0;
+
+    if (hasLocalData) {
+      saveStudentBackup(localData, "login-local");
+    }
+
+    if (hasCloudData) {
+      saveStudentBackup(cloudData, "login-cloud");
+    }
+
+    let nextData;
+
+    if (hasLocalData && hasCloudData) {
+      nextData = await mergeStudentProgressData(
+        normalizeStudentData(localData),
+        normalizeStudentData(cloudData)
+      );
+    } else if (hasLocalData) {
+      nextData = normalizeStudentData(localData);
+    } else if (hasCloudData) {
+      nextData = normalizeStudentData(cloudData);
+    } else {
+      nextData = createDefaultStudentData();
+    }
+
+    if (cloudUser?.id !== userId) {
+      throw new Error("Account changed during data restoration.");
+    }
+
+    state = normalizeStudentData(nextData);
+
+    writeStudentStorage(state, userId);
+
+    render();
+
+    console.log("Account-specific progress loaded.");
+
+  } catch (error) {
+    console.error("Cloud restore failed:", error);
+
+    $("#accountMessage").textContent =
+      "Progress loading failed: " + error.message;
+
+    throw error;
+  }
+}
+// READ AN ACCOUNT'S CLOUD DATA WITHOUT LOADING IT
+async function readStudentCloudProgress(userId) {
+  if (!userId || !supabaseClient) {
+    throw new Error("Missing account information.");
+  }
 
   const { data, error } = await supabaseClient
     .from("student_progress")
@@ -682,55 +1069,311 @@ async function loadStudentCloudProgress(user) {
     .maybeSingle();
 
   if (error) {
-    console.error("Cloud restore failed:", error.message);
-    return;
+    throw error;
   }
 
-  const cloudState = data?.data || {};
+  return data?.data || null;
+}
+// CREATE A FRESH STUDENT PROGRESS RECORD
+function createDefaultStudentData() {
+  return {
+    progress: {},
+    tasks: [],
+    notes: [],
+    quizHistory: [],
+    selectedSubjects: [
+      "Use of English",
+      "Mathematics",
+      "Physics",
+      "Chemistry"
+    ],
+    studyActivity: {},
+    dailyGoal: 3
+  };
+}
+// VALIDATE STUDENT DATA BEFORE USING IT
+function normalizeStudentData(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return createDefaultStudentData();
+  }
 
-  const hasAccountLocalData =
-    Object.keys(accountState).length > 0;
+  return {
+    ...createDefaultStudentData(),
+    ...data,
+    progress:
+      data.progress &&
+      typeof data.progress === "object" &&
+      !Array.isArray(data.progress)
+        ? data.progress
+        : {},
+    tasks: Array.isArray(data.tasks) ? data.tasks : [],
+    notes: Array.isArray(data.notes) ? data.notes : [],
+    quizHistory: Array.isArray(data.quizHistory)
+      ? data.quizHistory
+      : [],
+    studyActivity:
+      data.studyActivity &&
+      typeof data.studyActivity === "object" &&
+      !Array.isArray(data.studyActivity)
+        ? data.studyActivity
+        : {}
+  };
+}
+// READ AND BACK UP BOTH VERSIONS OF AN ACCOUNT'S DATA
+async function getStudentAccountData(userId) {
+  if (!userId) {
+    throw new Error("Missing student account ID.");
+  }
+
+  const localData = readStudentStorage(userId);
+  const cloudData = await readStudentCloudProgress(userId);
+
+  const hasLocalData =
+    Object.keys(localData).length > 0;
 
   const hasCloudData =
-    Object.keys(cloudState).length > 0;
+    cloudData && Object.keys(cloudData).length > 0;
 
-  // Load only this account's data.
-  if (hasAccountLocalData) {
-    state = accountState;
-  } else if (hasCloudData) {
-    state = cloudState;
-    writeStudentStorage(state, userId);
-  } else {
-    state = {
-      progress: {},
-      tasks: [],
-      notes: [],
-      quizHistory: [],
-      selectedSubjects: [
-        "Use of English",
-        "Mathematics",
-        "Physics",
-        "Chemistry"
-      ],
-      studyActivity: {},
-      dailyGoal: 3
-    };
-
-    writeStudentStorage(state, userId);
+  if (hasLocalData) {
+    saveStudentBackup(localData, "target-account-local");
   }
 
-  state.progress ||= {};
-  state.tasks ||= [];
-  state.notes ||= [];
-  state.quizHistory ||= [];
-  state.studyActivity ||= {};
-  state.dailyGoal ||= 3;
+  if (hasCloudData) {
+    saveStudentBackup(cloudData, "target-account-cloud");
+  }
+
+  return {
+    localData: hasLocalData ? localData : null,
+    cloudData: hasCloudData ? cloudData : null,
+    hasLocalData,
+    hasCloudData
+  };
+}
+// APPLY KEEP ACCOUNT CHOICE
+async function applyKeepChoice(user) {
+  const accountData = await getStudentAccountData(user.id);
+
+  const nextData = normalizeStudentData(
+    accountData.localData ||
+    accountData.cloudData ||
+    createDefaultStudentData()
+  );
+
+  if (cloudUser?.id !== user.id) {
+    throw new Error("Account changed during data restoration.");
+  }
+
+  state = nextData;
+
+  writeStudentStorage(state, user.id);
 
   render();
 
-  console.log("Account-specific progress loaded.");
+  return state;
+}
+// APPLY MERGE ACCOUNT CHOICE
+async function applyMergeChoice(user) {
+  const accountData = await getStudentAccountData(user.id);
+
+  const pending = getPendingAccountChoice();
+
+  if (!pending || pending.previousUser === user.id) {
+    throw new Error("No valid account-switch data is available.");
+  }
+
+  const currentData = normalizeStudentData(
+    pending.pendingData
+  );
+
+  let nextData;
+
+  if (accountData.hasLocalData && accountData.hasCloudData) {
+    nextData = await mergeStudentProgressData(
+      normalizeStudentData(accountData.localData),
+      normalizeStudentData(accountData.cloudData)
+    );
+  } else {
+    nextData = normalizeStudentData(
+      accountData.cloudData ||
+      accountData.localData ||
+      createDefaultStudentData()
+    );
+  }
+
+  if (cloudUser?.id !== user.id) {
+    throw new Error("Account changed during data restoration.");
+  }
+
+  const mergedData = await mergeStudentProgressData(
+    currentData,
+    nextData
+  );
+
+  if (cloudUser?.id !== user.id) {
+    throw new Error("Account changed during progress review.");
+  }
+
+  state = normalizeStudentData(mergedData);
+
+  writeStudentStorage(state, user.id);
+
+  render();
+
+  return state;
+}
+// APPLY DECIDE LATER ACCOUNT CHOICE
+async function applyLaterChoice(user) {
+  const accountData = await getStudentAccountData(user.id);
+
+  const nextData = normalizeStudentData(
+    accountData.cloudData ||
+    accountData.localData ||
+    createDefaultStudentData()
+  );
+
+  if (cloudUser?.id !== user.id) {
+    throw new Error("Account changed during data restoration.");
+  }
+
+  state = nextData;
+
+  writeStudentStorage(state, user.id);
+  localStorage.setItem(
+  PENDING_ACCOUNT_TARGET_USER_KEY,
+  user.id
+);
+
+  render();
+
+  return state;
 }
 
+// SHOW DEFERRED ACCOUNT DECISION
+function showDeferredAccountReview(user) {
+  const pending = getPendingAccountChoice();
+
+  if (!pending || pending.choice !== "later") return;
+
+  if (
+    localStorage.getItem(PENDING_ACCOUNT_TARGET_USER_KEY) !== user.id
+  ) return;
+
+  const panel = document.createElement("div");
+
+  panel.id = "deferredAccountReview";
+  panel.className = "account-panel active";
+
+  panel.innerHTML = `
+    <div class="account-card">
+      <h2>Review your previous study progress</h2>
+
+      <p>
+        Your previous progress is safely kept separately.
+        What would you like to do with it?
+      </p>
+
+      <button id="deferredMergeBtn">
+        Merge progress now
+      </button>
+
+      <button id="deferredKeepBtn">
+        Keep progress separately
+      </button>
+
+      <button id="deferredLaterBtn">
+        Decide later
+      </button>
+
+      <p id="deferredReviewMessage"></p>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const message = panel.querySelector(
+    "#deferredReviewMessage"
+  );
+
+  // MERGE PREVIOUS PROGRESS
+  panel.querySelector("#deferredMergeBtn")
+    .addEventListener("click", async () => {
+      const confirmed = window.confirm(
+        "Merge your previous progress into this account and upload the merged result?"
+      );
+
+      if (!confirmed) return;
+
+      try {
+        message.textContent = "Merging your progress...";
+
+        const mergedData = await applyMergeChoice(user);
+
+        if (cloudUser?.id !== user.id) {
+          throw new Error("Account changed during merging.");
+        }
+
+        const { error } = await supabaseClient
+          .from("student_progress")
+          .upsert({
+            user_id: user.id,
+            data: mergedData,
+            updated_at: new Date().toISOString()
+          });
+
+        if (error) throw error;
+
+        clearPendingAccountChoice();
+        panel.remove();
+
+        $("#accountMessage").textContent =
+          "Your progress has been merged successfully!";
+      } catch (error) {
+        console.error("Deferred merge failed:", error);
+
+        message.textContent =
+          "Merge failed: " + error.message;
+      }
+    });
+
+  // KEEP PREVIOUS PROGRESS SEPARATELY
+  panel.querySelector("#deferredKeepBtn")
+    .addEventListener("click", () => {
+      clearPendingAccountChoice();
+      panel.remove();
+
+      $("#accountMessage").textContent =
+        "Your previous progress remains separate.";
+    });
+
+  // DECIDE LATER
+  panel.querySelector("#deferredLaterBtn")
+    .addEventListener("click", () => {
+      panel.remove();
+    });
+}
+
+// APPLY REPLACE ACCOUNT CHOICE
+async function applyReplaceChoice(user) {
+  const accountData = await getStudentAccountData(user.id);
+
+  const nextData = normalizeStudentData(
+    accountData.cloudData ||
+    accountData.localData ||
+    createDefaultStudentData()
+  );
+
+  if (cloudUser?.id !== user.id) {
+    throw new Error("Account changed during data restoration.");
+  }
+
+  state = nextData;
+
+  writeStudentStorage(state, user.id);
+
+  render();
+
+  return state;
+}
 // DISPLAY STUDENT PROFILE
 
 function openStudentProfile() {
@@ -816,6 +1459,9 @@ function prepareAccountSwitch(choice) {
     PENDING_ACCOUNT_DATA_KEY,
     JSON.stringify(currentData)
   );
+  localStorage.removeItem(
+  PENDING_ACCOUNT_TARGET_USER_KEY
+);
 
   localStorage.setItem(
     PENDING_ACCOUNT_CHOICE_KEY,
@@ -827,6 +1473,50 @@ function prepareAccountSwitch(choice) {
     currentUserId || "guest"
   );
 }
+// SIGN OUT AFTER SAVING ACCOUNT SWITCH CHOICE
+async function signOutForAccountSwitch() {
+  if (!supabaseClient) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    $("#accountMessage").textContent =
+      "Sign-out failed: " + error.message;
+    return;
+  }
+
+  cloudUser = null;
+
+  localStorage.removeItem(ACTIVE_USER_KEY);
+
+  $("#dataProtectionPanel").classList.remove("active");
+  $("#profilePanel").classList.remove("active");
+  $("#accountPanel").classList.add("active");
+
+  $("#accountBtn").textContent = "Sign in";
+}
+
+// ACCOUNT SWITCH CHOICES
+async function chooseAccountSwitch(choice) {
+  prepareAccountSwitch(choice);
+  await signOutForAccountSwitch();
+}
+
+$("#replaceLocalBtn").addEventListener("click", () => {
+  chooseAccountSwitch("replace");
+});
+
+$("#keepLocalBtn").addEventListener("click", () => {
+  chooseAccountSwitch("keep");
+});
+
+$("#mergeProgressBtn").addEventListener("click", () => {
+  chooseAccountSwitch("merge");
+});
+
+$("#decideLaterBtn").addEventListener("click", () => {
+  chooseAccountSwitch("later");
+});
 // OPEN ACCOUNT DATA PROTECTION
 $("#signOutBtn").addEventListener("click", () => {
   $("#profilePanel").classList.remove("active");
