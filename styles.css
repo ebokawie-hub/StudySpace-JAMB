@@ -678,3 +678,62 @@
     transition: none;
   }
 }
+
+/* STUDYSPACE ACCOUNT DATA PROTECTION */
+
+#dataProtectionPanel {
+  z-index: 1002;
+  background: rgba(5, 10, 8, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+#dataProtectionPanel .account-card {
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #171b19;
+  color: #ededed;
+  border: 1px solid #303936;
+  border-radius: 16px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+#dataProtectionPanel h2 {
+  color: #ffbd59;
+  text-align: center;
+  font-size: 23px;
+}
+
+#dataProtectionPanel p {
+  color: #b8c2bc;
+  line-height: 1.6;
+  text-align: center;
+  font-size: 14px;
+}
+
+#dataProtectionPanel button {
+  display: block;
+  font-weight: 600;
+  transition: 0.2s;
+  background: #252d28;
+  color: #ffffff;
+  border: 1px solid #46534b;
+}
+
+#dataProtectionPanel button:hover {
+  border-color: #3ecf8e;
+  background: #303b34;
+}
+
+#dataProtectionPanel #replaceLocalBtn {
+  border-color: #c58a39;
+}
+
+#dataProtectionPanel #mergeProgressBtn {
+  border-color: #3ecf8e;
+}
+
+#dataProtectionPanel #cancelProtectionBtn {
+  background: transparent;
+  color: #9ba69f;
+}
