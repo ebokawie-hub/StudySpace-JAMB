@@ -737,3 +737,65 @@
   background: transparent;
   color: #9ba69f;
 }
+/* MY STREAK IDENTITY — PREMIUM COSMIC DESIGN */
+
+.streak-identity-setup {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(145, 91, 255, .2), transparent 38%),
+    linear-gradient(135deg, #090817, #17102d 55%, #0d0b1c);
+  border: 1px solid rgba(190, 150, 255, .22);
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+
+.streak-identity-setup h2 {
+  color: #eee3ff;
+  font-size: 1.35rem;
+  letter-spacing: .3px;
+}
+
+.streak-identity-setup p {
+  color: #bdb1d4;
+  line-height: 1.7;
+}
+
+.streak-choice-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.streak-choice-buttons button {
+  min-height: 64px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(190, 150, 255, .25);
+  background: rgba(255, 255, 255, .045);
+  color: #eee3ff;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.streak-choice-buttons button:hover {
+  background: rgba(145, 91, 255, .18);
+  border-color: rgba(200, 165, 255, .7);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .streak-choice-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-choice-buttons button {
+    transition: none;
+  }
+}
