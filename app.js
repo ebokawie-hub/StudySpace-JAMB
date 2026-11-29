@@ -183,6 +183,7 @@ function loadState() {
 
   state.studyActivity ||= {};
   state.dailyGoal ||= 3;
+  state.streakIdentitySetupComplete ??= false;
 }
  
 function allTopics() {
@@ -333,6 +334,7 @@ let pct = total ? Math.round(done / total * 100) : 0;
 let streak = getStudyStreak();
 let todayCount = getTodayCompletedTopics();
 let goal = state.dailyGoal || 3;
+  let identity = getStreakIdentity(goal); 
 let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
 let streakMessage =
   streak === 0 ? "Your journey starts today. 🌱" :
@@ -351,12 +353,25 @@ $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. �
     <div class="streak-heading">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
+        <small>${identity.symbol} ${identity.name}</small>
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
       </div>
       <span class="streak-flame">🔥</span>
     </div><p>${streakMessage}</p>
   </section>
-
+${!state.streakIdentitySetupComplete ? `
+  <section class="panel streak-identity-setup">
+    <h2>Choose Your Streak Identity ✨</h2>
+    <p>How many topics would you like to complete daily to build your streak?</p>
+    <div class="streak-choice-buttons">
+      ${[1, 2, 3, 4, 5].map(n => `
+        <button onclick="setStreakGoal(${n})">
+          ${n} topic${n === 1 ? "" : "s"}
+        </button>
+      `).join("")}
+    </div>
+  </section>
+` : ""}
   <section class="panel daily-goal-panel">
     <div class="section-head">
       <h2>Today's goal</h2>
@@ -1088,8 +1103,20 @@ function createDefaultStudentData() {
       "Chemistry"
     ],
     studyActivity: {},
-    dailyGoal: 3
+    dailyGoal: 3,
+    streakIdentitySetupComplete: false
   };
+}
+function getStreakIdentity(goal) {
+  const identities = {
+    1: { name: "The Free Spirit", symbol: "🌱" },
+    2: { name: "The Momentum Builder", symbol: "⚡" },
+    3: { name: "The Focus Champion", symbol: "🔥" },
+    4: { name: "The Knowledge Elite", symbol: "💎" },
+    5: { name: "The Reading Guru", symbol: "🏆" }
+  };
+
+  return identities[Math.min(5, Math.max(1, Number(goal) || 3))];
 }
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
