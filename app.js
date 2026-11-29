@@ -6,6 +6,13 @@ const STORAGE_PREFIX = "studyspace-jamb-2027";
 const GUEST_STORAGE_KEY = `${STORAGE_PREFIX}:guest`;
 const ACTIVE_USER_KEY = `${STORAGE_PREFIX}:active-user`;
 
+const PENDING_ACCOUNT_CHOICE_KEY =
+  `${STORAGE_PREFIX}:pending-account-choice`;
+
+const PENDING_ACCOUNT_USER_KEY =
+  `${STORAGE_PREFIX}:pending-account-user`;
+const PENDING_ACCOUNT_DATA_KEY =
+  `${STORAGE_PREFIX}:pending-account-data`;
 function getStudentStorageKey(userId = null) {
   return userId
     ? `${STORAGE_PREFIX}:user:${userId}`
@@ -586,6 +593,10 @@ async function loginStudent() {
 
   cloudUser = data.user;
 
+localStorage.setItem(
+  ACTIVE_USER_KEY,
+  cloudUser.id
+);
   $("#accountMessage").textContent =
     "Loading your personal StudySpace data...";
 
@@ -656,15 +667,14 @@ async function restoreStudentSession() {
   }
 }
 
+
 async function loadStudentCloudProgress(user) {
   if (!user || !supabaseClient) return;
 
   const userId = user.id;
 
-  // Read only this account's local storage
   const accountState = readStudentStorage(userId);
 
-  // Retrieve only this account's cloud record
   const { data, error } = await supabaseClient
     .from("student_progress")
     .select("data")
@@ -678,16 +688,19 @@ async function loadStudentCloudProgress(user) {
 
   const cloudState = data?.data || {};
 
-  // Never automatically mix Guest data into an account
-  if (Object.keys(accountState).length > 0) {
-    state = { ...state, ...accountState };
-  } else if (Object.keys(cloudState).length > 0) {
-    state = { ...state, ...cloudState };
+  const hasAccountLocalData =
+    Object.keys(accountState).length > 0;
 
-    // Cache this account's own cloud data locally
+  const hasCloudData =
+    Object.keys(cloudState).length > 0;
+
+  // Load only this account's data.
+  if (hasAccountLocalData) {
+    state = accountState;
+  } else if (hasCloudData) {
+    state = cloudState;
     writeStudentStorage(state, userId);
   } else {
-    // A new account starts with fresh progress
     state = {
       progress: {},
       tasks: [],
@@ -717,7 +730,7 @@ async function loadStudentCloudProgress(user) {
 
   console.log("Account-specific progress loaded.");
 }
- 
+
 // DISPLAY STUDENT PROFILE
 
 function openStudentProfile() {
@@ -789,9 +802,41 @@ $("#editProfileBtn").addEventListener("click", async () => {
 $("#profileCloseBtn").addEventListener("click", () => {
   $("#profilePanel").classList.remove("active");
 });
-$("#signOutBtn").addEventListener("click", async () => {
-  $("#profileSync").textContent =
-    "Sign-out protection is being prepared.";
+
+// PREPARE SAFE ACCOUNT SWITCH
+function prepareAccountSwitch(choice) {
+  const currentUserId = cloudUser?.id || null;
+  const currentData = JSON.parse(JSON.stringify(state));
+
+  // Back up the current student's progress
+  saveStudentBackup(currentData, "account-switch");
+
+  // Keep a separate copy until the next login is handled
+  localStorage.setItem(
+    PENDING_ACCOUNT_DATA_KEY,
+    JSON.stringify(currentData)
+  );
+
+  localStorage.setItem(
+    PENDING_ACCOUNT_CHOICE_KEY,
+    choice
+  );
+
+  localStorage.setItem(
+    PENDING_ACCOUNT_USER_KEY,
+    currentUserId || "guest"
+  );
+}
+// OPEN ACCOUNT DATA PROTECTION
+$("#signOutBtn").addEventListener("click", () => {
+  $("#profilePanel").classList.remove("active");
+  $("#dataProtectionPanel").classList.add("active");
+});
+
+// CANCEL ACCOUNT SWITCH
+$("#cancelProtectionBtn").addEventListener("click", () => {
+  $("#dataProtectionPanel").classList.remove("active");
+  $("#profilePanel").classList.add("active");
 });
 
 (async () => {
