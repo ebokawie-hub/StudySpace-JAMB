@@ -91,6 +91,43 @@
   </div>
 </div>
 
+<!-- ACCOUNT DATA PROTECTION -->
+<div class="account-panel" id="dataProtectionPanel">
+  <div class="account-card">
+    <h2>⚠️ Protect your study progress</h2>
+
+    <p>
+      Before signing out, choose what should happen
+      to the progress saved on this device.
+    </p>
+
+    <p>
+      <b>Your existing cloud account will not be deleted.</b>
+    </p>
+
+    <button id="replaceLocalBtn">
+      Replace local progress with the next account's data
+    </button>
+
+    <button id="keepLocalBtn">
+      Keep my current progress separately
+    </button>
+
+    <button id="mergeProgressBtn">
+      Merge my current progress with the next account
+    </button>
+
+    <button id="decideLaterBtn">
+      Sign in and decide later
+    </button>
+
+    <button id="cancelProtectionBtn">
+      Cancel
+    </button>
+  </div>
+</div>
+
+
 <input id="importFile" type="file" accept="application/json" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
