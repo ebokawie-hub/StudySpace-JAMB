@@ -35,6 +35,7 @@ function writeStudentStorage(data, userId = null) {
 
   localStorage.setItem(key, JSON.stringify(data));
 }
+
 const colors={"Mathematics":["#eeeaff","#6558d3","∑"],"Physics":["#e5f4ff","#338bd0","ϕ"],"Chemistry":["#fff0e2","#d68a32","⚗"], "Use of English":["#ffeaf2","#d65d91","Aa"],
 "Biology":["#e8f7ed","#24965b","B"],"Agriculture":["#edf7e8","#5c9b42","Ag"],
 "Government":["#e9efff","#5474c9","G"],"Economics":["#fff4df","#c18a2b","₦"],
@@ -629,7 +630,8 @@ $("#googleLoginBtn").addEventListener("click", loginWithGoogle);
 async function restoreStudentSession() {
   if (!supabaseClient) return;
 
-  const { data, error } = await supabaseClient.auth.getSession();
+  const { data, error } =
+    await supabaseClient.auth.getSession();
 
   if (error) {
     console.error("Session restore failed:", error.message);
@@ -641,11 +643,18 @@ async function restoreStudentSession() {
   $("#accountBtn").textContent = cloudUser
     ? "Account"
     : "Sign in";
- if (cloudUser) {
-  await loadStudentCloudProgress(cloudUser);
-}
-}
 
+  if (cloudUser) {
+    localStorage.setItem(
+      ACTIVE_USER_KEY,
+      cloudUser.id
+    );
+
+    await loadStudentCloudProgress(cloudUser);
+  } else {
+    localStorage.removeItem(ACTIVE_USER_KEY);
+  }
+}
 
 async function loadStudentCloudProgress(user) {
   if (!user || !supabaseClient) return;
@@ -770,6 +779,11 @@ $("#editProfileBtn").addEventListener("click", async () => {
   }
 
   cloudUser = data.user;
+  
+  localStorage.setItem(
+  ACTIVE_USER_KEY,
+  cloudUser.id
+);
   openStudentProfile();
 });
 $("#profileCloseBtn").addEventListener("click", () => {
