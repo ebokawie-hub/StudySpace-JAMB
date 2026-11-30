@@ -1641,7 +1641,29 @@ $("#cancelProtectionBtn").addEventListener("click", () => {
   $("#dataProtectionPanel").classList.remove("active");
   $("#profilePanel").classList.add("active");
 });
+// STUDYSPACE THEME SETTINGS
+const themeSelect = document.querySelector("#themeSelect");
 
+function applyTheme(theme) {
+  document.body.classList.toggle(
+    "dark-theme",
+    theme === "dark"
+  );
+
+  localStorage.setItem("studyspace-theme", theme);
+}
+
+if (themeSelect) {
+  const savedTheme =
+    localStorage.getItem("studyspace-theme") || "light";
+
+  themeSelect.value = savedTheme;
+  applyTheme(savedTheme);
+
+  themeSelect.addEventListener("change", () => {
+    applyTheme(themeSelect.value);
+  });
+}
 (async () => {
   loadState();
   await loadData();
