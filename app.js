@@ -1141,12 +1141,48 @@ function setStreakGoal(goal) {
     </div>
   `;
 
+  const confetti = document.createElement("div");
+  confetti.className = "streak-confetti";
+
+  const colours = [
+    "#FFD700", "#FF4D9D", "#A855F7",
+    "#00E5FF", "#7CFF6B", "#FF6B00"
+  ];
+
+  for (let i = 0; i < 100; i++) {
+    const piece = document.createElement("div");
+    piece.className = "streak-confetti-piece";
+
+    piece.style.setProperty("--x", `${Math.random() * 100}%`);
+    piece.style.setProperty(
+      "--colour",
+      colours[Math.floor(Math.random() * colours.length)]
+    );
+    piece.style.setProperty("--duration", `${2 + Math.random() * 2}s`);
+    piece.style.setProperty("--delay", `${Math.random() * 0.8}s`);
+
+    confetti.appendChild(piece);
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const ring = document.createElement("div");
+    ring.className = "streak-energy-ring";
+    ring.style.top = "50%";
+    ring.style.left = "50%";
+    ring.style.margin = "-15px";
+    ring.style.animationDelay = `${i * 0.3}s`;
+
+    overlay.appendChild(ring);
+  }
+
   document.body.appendChild(overlay);
+  document.body.appendChild(confetti);
 
   setTimeout(() => {
+    confetti.remove();
     overlay.remove();
     overview();
-  }, 4200);
+  }, 5000);
 }
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
