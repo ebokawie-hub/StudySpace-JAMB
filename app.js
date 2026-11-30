@@ -1182,7 +1182,7 @@ function setStreakGoal(goal) {
     confetti.remove();
     overlay.remove();
     overview();
-  }, 5000);
+ }, 6500);
 }
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
