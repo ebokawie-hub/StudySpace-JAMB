@@ -1125,7 +1125,28 @@ function setStreakGoal(goal) {
   state.streakIdentitySetupComplete = true;
 
   save();
-  overview();
+
+  const identity = getStreakIdentity(selectedGoal);
+  const overlay = document.createElement("div");
+
+  overlay.className = "streak-wormhole";
+
+  overlay.innerHTML = `
+    <div class="streak-wormhole-content">
+      <div class="streak-wormhole-symbol">
+        ${identity.symbol}
+      </div>
+      <h2>${identity.name}</h2>
+      <p>Your streak identity has awakened!</p>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  setTimeout(() => {
+    overlay.remove();
+    overview();
+  }, 4200);
 }
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
