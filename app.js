@@ -357,7 +357,13 @@ $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. �
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
       </div>
       <span class="streak-flame">🔥</span>
-    </div><p>${streakMessage}</p>
+ </div><p>${streakMessage}</p>
+
+  <button class="change-streak-identity-btn"
+    onclick="changeStreakIdentity()">
+    ✨ Change My Streak Identity
+  </button>
+
   </section>
 ${!state.streakIdentitySetupComplete ? `
   <section class="panel streak-identity-setup">
@@ -1133,9 +1139,15 @@ function setStreakGoal(goal) {
 
   overlay.innerHTML = `
     <div class="streak-wormhole-content">
-      <div class="streak-wormhole-symbol">
-        ${identity.symbol}
-      </div>
+    <div class="streak-wormhole-symbol">
+  ${identity.symbol}
+
+  <div class="streak-orbit-stars">
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+  </div>
+</div>
       <h2>${identity.name}</h2>
       <p>Your streak identity has awakened!</p>
     </div>
@@ -1183,6 +1195,12 @@ function setStreakGoal(goal) {
     overlay.remove();
     overview();
  }, 6500);
+}
+function changeStreakIdentity() {
+  state.streakIdentitySetupComplete = false;
+
+  save();
+  overview();
 }
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
