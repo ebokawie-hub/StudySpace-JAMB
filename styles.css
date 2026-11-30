@@ -1077,3 +1077,77 @@
     animation: none;
   }
 }
+/* MAGICAL HANDWRITTEN IDENTITY TITLE */
+
+.streak-wormhole-content h2 {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  animation:
+    royalTitleReveal 1.5s ease 2.8s both,
+    royalGoldShimmer 3s linear 4.3s infinite;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.55);
+  position: relative;
+}
+
+.streak-wormhole-content p {
+  animation: identityMessageReveal 1.2s ease 3.8s both;
+}
+
+@keyframes identityMessageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-wormhole-content p {
+    animation: none;
+  }
+}
+/* ORBITING COSMIC STARS */
+
+.streak-orbit-stars {
+  position: absolute;
+  inset: -90px;
+  pointer-events: none;
+  animation: starOrbit 7s linear infinite;
+}
+
+.streak-orbit-stars span {
+  position: absolute;
+  font-size: 18px;
+  color: #ffd700;
+  text-shadow: 0 0 15px #ffd700;
+}
+
+.streak-orbit-stars span:nth-child(1) {
+  top: 0;
+  left: 50%;
+}
+
+.streak-orbit-stars span:nth-child(2) {
+  bottom: 10%;
+  left: 5%;
+}
+
+.streak-orbit-stars span:nth-child(3) {
+  bottom: 10%;
+  right: 5%;
+}
+
+@keyframes starOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-orbit-stars {
+    animation: none;
+  }
+}
