@@ -799,3 +799,96 @@
     transition: none;
   }
 }
+/* MY STREAK IDENTITY — WORMHOLE */
+.streak-wormhole {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: #050509;
+  color: white;
+  animation: wormholeAppear 0.5s ease forwards;
+}
+
+.streak-wormhole::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid #a855f7;
+  box-shadow:
+    0 0 25px #a855f7,
+    0 0 65px #6d28d9,
+    inset 0 0 35px #9333ea;
+  animation: wormholeSpin 2s ease-in-out forwards;
+}
+
+.streak-wormhole-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  animation: identityReveal 0.8s ease 2s forwards;
+}
+
+.streak-wormhole-symbol {
+  font-size: 76px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 18px #c084fc);
+}
+
+.streak-wormhole-content h2 {
+  font-size: 28px;
+  color: #e9d5ff;
+  text-shadow: 0 0 18px #a855f7;
+  font-family: cursive;
+}
+
+.streak-wormhole-content p {
+  color: #c4b5fd;
+}
+
+@keyframes wormholeAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wormholeSpin {
+  0% {
+    transform: scale(0.1) rotate(0deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.5) rotate(240deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.7) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes identityReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-wormhole,
+  .streak-wormhole::before,
+  .streak-wormhole-content {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
+}
