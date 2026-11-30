@@ -1038,3 +1038,42 @@
     animation: none;
   }
 }
+/* GOLDEN IDENTITY SHOCKWAVE */
+
+.streak-wormhole-content {
+  position: relative;
+}
+
+.streak-wormhole-content::before {
+  content: "";
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 3px solid #ffd700;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow:
+    0 0 25px #ffd700,
+    0 0 60px #a855f7;
+  animation: goldenShockwave 1.5s ease-out 2s forwards;
+  pointer-events: none;
+}
+
+@keyframes goldenShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-wormhole-content::before {
+    animation: none;
+  }
+}
