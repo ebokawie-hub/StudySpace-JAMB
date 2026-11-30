@@ -953,3 +953,88 @@
     opacity: 0;
   }
 }
+/* ROYAL COSMIC IDENTITY REVEAL */
+
+.streak-wormhole-symbol {
+  position: relative;
+  display: inline-block;
+  animation: royalEmblemReveal 1.4s cubic-bezier(.17,.89,.32,1.49) 2s both;
+  filter:
+    drop-shadow(0 0 15px #c084fc)
+    drop-shadow(0 0 30px #ffd700);
+}
+
+.streak-wormhole-symbol::after {
+  content: "";
+  position: absolute;
+  inset: -35px;
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px #ffd700,
+    inset 0 0 20px #a855f7;
+  animation: royalOrbit 3s linear 2s infinite;
+}
+
+.streak-wormhole-content h2 {
+  background: linear-gradient(
+    90deg,
+    #fff1a8,
+    #ffd700,
+    #e9d5ff,
+    #fff1a8
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation:
+    royalTitleReveal 1.5s ease 2.8s both,
+    royalGoldShimmer 3s linear 4.3s infinite;
+}
+
+@keyframes royalEmblemReveal {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.3) rotate(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes royalOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes royalTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    letter-spacing: 12px;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 1px;
+    filter: blur(0);
+  }
+}
+
+@keyframes royalGoldShimmer {
+  to { background-position: 250% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-wormhole-symbol,
+  .streak-wormhole-symbol::after,
+  .streak-wormhole-content h2 {
+    animation: none;
+  }
+}
