@@ -1641,8 +1641,12 @@ $("#cancelProtectionBtn").addEventListener("click", () => {
   $("#dataProtectionPanel").classList.remove("active");
   $("#profilePanel").classList.add("active");
 });
+
 // STUDYSPACE THEME SETTINGS
-const themeSelect = document.querySelector("#themeSelect");
+const themeSelects = [
+  document.querySelector("#themeSelect"),
+  document.querySelector("#profileThemeSelect")
+].filter(Boolean);
 
 function applyTheme(theme) {
   document.body.classList.toggle(
@@ -1651,29 +1655,19 @@ function applyTheme(theme) {
   );
 
   localStorage.setItem("studyspace-theme", theme);
-}
 
-if (themeSelect) {
-  const savedTheme =
-    localStorage.getItem("studyspace-theme") || "light";
-
-  themeSelect.value = savedTheme;
-  applyTheme(savedTheme);
-
-  themeSelect.addEventListener("change", () => {
-    applyTheme(themeSelect.value);
+  themeSelects.forEach(select => {
+    select.value = theme;
   });
 }
-(async () => {
-  loadState();
-  await loadData();
 
-  await restoreStudentSession();
+const savedTheme =
+  localStorage.getItem("studyspace-theme") || "light";
 
-  connection();
-  render();
+applyTheme(savedTheme);
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-})();
+themeSelects.forEach(select => {
+  select.addEventListener("change", () => {
+    applyTheme(select.value);
+  });
+});
