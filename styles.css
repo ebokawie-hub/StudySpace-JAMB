@@ -1175,3 +1175,148 @@
   transform: scale(0.97);
   box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
 }
+
+/* =================================
+   STUDYSPACE — DISCORD DARK THEME
+================================= */
+
+body.dark-theme {
+  --ink: #e4e6eb;
+  --muted: #a0a5b1;
+  --bg: #1e1f22;
+  --line: #34363c;
+  --white: #2b2d31;
+  --purple2: #353044;
+
+  background: #1e1f22;
+  color: #e4e6eb;
+}
+
+body.dark-theme .sidebar,
+body.dark-theme .stat,
+body.dark-theme .panel,
+body.dark-theme .subject-card,
+body.dark-theme .topic-card,
+body.dark-theme .task-card,
+body.dark-theme .note-card,
+body.dark-theme .quiz-card {
+  background: #2b2d31;
+  color: #e4e6eb;
+  border-color: #3a3d44;
+}
+
+body.dark-theme .icon-btn,
+body.dark-theme .menu-btn {
+  background: #2b2d31;
+  color: #e4e6eb;
+  border-color: #3a3d44;
+}
+
+body.dark-theme .field,
+body.dark-theme .planner-form input,
+body.dark-theme .note-form input,
+body.dark-theme textarea,
+body.dark-theme select {
+  background: #1e1f22;
+  color: #e4e6eb;
+  border-color: #454852;
+}
+
+body.dark-theme .quick-row {
+  border-color: #3a3d44;
+}
+
+body.dark-theme .choice-card {
+  background: #2b2d31;
+  color: #e4e6eb;
+  border-color: #454852;
+}
+
+body.dark-theme .selected-summary {
+  background: #353044;
+  color: #e4e6eb;
+}
+
+body.dark-theme .option {
+  background: #232428;
+  color: #e4e6eb;
+  border-color: #454852;
+}
+
+body.dark-theme .option.selected {
+  background: #353044;
+}
+
+body.dark-theme .bar {
+  background: #41434b;
+}
+
+body.dark-theme footer {
+  border-color: #3a3d44;
+}
+
+/* ACCOUNT THEME SELECTOR */
+
+#accountPanel .theme-setting {
+  margin: 0 0 24px;
+  padding: 14px;
+  border: 1px solid #39404b;
+  border-radius: 12px;
+  background: #202329;
+}
+
+#accountPanel .theme-setting label {
+  margin-bottom: 9px;
+  color: #e4e6eb;
+  font-weight: 700;
+}
+
+#accountPanel .theme-setting select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #454852;
+  border-radius: 9px;
+  background: #1e1f22;
+  color: #ffffff;
+}
+
+/* ANIMATED GOOGLE-STYLE GRADIENT INPUTS */
+
+#accountPanel .account-card input {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(#1e1f22, #1e1f22) padding-box,
+    linear-gradient(
+      120deg,
+      #4285F4,
+      #9B72CB,
+      #D96570,
+      #4285F4
+    ) border-box;
+  background-size: 100% 100%, 250% 250%;
+  animation: studyInputGlow 6s ease infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+#accountPanel .account-card input:focus {
+  box-shadow:
+    0 0 12px rgba(66, 133, 244, 0.3),
+    0 0 22px rgba(155, 114, 203, 0.2);
+  animation-duration: 2.5s;
+}
+
+@keyframes studyInputGlow {
+  0%, 100% {
+    background-position: 0 0, 0% 50%;
+  }
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #accountPanel .account-card input {
+    animation: none;
+  }
+}
