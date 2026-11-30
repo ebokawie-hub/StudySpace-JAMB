@@ -1147,12 +1147,14 @@ function normalizeStudentData(data) {
     quizHistory: Array.isArray(data.quizHistory)
       ? data.quizHistory
       : [],
-    studyActivity:
+       studyActivity:
       data.studyActivity &&
       typeof data.studyActivity === "object" &&
       !Array.isArray(data.studyActivity)
         ? data.studyActivity
-        : {}
+        : {},
+    streakIdentitySetupComplete:
+  data.streakIdentitySetupComplete === true
   };
 }
 // READ AND BACK UP BOTH VERSIONS OF AN ACCOUNT'S DATA
