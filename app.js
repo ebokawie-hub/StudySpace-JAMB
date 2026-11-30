@@ -1118,6 +1118,15 @@ function getStreakIdentity(goal) {
 
   return identities[Math.min(5, Math.max(1, Number(goal) || 3))];
 }
+function setStreakGoal(goal) {
+  const selectedGoal = Math.min(5, Math.max(1, Number(goal) || 3));
+
+  state.dailyGoal = selectedGoal;
+  state.streakIdentitySetupComplete = true;
+
+  save();
+  overview();
+}
 // VALIDATE STUDENT DATA BEFORE USING IT
 function normalizeStudentData(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
