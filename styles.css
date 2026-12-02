@@ -1372,3 +1372,102 @@ body:not(.dark-theme) .streak-choice-buttons button:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 14px rgba(81, 65, 138, 0.09);
 }
+/* =========================================
+   STUDYSPACE — LIGHT THEME GOLDEN STREAK
+   Dark theme remains unchanged
+========================================= */
+
+body:not(.dark-theme) .streak-panel {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(230, 174, 65, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #fffdf7, #fff8e9);
+
+  border: 1px solid #ead6a5;
+
+  box-shadow:
+    0 10px 30px rgba(150, 110, 35, 0.09),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+body:not(.dark-theme) .streak-panel::before {
+  background: rgba(230, 174, 65, 0.2);
+}
+
+body:not(.dark-theme) .streak-panel::after {
+  opacity: 0.12;
+  filter: sepia(1);
+}
+
+body:not(.dark-theme) .streak-heading h2 {
+  color: #9b7020;
+  text-shadow: 0 2px 12px rgba(218, 168, 67, 0.15);
+}
+
+body:not(.dark-theme) .streak-panel > p {
+  color: #81704f;
+}
+
+body:not(.dark-theme) .streak-flame {
+  background: linear-gradient(
+    145deg,
+    #fff0bd,
+    #f5d78b
+  );
+  border: 1px solid #e8c777;
+  box-shadow: 0 0 24px rgba(218, 168, 67, 0.2);
+}
+
+/* Dormant — soft muted gold */
+body:not(.dark-theme) .streak-panel.awakening-0 {
+  background: linear-gradient(135deg, #faf8f1, #f3eee1);
+  border-color: #e5dfce;
+  box-shadow: inset 0 0 25px rgba(150, 130, 85, 0.05);
+}
+
+body:not(.dark-theme) .streak-panel.awakening-0 .streak-flame {
+  filter: grayscale(0.7);
+  opacity: 0.45;
+  animation: none;
+}
+
+/* First spark */
+body:not(.dark-theme) .streak-panel.awakening-1 {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(240, 194, 94, 0.13), transparent 50%),
+    linear-gradient(135deg, #fffdf7, #fff9eb);
+  border-color: #ead9ae;
+  box-shadow: 0 8px 22px rgba(180, 140, 55, 0.09);
+}
+
+/* Growing golden light */
+body:not(.dark-theme) .streak-panel.awakening-2 {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(240, 194, 94, 0.24), transparent 52%),
+    linear-gradient(135deg, #fffaf0, #fff2d5);
+  border-color: #e8c777;
+  box-shadow: 0 10px 28px rgba(190, 145, 45, 0.16);
+}
+
+/* Fully awakened — rich champagne gold */
+body:not(.dark-theme) .streak-panel.awakening-3 {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 211, 112, 0.38), transparent 55%),
+    linear-gradient(135deg, #fff6df, #ffedc2);
+  border-color: #dcb65b;
+  box-shadow:
+    0 12px 32px rgba(190, 145, 45, 0.2),
+    inset 0 0 25px rgba(230, 185, 85, 0.08);
+}
+
+/* Keep the flame animation as progress grows */
+body:not(.dark-theme) .streak-panel.awakening-1 .streak-flame,
+body:not(.dark-theme) .streak-panel.awakening-2 .streak-flame,
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-flame {
+  filter: none;
+  opacity: 1;
+  animation: streakFlameFloat 2.4s ease-in-out infinite;
+}
