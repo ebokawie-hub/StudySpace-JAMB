@@ -1599,3 +1599,71 @@ body:not(.dark-theme) .streak-panel.awakening-3 .streak-edge-light {
     animation: none;
   }
 }
+/* =========================================
+   STUDYSPACE — DARK THEME STREAK EDGE LIGHT
+========================================= */
+
+body.dark-theme .streak-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+body.dark-theme .streak-panel > *:not(.streak-edge-light) {
+  position: relative;
+  z-index: 1;
+}
+
+body.dark-theme .streak-edge-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from var(--streak-angle),
+    #4285F4,
+    #8B5CF6,
+    #D965D9,
+    #FF6B8A,
+    #4285F4
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0.85;
+
+  filter:
+    drop-shadow(0 0 5px rgba(66, 133, 244, 0.7))
+    drop-shadow(0 0 9px rgba(155, 114, 203, 0.55))
+    drop-shadow(0 0 12px rgba(217, 101, 217, 0.35));
+
+  animation: streakEdgeRotation 4s linear infinite;
+}
+
+/* Stronger glow as the streak awakens */
+
+body.dark-theme .streak-panel.awakening-0 .streak-edge-light {
+  opacity: 0.45;
+}
+
+body.dark-theme .streak-panel.awakening-1 .streak-edge-light {
+  opacity: 0.7;
+}
+
+body.dark-theme .streak-panel.awakening-2 .streak-edge-light {
+  opacity: 0.9;
+}
+
+body.dark-theme .streak-panel.awakening-3 .streak-edge-light {
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 7px rgba(66, 133, 244, 0.9))
+    drop-shadow(0 0 13px rgba(155, 114, 203, 0.8))
+    drop-shadow(0 0 19px rgba(217, 101, 217, 0.65));
+}
