@@ -2188,3 +2188,54 @@ body:not(.dark-theme) #accountPanel .auth-divider::after {
 body:not(.dark-theme) #profilePanel #profileSync {
   color: #39784b;
 }
+/* PREMIUM PROFILE THEME SELECTOR */
+
+#profilePanel .theme-setting {
+  padding: 14px 16px;
+  margin: 18px 0;
+  border-radius: 17px;
+  background: rgba(217, 182, 95, 0.08);
+  border: 1px solid rgba(217, 182, 95, 0.22);
+}
+
+#profilePanel .theme-setting label {
+  display: block;
+  margin-bottom: 9px;
+  color: #e8cc88;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+#profilePanel #profileThemeSelect {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #202331;
+  color: #f5dfaa;
+  border: 1px solid #8e713a;
+  font-weight: 650;
+  cursor: pointer;
+  outline: none;
+}
+
+#profilePanel #profileThemeSelect:focus {
+  border-color: #f0cd78;
+  box-shadow: 0 0 0 3px rgba(217, 182, 95, 0.14);
+}
+
+body:not(.dark-theme) #profilePanel .theme-setting {
+  background: rgba(185, 149, 78, 0.08);
+  border-color: #e2d2ad;
+}
+
+body:not(.dark-theme) #profilePanel .theme-setting label {
+  color: #805d1d;
+}
+
+body:not(.dark-theme) #profilePanel #profileThemeSelect {
+  background-color: #fffdf8;
+  color: #51452d;
+  border-color: #d8c28d;
+}
