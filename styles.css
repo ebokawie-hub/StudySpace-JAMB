@@ -1510,3 +1510,92 @@ body:not(.dark-theme) .streak-panel.awakening-3 .streak-flame {
     0 0 22px rgba(255, 195, 65, 0.55),
     0 0 45px rgba(235, 160, 35, 0.3);
 }
+/* =========================================
+   STUDYSPACE — ANIMATED STREAK EDGE LIGHT
+   LIGHT MODE ONLY
+========================================= */
+
+@property --streak-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes streakEdgeRotation {
+  to {
+    --streak-angle: 360deg;
+  }
+}
+
+body:not(.dark-theme) .streak-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+body:not(.dark-theme) .streak-panel > *:not(.streak-edge-light) {
+  position: relative;
+  z-index: 1;
+}
+
+body:not(.dark-theme) .streak-edge-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from var(--streak-angle),
+    #4285F4,
+    #9B72CB,
+    #D96570,
+    #F5C45E,
+    #ffffff,
+    #4285F4
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0.85;
+
+  filter:
+    drop-shadow(0 0 3px rgba(66, 133, 244, 0.35))
+    drop-shadow(0 0 5px rgba(217, 101, 112, 0.25));
+
+  animation: streakEdgeRotation 5s linear infinite;
+}
+
+/* Brighter lighting as the streak awakens */
+
+body:not(.dark-theme) .streak-panel.awakening-0 .streak-edge-light {
+  opacity: 0.35;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-1 .streak-edge-light {
+  opacity: 0.6;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-2 .streak-edge-light {
+  opacity: 0.85;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-edge-light {
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 5px rgba(66, 133, 244, 0.5))
+    drop-shadow(0 0 9px rgba(217, 101, 112, 0.4))
+    drop-shadow(0 0 12px rgba(245, 196, 94, 0.35));
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.dark-theme) .streak-edge-light {
+    animation: none;
+  }
+}
