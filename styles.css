@@ -105,7 +105,9 @@
   color: #ededed;
   border: 1px solid #303936;
   border-radius: 14px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+ box-shadow:
+  0 0 30px #ff6b00,
+  0 0 65px rgba(208, 0, 0, 0.75);
 }
 
 #accountPanel h2 {
