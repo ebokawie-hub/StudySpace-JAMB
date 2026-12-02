@@ -989,26 +989,30 @@ async function handleStudentLogin(user) {
   }
 }
 async function restoreStudentSession() {
-  if (!supabaseClient) return;
-
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (error) {
-    console.error("Session restore failed:", error.message);
+  if (typeof supabaseClient === "undefined" || !supabaseClient) {
+    $("#accountBtn").textContent = "Sign in";
     return;
   }
 
-  const user = data.session?.user || null;
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
 
-  if (user) {
-    await handleStudentLogin(user);
-  } else {
-    cloudUser = null;
+    if (error) {
+      console.error("Session restore failed:", error.message);
+      return;
+    }
 
-    localStorage.removeItem(ACTIVE_USER_KEY);
+    const user = data.session?.user || null;
 
-    $("#accountBtn").textContent = "Sign in";
+    if (user) {
+      await handleStudentLogin(user);
+    } else {
+      cloudUser = null;
+      localStorage.removeItem(ACTIVE_USER_KEY);
+      $("#accountBtn").textContent = "Sign in";
+    }
+  } catch (err) {
+    console.error("Unexpected auth error on refresh:", err);
   }
 }
 
@@ -1676,13 +1680,18 @@ themeSelects.forEach(select => {
 // STUDYSPACE APP STARTUP
 (async () => {
   loadState();
-
   await loadData();
 
-  await restoreStudentSession();
-
+  // 1. Render the dashboard immediately so it never stays blank on refresh
   connection();
-  render();
+  setView("overview");
+
+  // 2. Restore cloud session safely without blocking the UI
+  try {
+    await restoreStudentSession();
+  } catch (error) {
+    console.error("Startup session check failed:", error);
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(error => {
