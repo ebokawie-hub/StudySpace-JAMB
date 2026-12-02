@@ -1667,3 +1667,55 @@ body.dark-theme .streak-panel.awakening-3 .streak-edge-light {
     drop-shadow(0 0 13px rgba(155, 114, 203, 0.8))
     drop-shadow(0 0 19px rgba(217, 101, 217, 0.65));
 }
+/* =========================================
+   LIGHT MODE — VIBRANT STREAK EDGE POLISH
+========================================= */
+
+body:not(.dark-theme) .streak-edge-light {
+  background: conic-gradient(
+    from var(--streak-angle),
+    #2878ff,
+    #8755ed,
+    #e34f91,
+    #ff8b55,
+    #f4bd42,
+    #ffffff,
+    #2878ff
+  );
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(0 0 4px rgba(40, 120, 255, 0.55))
+    drop-shadow(0 0 7px rgba(135, 85, 237, 0.5))
+    drop-shadow(0 0 9px rgba(227, 79, 145, 0.4))
+    drop-shadow(0 0 11px rgba(244, 189, 66, 0.35));
+}
+
+/* Stronger lighting at higher awakening stages */
+
+body:not(.dark-theme) .streak-panel.awakening-2 .streak-edge-light {
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 6px rgba(40, 120, 255, 0.65))
+    drop-shadow(0 0 10px rgba(135, 85, 237, 0.6))
+    drop-shadow(0 0 13px rgba(227, 79, 145, 0.5));
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-edge-light {
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 8px rgba(40, 120, 255, 0.75))
+    drop-shadow(0 0 13px rgba(135, 85, 237, 0.7))
+    drop-shadow(0 0 17px rgba(227, 79, 145, 0.6))
+    drop-shadow(0 0 20px rgba(244, 189, 66, 0.5));
+}
+
+/* Improve Change Identity button readability */
+
+body:not(.dark-theme) .change-streak-identity-btn {
+  color: #805b13;
+  font-weight: 750;
+  text-shadow: none;
+  border-color: #dcb65b;
+}
