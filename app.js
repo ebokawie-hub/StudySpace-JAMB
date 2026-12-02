@@ -350,6 +350,7 @@ $("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. ðŸ
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="grid two-col streak-goal-grid">
   <section class="panel streak-panel awakening-${awakeningStage}">
+  <span class="streak-edge-light" aria-hidden="true"></span>
     <div class="streak-heading">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
