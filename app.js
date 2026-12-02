@@ -907,6 +907,28 @@ function combineUnique(first, second) {
     studyActivity
   };
 }
+function updateHeaderAccount(user) {
+  const accountBtn = $("#accountBtn");
+  const avatarBtn = $("#headerAvatarBtn");
+  const avatar = $("#headerAvatar");
+
+  if (user) {
+    const details = user.user_metadata || {};
+
+    avatar.src =
+      details.avatar_url ||
+      details.picture ||
+      "https://www.gravatar.com/avatar/?d=mp";
+
+    avatarBtn.style.display = "flex";
+    accountBtn.style.display = "none";
+  } else {
+    avatarBtn.style.display = "none";
+    avatar.removeAttribute("src");
+    accountBtn.style.display = "";
+    accountBtn.textContent = "Sign in";
+  }
+}
 async function handleStudentLogin(user) {
   if (!user || !supabaseClient) return;
 
@@ -917,7 +939,7 @@ async function handleStudentLogin(user) {
     user.id
   );
 
-  $("#accountBtn").textContent = "Account";
+updateHeaderAccount(user);
 
   try {
     const pending = getPendingAccountChoice();
@@ -996,7 +1018,7 @@ async function handleStudentLogin(user) {
 }
 async function restoreStudentSession() {
   if (typeof supabaseClient === "undefined" || !supabaseClient) {
-    $("#accountBtn").textContent = "Sign in";
+   updateHeaderAccount(null);
     return;
   }
 
@@ -1013,9 +1035,9 @@ async function restoreStudentSession() {
     if (user) {
       await handleStudentLogin(user);
     } else {
-      cloudUser = null;
-      localStorage.removeItem(ACTIVE_USER_KEY);
-      $("#accountBtn").textContent = "Sign in";
+     cloudUser = null;
+localStorage.removeItem(ACTIVE_USER_KEY);
+updateHeaderAccount(null);
     }
   } catch (err) {
     console.error("Unexpected auth error on refresh:", err);
