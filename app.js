@@ -647,6 +647,11 @@ $("#accountBtn").addEventListener("click", () => {
     $("#accountPanel").classList.add("active");
   }
 });
+$("#headerAvatarBtn").addEventListener("click", () => {
+  if (cloudUser) {
+    openStudentProfile();
+  }
+});
 
 $("#accountCloseBtn").addEventListener("click", () => {
   $("#accountPanel").classList.remove("active");
@@ -1510,6 +1515,13 @@ function openStudentProfile() {
     details.avatar_url ||
     details.picture ||
     "https://www.gravatar.com/avatar/?d=mp";
+const headerAvatar = $("#headerAvatar");
+const headerAvatarBtn = $("#headerAvatarBtn");
+
+if (headerAvatar && headerAvatarBtn) {
+  headerAvatar.src = $("#profileAvatar").src;
+  headerAvatarBtn.style.display = "flex";
+}  
 
   const subjects = state.selectedSubjects || [];
 
@@ -1606,6 +1618,8 @@ async function signOutForAccountSwitch() {
   cloudUser = null;
 
   localStorage.removeItem(ACTIVE_USER_KEY);
+  $("#headerAvatarBtn").style.display = "none";
+$("#headerAvatar").removeAttribute("src");
 
   $("#dataProtectionPanel").classList.remove("active");
   $("#profilePanel").classList.remove("active");
