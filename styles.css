@@ -2239,3 +2239,62 @@ body:not(.dark-theme) #profilePanel #profileThemeSelect {
   color: #51452d;
   border-color: #d8c28d;
 }
+
+/* =====================================
+   STUDYSPACE PERFORMANCE OPTIMISATION
+   STEP 1 — LIGHTER MOBILE EFFECTS
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* Lighter streak border glow */
+  .streak-edge-light {
+    filter: drop-shadow(
+      0 0 3px rgba(66, 133, 244, 0.4)
+    ) !important;
+  }
+
+  /* Reduce background blur */
+  .streak-panel::before {
+    filter: blur(18px);
+  }
+
+  /* Fire Sprint: lighter blur */
+  .fire-sprint-burst {
+    filter: blur(3px);
+  }
+
+  .fire-sprint-burst::before {
+    filter: blur(7px);
+  }
+
+  /* Reduce expensive glowing shadows */
+  .fire-sprint-core {
+    box-shadow:
+      0 0 24px #ff6b00,
+      0 0 55px rgba(208, 0, 0, 0.65);
+  }
+
+  .fire-sprint-ember {
+    box-shadow: 0 0 8px #ff6b00;
+  }
+
+  /* Lighter wormhole lighting */
+  .streak-wormhole::before {
+    box-shadow:
+      0 0 15px #a855f7,
+      inset 0 0 18px #9333ea;
+  }
+
+  .streak-wormhole-symbol {
+    filter: drop-shadow(
+      0 0 9px rgba(192, 132, 252, 0.7)
+    );
+  }
+
+  .streak-wormhole-symbol::after {
+    box-shadow:
+      0 0 10px #ffd700,
+      inset 0 0 10px #a855f7;
+  }
+}
