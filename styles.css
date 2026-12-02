@@ -1471,3 +1471,42 @@ body:not(.dark-theme) .streak-panel.awakening-3 .streak-flame {
   opacity: 1;
   animation: streakFlameFloat 2.4s ease-in-out infinite;
 }
+/* LIGHT THEME — DYNAMIC GOLDEN AWAKENING */
+
+body:not(.dark-theme) .streak-panel {
+  transition:
+    background 0.8s ease,
+    box-shadow 0.8s ease,
+    border-color 0.8s ease;
+}
+
+body:not(.dark-theme) .streak-panel::before {
+  transition:
+    opacity 0.8s ease,
+    background 0.8s ease;
+  opacity: 0.7;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-1::before {
+  background: rgba(255, 193, 72, 0.28);
+}
+
+body:not(.dark-theme) .streak-panel.awakening-2::before {
+  background: rgba(255, 184, 48, 0.45);
+  opacity: 0.9;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3::before {
+  background: rgba(255, 174, 30, 0.65);
+  opacity: 1;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-2 .streak-flame {
+  box-shadow: 0 0 30px rgba(235, 174, 48, 0.35);
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-flame {
+  box-shadow:
+    0 0 22px rgba(255, 195, 65, 0.55),
+    0 0 45px rgba(235, 160, 35, 0.3);
+}
