@@ -1745,3 +1745,224 @@ body:not(.dark-theme) .change-streak-identity-btn {
   object-fit: cover;
   border-radius: 50%;
 }
+/* =================================
+   PREMIUM STUDYSPACE ACCOUNT PANEL
+================================= */
+
+#accountPanel .account-card {
+  width: min(92%, 440px);
+  padding: 32px 28px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #171923, #202331);
+  border: 1px solid rgba(224, 185, 91, 0.35);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(224, 185, 91, 0.08);
+  color: #f7f4ed;
+  animation: accountCardEnter 0.35s ease;
+}
+
+@keyframes accountCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f5d98a, #b98932);
+  color: #171923;
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 0 25px rgba(224, 185, 91, 0.25);
+}
+
+.auth-brand h2 {
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: 0.5px;
+}
+
+.auth-brand p,
+#accountPanel .account-card > p {
+  color: #b9b8c2;
+}
+
+#accountPanel label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #e8cf91;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#accountPanel input,
+#accountPanel select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #414452;
+  background: #11141d;
+  color: #fff;
+  outline: none;
+}
+
+#accountPanel input:focus,
+#accountPanel select:focus {
+  border-color: #d9b65f;
+  box-shadow: 0 0 0 3px rgba(217, 182, 95, 0.13);
+}
+
+#accountPanel .account-card button {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 12px;
+  border-radius: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#accountPanel #emailSignupBtn {
+  background: linear-gradient(135deg, #f4d98e, #c39843);
+  color: #171923;
+  border: none;
+}
+
+#accountPanel #emailLoginBtn {
+  background: transparent;
+  color: #f1d58c;
+  border: 1px solid #b9954e;
+}
+
+#accountPanel #googleLoginBtn {
+  background: #fff;
+  color: #252525;
+  border: 1px solid #ddd;
+}
+
+#accountPanel .account-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 10px;
+  color: #9295a2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #414452;
+}
+
+#accountPanel #accountCloseBtn {
+  background: transparent;
+  color: #b9b8c2;
+  border: 1px solid #414452;
+}
+
+#accountMessage {
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+/* PREMIUM ACCOUNT PANEL — LIGHT MODE */
+
+body:not(.dark-theme) #accountPanel .account-card {
+  background: linear-gradient(145deg, #fffdf8, #f4efe3);
+  color: #29251d;
+  border: 1px solid #dfc783;
+  box-shadow:
+    0 25px 70px rgba(91, 70, 30, 0.15),
+    0 0 25px rgba(210, 174, 91, 0.12);
+}
+
+body:not(.dark-theme) #accountPanel .auth-brand p,
+body:not(.dark-theme) #accountPanel .account-card > p {
+  color: #777064;
+}
+
+body:not(.dark-theme) #accountPanel label {
+  color: #88651f;
+}
+
+body:not(.dark-theme) #accountPanel input,
+body:not(.dark-theme) #accountPanel select {
+  background: #fff;
+  color: #29251d;
+  border: 1px solid #ded4bd;
+}
+
+body:not(.dark-theme) #accountPanel input:focus,
+body:not(.dark-theme) #accountPanel select:focus {
+  border-color: #b9954e;
+  box-shadow: 0 0 0 3px rgba(185, 149, 78, 0.13);
+}
+
+body:not(.dark-theme) #accountPanel #emailLoginBtn {
+  color: #805d1d;
+  border-color: #c5a45e;
+}
+
+body:not(.dark-theme) #accountPanel #accountCloseBtn {
+  color: #655d50;
+  border-color: #ded4bd;
+}
+
+body:not(.dark-theme) #accountPanel .auth-divider {
+  color: #8d8371;
+}
+
+body:not(.dark-theme) #accountPanel .auth-divider::before,
+body:not(.dark-theme) #accountPanel .auth-divider::after {
+  background: #ded4bd;
+}
+/* GOOGLE SIGN-IN BRANDING */
+
+.google-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285F4;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+#accountPanel #googleLoginBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 750;
+}
