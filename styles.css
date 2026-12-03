@@ -2300,3 +2300,9 @@ body:not(.dark-theme) #profilePanel #profileThemeSelect {
       inset 0 0 10px #a855f7;
   }
 }
+/* TEMPORARY TEST — STREAK BORDER ANIMATION */
+@media (max-width: 700px) {
+  .streak-edge-light {
+    animation: none !important;
+  }
+}
