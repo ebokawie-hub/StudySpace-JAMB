@@ -1736,3 +1736,10 @@ themeSelects.forEach(select => {
     });
   }
 })();
+// PAUSE STUDYSPACE ANIMATIONS WHEN TAB IS HIDDEN
+document.addEventListener("visibilitychange", () => {
+  document.body.classList.toggle(
+    "studyspace-tab-hidden",
+    document.hidden
+  );
+});
