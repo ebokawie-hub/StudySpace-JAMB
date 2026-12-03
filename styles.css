@@ -2306,9 +2306,3 @@ body:not(.dark-theme) #profilePanel #profileThemeSelect {
     animation: none !important;
   }
 }
-/* PAUSE CSS ANIMATIONS WHEN STUDYSPACE IS HIDDEN */
-body.studyspace-tab-hidden *,
-body.studyspace-tab-hidden *::before,
-body.studyspace-tab-hidden *::after {
-  animation-play-state: paused !important;
-}
