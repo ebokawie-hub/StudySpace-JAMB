@@ -1743,3 +1743,52 @@ document.addEventListener("visibilitychange", () => {
     document.hidden
   );
 });
+// STUDYSPACE STREAK BORDER ANIMATION CONTROLLER
+let streakAnimationFrame = null;
+let streakRotation = 0;
+let streakLastTime = null;
+
+function animateStreakBorder(timestamp) {
+  if (document.hidden) {
+    streakAnimationFrame = null;
+    streakLastTime = null;
+    return;
+  }
+
+  if (streakLastTime !== null) {
+    const elapsed = timestamp - streakLastTime;
+    streakRotation = (streakRotation + elapsed * 0.072) % 360;
+  }
+
+  streakLastTime = timestamp;
+
+  document.querySelectorAll(".streak-edge-light").forEach(border => {
+    border.style.setProperty(
+      "--streak-angle",
+      `${streakRotation}deg`
+    );
+  });
+
+  streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
+}
+
+function startStreakBorderAnimation() {
+  if (streakAnimationFrame !== null || document.hidden) return;
+
+  streakLastTime = null;
+  streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (streakAnimationFrame !== null) {
+      cancelAnimationFrame(streakAnimationFrame);
+      streakAnimationFrame = null;
+    }
+    streakLastTime = null;
+  } else {
+    startStreakBorderAnimation();
+  }
+});
+
+startStreakBorderAnimation();
