@@ -1828,22 +1828,18 @@ function animateStreakBorder(timestamp) {
 }
 
 function startStreakBorderAnimation() {
-  if (streakAnimationFrame !== null || document.hidden) return;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (
+    streakAnimationFrame !== null ||
+    document.hidden ||
+    reducedMotion
+  ) return;
 
   streakLastTime = null;
   streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
 }
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    if (streakAnimationFrame !== null) {
-      cancelAnimationFrame(streakAnimationFrame);
-      streakAnimationFrame = null;
-    }
-    streakLastTime = null;
-  } else {
-    startStreakBorderAnimation();
-  }
-});
 
 startStreakBorderAnimation();
