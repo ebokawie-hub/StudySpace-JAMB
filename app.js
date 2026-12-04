@@ -1787,6 +1787,16 @@ function applyPerformanceMode(mode) {
 }
 
 applyPerformanceMode(getPerformanceMode());
+const performanceModeSelect =
+  document.querySelector("#performanceModeSelect");
+
+if (performanceModeSelect) {
+  performanceModeSelect.value = getPerformanceMode();
+
+  performanceModeSelect.addEventListener("change", () => {
+    applyPerformanceMode(performanceModeSelect.value);
+  });
+}
 
 
 // STUDYSPACE APP STARTUP
