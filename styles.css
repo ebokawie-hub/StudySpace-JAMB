@@ -2313,3 +2313,9 @@ body:not(.dark-theme) #profilePanel #profileThemeSelect {
 body.studyspace-tab-hidden .streak-edge-light {
   animation-play-state: paused !important;
 }
+/* ADAPTIVE FIRE SPRINT PERFORMANCE */
+@media (max-width: 700px) {
+  .fire-sprint-ember {
+    box-shadow: 0 0 6px #ff6b00;
+  }
+}
