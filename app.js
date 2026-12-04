@@ -1882,6 +1882,8 @@ borders.forEach(border => {
     `${streakRotation}deg`
   );
 });
+    streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
+}
 function startStreakBorderAnimation() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
