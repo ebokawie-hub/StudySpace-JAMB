@@ -1,3 +1,18 @@
+// STUDYSPACE ADAPTIVE PERFORMANCE DETECTOR
+function getDevicePerformanceLevel() {
+  const cores = navigator.hardwareConcurrency || 2;
+  const memory = navigator.deviceMemory || 2;
+
+  if (cores <= 2 || memory <= 2) {
+    return "low";
+  }
+
+  if (cores <= 4 || memory <= 4) {
+    return "medium";
+  }
+
+  return "high";
+}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let syllabus={}, state={progress:{},tasks:[],notes:[],quizHistory:[]}, view="overview", quiz=null;
 // STUDENT DATA STORAGE MANAGER
@@ -265,7 +280,33 @@ function showFireSprint() {
   const overlay = document.createElement("div");
   overlay.className = "fire-sprint-overlay";
 
-  overlay.innerHTML = `
+const performanceLevel = getDevicePerformanceLevel();
+
+const emberCount =
+  performanceLevel === "low" ? 2 :
+  performanceLevel === "medium" ? 3 : 4;
+
+const embers = Array.from(
+  { length: emberCount },
+  (_, index) =>
+    `<span class="fire-sprint-ember ember-${index + 1}"></span>`
+).join("");
+
+overlay.innerHTML = `
+  <div class="fire-sprint-burst">
+    <span class="fire-sprint-core"></span>
+    ${embers}
+  </div>
+
+  <div class="fire-sprint-message">
+    <p>DAILY GOAL COMPLETE</p>
+    <strong>${streak}</strong>
+    <span>DAY STREAK 🔥</span>
+    <p>You're building something amazing!</p>
+  </div>
+
+  <small>Tap anywhere to skip</small>
+`;
     <div class="fire-sprint-burst">
       <span class="fire-sprint-core"></span>
       <span class="fire-sprint-ember ember-one"></span>
