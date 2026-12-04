@@ -2336,3 +2336,16 @@ body.performance-mode .fire-sprint-burst {
 body.performance-mode .fire-sprint-ember {
   box-shadow: 0 0 4px #ff6b00;
 }
+/* REDUCE REPEATING DECORATIVE ANIMATIONS IN PERFORMANCE MODE */
+body.performance-mode .streak-flame,
+body.performance-mode .streak-orbit-stars,
+body.performance-mode .streak-wormhole-symbol::after,
+body.performance-mode .fire-sprint-core,
+body.performance-mode .fire-sprint-ember,
+body.performance-mode #accountPanel .account-card input {
+  animation: none !important;
+}
+
+body.performance-mode .streak-wormhole-content h2 {
+  animation: royalTitleReveal 1.5s ease 2.8s both !important;
+}
