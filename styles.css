@@ -2323,3 +2323,16 @@ body.studyspace-tab-hidden .streak-edge-light {
     box-shadow: 0 0 6px #ff6b00;
   }
 }
+/* STUDYSPACE PERFORMANCE MODE */
+body.performance-mode .streak-edge-light {
+  filter: none !important;
+  opacity: 0.65;
+}
+
+body.performance-mode .fire-sprint-burst {
+  filter: none !important;
+}
+
+body.performance-mode .fire-sprint-ember {
+  box-shadow: 0 0 4px #ff6b00;
+}
