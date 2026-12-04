@@ -286,10 +286,17 @@ const emberCount =
   performanceLevel === "low" ? 2 :
   performanceLevel === "medium" ? 3 : 4;
 
+const emberClasses = [
+  "ember-one",
+  "ember-two",
+  "ember-three",
+  "ember-four"
+];
+
 const embers = Array.from(
   { length: emberCount },
   (_, index) =>
-    `<span class="fire-sprint-ember ember-${index + 1}"></span>`
+    `<span class="fire-sprint-ember ${emberClasses[index]}"></span>`
 ).join("");
 
 overlay.innerHTML = `
