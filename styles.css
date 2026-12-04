@@ -488,6 +488,10 @@
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
+    .streak-edge-light {
+    animation: none !important;
+    filter: none !important;
+  }
 }
 
 /* PREMIUM STUDY STREAK CARD */
