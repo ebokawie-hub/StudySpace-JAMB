@@ -13,6 +13,15 @@ function getDevicePerformanceLevel() {
 
   return "high";
 }
+// STUDYSPACE ADAPTIVE VISUAL LIMITS
+function getParticleLimit() {
+  const level = getDevicePerformanceLevel();
+
+  if (level === "low") return 2;
+  if (level === "medium") return 3;
+
+  return 6;
+}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let syllabus={}, state={progress:{},tasks:[],notes:[],quizHistory:[]}, view="overview", quiz=null;
 // STUDENT DATA STORAGE MANAGER
@@ -282,10 +291,7 @@ function showFireSprint() {
 
 const performanceLevel = getDevicePerformanceLevel();
 
-const emberCount =
-  performanceLevel === "low" ? 2 :
-  performanceLevel === "medium" ? 3 : 4;
-
+const emberCount = Math.min(getParticleLimit(), 4);
 const emberClasses = [
   "ember-one",
   "ember-two",
