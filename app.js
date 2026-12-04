@@ -1767,6 +1767,26 @@ themeSelects.forEach(select => {
     applyTheme(select.value);
   });
 });
+// STUDYSPACE PERFORMANCE MODE
+function getPerformanceMode() {
+  return localStorage.getItem("studyspace-performance-mode") || "auto";
+}
+
+function applyPerformanceMode(mode) {
+  localStorage.setItem("studyspace-performance-mode", mode);
+
+  document.body.classList.toggle(
+    "performance-mode",
+    mode === "performance"
+  );
+
+  document.body.classList.toggle(
+    "full-experience-mode",
+    mode === "full"
+  );
+}
+
+applyPerformanceMode(getPerformanceMode());
 
 
 // STUDYSPACE APP STARTUP
