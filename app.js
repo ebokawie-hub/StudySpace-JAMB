@@ -377,7 +377,11 @@ function checkFireSprintGoal() {
 function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function setView(v){view=v;document.querySelector(".sidebar").classList.remove("open");;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render()}
+function setView(v){view=v;document.querySelector(".sidebar").classList.remove("open");;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render();
+document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
+  detail: { view: v }
+}));
+}
 
 function render(){const names={overview:"Good study day!",subjects:"Choose your UTME subjects",syllabus:"Your syllabus tracker",planner:"Your study planner",notes:"Your study notes",cbt:"CBT practice"};$("#pageTitle").textContent=names[view];({overview:overview,subjects:subjectsView,syllabus:syllabusView,planner:plannerView,notes:notesView,cbt:cbtView}[view])()}
 function overview(){
@@ -1864,16 +1868,20 @@ function animateStreakBorder(timestamp) {
 
   streakLastTime = timestamp;
 
-  document.querySelectorAll(".streak-edge-light").forEach(border => {
-    border.style.setProperty(
-      "--streak-angle",
-      `${streakRotation}deg`
-    );
-  });
+const borders = document.querySelectorAll(".streak-edge-light");
 
-  streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
+if (borders.length === 0) {
+  streakAnimationFrame = null;
+  streakLastTime = null;
+  return;
 }
 
+borders.forEach(border => {
+  border.style.setProperty(
+    "--streak-angle",
+    `${streakRotation}deg`
+  );
+});
 function startStreakBorderAnimation() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -1884,9 +1892,14 @@ function startStreakBorderAnimation() {
     document.hidden ||
     reducedMotion
   ) return;
-
+if (!document.querySelector(".streak-edge-light")) return;
   streakLastTime = null;
   streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
 }
 
 startStreakBorderAnimation();
+document.addEventListener("studyspace-view-changed", (event) => {
+  if (event.detail?.view === "overview") {
+    startStreakBorderAnimation();
+  }
+});
