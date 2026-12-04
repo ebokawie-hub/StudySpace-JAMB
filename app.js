@@ -320,6 +320,7 @@ overlay.innerHTML = `
 
   <small>Tap anywhere to skip</small>
 `;
+  overlay.innerHTML = `
     <div class="fire-sprint-burst">
       <span class="fire-sprint-core"></span>
       <span class="fire-sprint-ember ember-one"></span>
