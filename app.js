@@ -1773,11 +1773,28 @@ function getPerformanceMode() {
 }
 
 function applyPerformanceMode(mode) {
-  localStorage.setItem("studyspace-performance-mode", mode);
+  const deviceLevel = getDevicePerformanceLevel();
+
+  const usePerformanceMode =
+    mode === "performance" ||
+    (
+      mode === "auto" &&
+      (
+        deviceLevel === "low" ||
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      )
+    );
+
+  localStorage.setItem(
+    "studyspace-performance-mode",
+    mode
+  );
 
   document.body.classList.toggle(
     "performance-mode",
-    mode === "performance"
+    usePerformanceMode
   );
 
   document.body.classList.toggle(
