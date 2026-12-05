@@ -1842,13 +1842,6 @@ if (performanceModeSelect) {
     });
   }
 })();
-// PAUSE STUDYSPACE ANIMATIONS WHEN TAB IS HIDDEN
-document.addEventListener("visibilitychange", () => {
-  document.body.classList.toggle(
-    "studyspace-tab-hidden",
-    document.hidden
-  );
-});
 // STUDYSPACE STREAK BORDER ANIMATION CONTROLLER
 let streakAnimationFrame = null;
 let streakRotation = 0;
