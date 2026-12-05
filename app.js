@@ -530,6 +530,11 @@ function analyticsView() {
     colour
   };
 });
+  const chartData = [
+  { name: "Completed", value: done },
+  { name: "In progress", value: inProgress },
+  { name: "Not started", value: notStarted }
+];
   const percentage = total
     ? Math.round(done / total * 100)
     : 0;
@@ -598,6 +603,28 @@ function analyticsView() {
         </article>
       `).join("")}
     </div>
+     <section class="panel">
+      <div class="section-head">
+        <h2>Progress Distribution 📊</h2>
+        <strong>${total} Topics</strong>
+      </div>
+
+      <p class="muted">
+        Here's how your overall syllabus progress is distributed.
+      </p>
+
+      <div style="
+        display:flex;
+        height:18px;
+        overflow:hidden;
+        border-radius:20px;
+        background:var(--border);
+        margin:20px 0;
+      ">
+        ${chartData.map(item => `
+
+        `).join("")}
+      </div>
   `;
 }
 
