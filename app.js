@@ -375,7 +375,7 @@ document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
 }));
 }
 
-function render(){const names={overview:"Good study day!",subjects:"Choose your UTME subjects",syllabus:"Your syllabus tracker",planner:"Your study planner",notes:"Your study notes",cbt:"CBT practice"};$("#pageTitle").textContent=names[view];({overview:overview,subjects:subjectsView,syllabus:syllabusView,planner:plannerView,notes:notesView,cbt:cbtView}[view])()}
+function render(){const names={overview:"Good study day!",subjects:"Choose your UTME subjects",syllabus:"Your syllabus tracker",planner:"Your study planner",notes:"Your study notes",cbt:"CBT practice",analytics:"Academic Analytics"cbt:"CBT practice",analytics:"Academic Analytics"};$("#pageTitle").textContent=names[view];({overview:overview,subjects:subjectsView,syllabus:syllabusView,planner:plannerView,notes:notesViewcbt:cbtView,analytics:analyticsView}[view])()}
 function overview(){
 
 let total = allTopics();
@@ -467,6 +467,73 @@ ${!state.streakIdentitySetupComplete ? `
   </div>
 </div>`;
 $$("[data-subject]").forEach(el=>el.onclick=()=>{setView("syllabus");$("#subjectFilter").value=el.dataset.subject;renderTopics()});$$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
+}
+function analyticsView() {
+  const subjects = selectedSubjects();
+
+  let total = 0;
+  let done = 0;
+  let inProgress = 0;
+  let notStarted = 0;
+
+  subjects.forEach(name => {
+    const topics = syllabus[name] || [];
+
+    topics.forEach(topic => {
+      total++;
+
+      const status =
+        state.progress[name + "|" + topic.topic] || "Not started";
+
+      if (status === "Completed") {
+        done++;
+      } else if (status === "In progress") {
+        inProgress++;
+      } else {
+        notStarted++;
+      }
+    });
+  });
+
+  const percentage = total
+    ? Math.round(done / total * 100)
+    : 0;
+
+  $("#view").innerHTML = `
+    <div class="welcome">
+      <div>
+        <h2>Your Academic Performance 📊</h2>
+        <p>Understand your progress and discover where to focus next.</p>
+      </div>
+      <div class="target">✦</div>
+    </div>
+
+    <div class="grid stats">
+      <div class="stat">
+        <span class="label">Overall completion</span>
+        <strong>${percentage}%</strong>
+        <small>${done} of ${total} topics completed</small>
+      </div>
+
+      <div class="stat">
+        <span class="label">Completed</span>
+        <strong>${done}</strong>
+        <small>Topics mastered</small>
+      </div>
+
+      <div class="stat">
+        <span class="label">In progress</span>
+        <strong>${inProgress}</strong>
+        <small>Topics you're studying</small>
+      </div>
+
+      <div class="stat">
+        <span class="label">Not started</span>
+        <strong>${notStarted}</strong>
+        <small>Topics awaiting attention</small>
+      </div>
+    </div>
+  `;
 }
 
 function subjectsView(){
