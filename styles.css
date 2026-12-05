@@ -1524,11 +1524,6 @@ body:not(.dark-theme) .streak-panel.awakening-3 .streak-flame {
   inherits: false;
 }
 
-@keyframes streakEdgeRotation {
-  to {
-    --streak-angle: 360deg;
-  }
-}
 
 body:not(.dark-theme) .streak-panel {
   position: relative;
