@@ -1596,10 +1596,6 @@ body:not(.dark-theme) .streak-panel.awakening-3 .streak-edge-light {
     animation: none;
   }
 }
-/* PAUSE STREAK BORDER WHEN TAB IS HIDDEN */
-body.studyspace-tab-hidden .streak-edge-light {
-  animation-play-state: paused !important;
-}
 /* =========================================
    STUDYSPACE — DARK THEME STREAK EDGE LIGHT
 ========================================= */
