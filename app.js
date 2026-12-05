@@ -1,13 +1,24 @@
 // STUDYSPACE ADAPTIVE PERFORMANCE DETECTOR
 function getDevicePerformanceLevel() {
-  const cores = navigator.hardwareConcurrency || 2;
-  const memory = navigator.deviceMemory || 2;
+  const cores = navigator.hardwareConcurrency;
+  const memory = navigator.deviceMemory;
 
-  if (cores <= 2 || memory <= 2) {
+  // Use hardware information only when available
+  if (!cores && !memory) {
+    return "medium";
+  }
+
+  if (
+    (cores && cores <= 2) ||
+    (memory && memory <= 2)
+  ) {
     return "low";
   }
 
-  if (cores <= 4 || memory <= 4) {
+  if (
+    (cores && cores <= 4) ||
+    (memory && memory <= 4)
+  ) {
     return "medium";
   }
 
@@ -289,7 +300,6 @@ function showFireSprint() {
   const overlay = document.createElement("div");
   overlay.className = "fire-sprint-overlay";
 
-const performanceLevel = getDevicePerformanceLevel();
 
 const emberCount = Math.min(getParticleLimit(), 4);
 const emberClasses = [
@@ -320,24 +330,6 @@ overlay.innerHTML = `
 
   <small>Tap anywhere to skip</small>
 `;
-  overlay.innerHTML = `
-    <div class="fire-sprint-burst">
-      <span class="fire-sprint-core"></span>
-      <span class="fire-sprint-ember ember-one"></span>
-      <span class="fire-sprint-ember ember-two"></span>
-      <span class="fire-sprint-ember ember-three"></span>
-      <span class="fire-sprint-ember ember-four"></span>
-    </div>
-
-    <div class="fire-sprint-message">
-      <p>DAILY GOAL COMPLETE</p>
-      <strong>${streak}</strong>
-      <span>DAY STREAK 🔥</span>
-      <p>You're building something amazing!</p>
-    </div>
-
-    <small>Tap anywhere to skip</small>
-  `;
 
   document.body.appendChild(overlay);
 
