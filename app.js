@@ -518,6 +518,18 @@ function analyticsView() {
     });
   });
 
+  const subjectPerformance = subjects.map(name => {
+  const stats = subjectStats(name);
+  const colour = subjectColour(name);
+
+  return {
+    name,
+    done: stats.done,
+    total: stats.total,
+    pct: stats.pct,
+    colour
+  };
+});
   const percentage = total
     ? Math.round(done / total * 100)
     : 0;
@@ -555,6 +567,36 @@ function analyticsView() {
         <strong>${notStarted}</strong>
         <small>Topics awaiting attention</small>
       </div>
+    </div>
+        <div class="section-head">
+      <h2>Subject Performance 📚</h2>
+      <span class="muted">Your selected subjects</span>
+    </div>
+
+    <div class="grid subject-grid">
+      ${subjectPerformance.map(subject => `
+        <article class="subject-card">
+          <div class="subject-icon"
+            style="background:${subject.colour[0]};color:${subject.colour[1]}">
+            ${subject.colour[2]}
+          </div>
+
+          <h3>${esc(subject.name)}</h3>
+
+          <p>${subject.total
+            ? `${subject.done} of ${subject.total} topics completed`
+            : "Syllabus not added yet"}</p>
+
+          <div class="bar">
+            <i style="width:${subject.pct}%;background:${subject.colour[1]}"></i>
+          </div>
+
+          <div class="subject-foot">
+            <span>${subject.total ? subject.pct + "% complete" : "Not added yet"}</span>
+            <span>${subject.done}/${subject.total}</span>
+          </div>
+        </article>
+      `).join("")}
     </div>
   `;
 }
