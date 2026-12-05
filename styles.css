@@ -2300,10 +2300,6 @@ body:not(.dark-theme) #profilePanel #profileThemeSelect {
     animation: none !important;
   }
 }
-/* PAUSE ANIMATIONS WHEN STUDYSPACE IS HIDDEN */
-body.studyspace-tab-hidden .streak-edge-light {
-  animation-play-state: paused !important;
-}
 /* ADAPTIVE FIRE SPRINT PERFORMANCE */
 @media (max-width: 700px) {
   .fire-sprint-ember {
