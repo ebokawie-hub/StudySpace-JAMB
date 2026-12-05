@@ -568,14 +568,12 @@
 @keyframes streakFlameFloat {
   0%, 100% {
     transform: translateY(0) scale(1);
-    filter: brightness(1);
   }
+
   50% {
     transform: translateY(-4px) scale(1.06);
-    filter: brightness(1.2);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .streak-flame {
     animation: none;
@@ -1023,13 +1021,12 @@ body.dark-theme .streak-choice-buttons button:hover {
     opacity: 0;
     transform: translateY(35px);
     letter-spacing: 12px;
-    filter: blur(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
     letter-spacing: 1px;
-    filter: blur(0);
   }
 }
 
@@ -1652,7 +1649,6 @@ body.dark-theme .streak-edge-light {
     drop-shadow(0 0 9px rgba(155, 114, 203, 0.55))
     drop-shadow(0 0 12px rgba(217, 101, 217, 0.35));
 
-  animation: streakEdgeRotation 4s linear infinite;
 }
 
 /* Stronger glow as the streak awakens */
