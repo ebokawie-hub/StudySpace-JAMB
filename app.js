@@ -375,7 +375,30 @@ document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
 }));
 }
 
-function render(){const names={overview:"Good study day!",subjects:"Choose your UTME subjects",syllabus:"Your syllabus tracker",planner:"Your study planner",notes:"Your study notes",cbt:"CBT practice",analytics:"Academic Analytics"cbt:"CBT practice",analytics:"Academic Analytics"};$("#pageTitle").textContent=names[view];({overview:overview,subjects:subjectsView,syllabus:syllabusView,planner:plannerView,notes:notesViewcbt:cbtView,analytics:analyticsView}[view])()}
+
+function render(){
+  const names={
+    overview:"Good study day!",
+    subjects:"Choose your UTME subjects",
+    syllabus:"Your syllabus tracker",
+    planner:"Your study planner",
+    notes:"Your study notes",
+    cbt:"CBT practice",
+    analytics:"Academic Analytics"
+  };
+
+  $("#pageTitle").textContent=names[view];
+
+  ({
+    overview:overview,
+    subjects:subjectsView,
+    syllabus:syllabusView,
+    planner:plannerView,
+    notes:notesView,
+    cbt:cbtView,
+    analytics:analyticsView
+  }[view])();
+}
 function overview(){
 
 let total = allTopics();
