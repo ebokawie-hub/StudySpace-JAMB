@@ -621,10 +621,44 @@ function analyticsView() {
         background:var(--border);
         margin:20px 0;
       ">
-        ${chartData.map(item => `
-
-        `).join("")}
+${chartData.map(item => `
+  <div style="
+    width:${total ? item.value / total * 100 : 0}%;
+    height:100%;
+    flex-shrink:0;
+    background:${
+      item.name === "Completed" ? "#22c55e" :
+      item.name === "In progress" ? "#f59e0b" :
+      "#94a3b8"
+    };
+  "></div>
+`).join("")}
       </div>
+            ${chartData.map(item => `
+        <div class="quick-row">
+          <span style="
+            width:11px;
+            height:11px;
+            border-radius:50%;
+            flex-shrink:0;
+            background:${
+              item.name === "Completed" ? "#22c55e" :
+              item.name === "In progress" ? "#f59e0b" :
+              "#94a3b8"
+            };
+          "></span>
+
+          <span>${item.name}</span>
+
+          <strong style="margin-left:auto">
+            ${item.value}
+            <small class="muted">
+              (${total ? Math.round(item.value / total * 100) : 0}%)
+            </small>
+          </strong>
+        </div>
+      `).join("")}
+     </section>
   `;
 }
 
