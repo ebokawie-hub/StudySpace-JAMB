@@ -659,9 +659,53 @@ ${chartData.map(item => `
         </div>
       `).join("")}
      </section>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>Subject Comparison 📈</h2>
+        <span class="muted">Completion by subject</span>
+      </div>
+
+      <p class="muted">
+        Compare your progress across all your selected subjects.
+      </p>
+
+      ${subjectPerformance.map(subject => `
+        <div style="margin-top:22px">
+          <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            margin-bottom:9px;
+          ">
+            <strong>${esc(subject.name)}</strong>
+            <strong>${subject.pct}%</strong>
+          </div>
+
+          <div style="
+            height:12px;
+            border-radius:20px;
+            overflow:hidden;
+            background:var(--border);
+          ">
+            <div style="
+              width:${subject.pct}%;
+              height:100%;
+              border-radius:20px;
+              background:${subject.colour[1]};
+              transition:width .5s ease;
+            "></div>
+          </div>
+
+          <small class="muted">
+            ${subject.done} of ${subject.total} topics completed
+          </small>
+        </div>
+      `).join("")}
+    </section>
   `;
 }
-
 function subjectsView(){
  let chosen=selectedSubjects(),electives=chosen.filter(n=>n!=="Use of English");
  $("#view").innerHTML=`<div class="panel subject-setup">
