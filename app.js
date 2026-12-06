@@ -576,6 +576,27 @@ const recommendationReason = recommendedTopic
   const percentage = total
     ? Math.round(done / total * 100)
     : 0;
+  const rankedSubjects = subjectPerformance
+  .filter(subject => subject.total > 0)
+  .sort((a, b) => b.pct - a.pct);
+
+const strongestSubject = rankedSubjects[0] || null;
+
+const needsAttentionSubject =
+  rankedSubjects.length
+    ? rankedSubjects[rankedSubjects.length - 1]
+    : null;
+
+const remainingTopics = inProgress + notStarted;
+
+const performanceInsight =
+  percentage >= 80
+    ? "Excellent progress! You're making strong progress through your syllabus."
+    : percentage >= 50
+      ? "Good progress! Keep building consistency to complete more topics."
+      : percentage >= 25
+        ? "You're making progress. Focus on completing unfinished topics one step at a time."
+        : "Your learning journey is underway. Start with your recommended topics and build momentum.";
 
   $("#view").innerHTML = `
     <div class="welcome">
@@ -847,6 +868,51 @@ ${chartData.map(item => `
           ${esc(recommendationReason)}
         </p>
       `}
+    </section>
+        <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>📊 Academic Performance Insights</h2>
+        <span class="muted">Your progress report</span>
+      </div>
+
+      <p style="line-height:1.6;margin-top:12px">
+        ${esc(performanceInsight)}
+      </p>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        gap:12px;
+        margin-top:18px;
+      ">
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Strongest subject</small>
+          <h3 style="margin:8px 0">
+            ${strongestSubject ? esc(strongestSubject.name) : "Not available"}
+          </h3>
+          <strong>${strongestSubject ? strongestSubject.pct + "%" : "—"}</strong>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Needs most attention</small>
+          <h3 style="margin:8px 0">
+            ${needsAttentionSubject ? esc(needsAttentionSubject.name) : "Not available"}
+          </h3>
+          <strong>${needsAttentionSubject ? needsAttentionSubject.pct + "%" : "—"}</strong>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Remaining topics</small>
+          <h3 style="margin:8px 0">${remainingTopics}</h3>
+          <small class="muted">Not started or in progress</small>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Overall completion</small>
+          <h3 style="margin:8px 0">${percentage}%</h3>
+          <small class="muted">${done} of ${total} topics completed</small>
+        </div>
+      </div>
     </section>
   `;
 }
