@@ -588,6 +588,41 @@ const needsAttentionSubject =
     : null;
 
 const remainingTopics = inProgress + notStarted;
+  const weeklyActivity = [];
+
+for (let i = 6; i >= 0; i--) {
+  const date = new Date();
+  date.setDate(date.getDate() - i);
+
+  const key = date.toLocaleDateString("en-CA");
+  const topics = state.studyActivity?.[key] || [];
+
+  weeklyActivity.push({
+    date: key,
+    day: date.toLocaleDateString("en-US", { weekday: "short" }),
+    count: topics.length
+  });
+}
+
+const activeDays = weeklyActivity.filter(day => day.count > 0).length;
+
+const weeklyTopics = weeklyActivity.reduce(
+  (sum, day) => sum + day.count,
+  0
+);
+
+const mostActiveDay = [...weeklyActivity]
+  .sort((a, b) => b.count - a.count)[0];
+
+const consistencyRating = Math.round(activeDays / 7 * 100);
+  const consistencyMessage =
+  consistencyRating >= 85
+    ? "Outstanding consistency! You're building a strong study habit."
+    : consistencyRating >= 60
+      ? "Great effort! Keep showing up regularly."
+      : consistencyRating >= 35
+        ? "You're building momentum. Try to make studying a regular habit."
+        : "Your consistency journey is just beginning. Small study sessions count!";
 
 const performanceInsight =
   percentage >= 80
@@ -912,6 +947,76 @@ ${chartData.map(item => `
           <h3 style="margin:8px 0">${percentage}%</h3>
           <small class="muted">${done} of ${total} topics completed</small>
         </div>
+      </div>
+    </section>
+        <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>📅 Study Consistency</h2>
+        <span class="muted">Your last 7 days</span>
+      </div>
+
+      <p class="muted" style="margin-top:10px">
+        ${esc(consistencyMessage)}
+      </p>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+        gap:12px;
+        margin-top:18px;
+      ">
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Consistency rating</small>
+          <h2 style="margin:8px 0">${consistencyRating}%</h2>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Active days</small>
+          <h2 style="margin:8px 0">${activeDays}/7</h2>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Topics recorded</small>
+          <h2 style="margin:8px 0">${weeklyTopics}</h2>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Current streak</small>
+          <h2 style="margin:8px 0">🔥 ${getStudyStreak()}</h2>
+        </div>
+      </div>
+
+      <div style="margin-top:22px">
+        <h3>7-Day Activity</h3>
+
+        <div style="
+          display:grid;
+          grid-template-columns:repeat(7,minmax(0,1fr));
+          gap:8px;
+          margin-top:14px;
+        ">
+          ${weeklyActivity.map(day => `
+            <div style="text-align:center">
+              <div style="
+                height:65px;
+                border-radius:10px;
+                background:${day.count > 0 ? "var(--accent)" : "var(--surface)"};
+                border:1px solid var(--border);
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:700;
+              ">
+                ${day.count}
+              </div>
+              <small class="muted">${day.day}</small>
+            </div>
+          `).join("")}
+        </div>
+
+        <p class="muted" style="margin-top:14px">
+          Most active day: <strong>${mostActiveDay.count > 0 ? mostActiveDay.day : "No activity yet"}</strong>
+        </p>
       </div>
     </section>
   `;
