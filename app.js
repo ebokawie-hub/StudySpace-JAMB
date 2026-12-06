@@ -615,6 +615,60 @@ const mostActiveDay = [...weeklyActivity]
   .sort((a, b) => b.count - a.count)[0];
 
 const consistencyRating = Math.round(activeDays / 7 * 100);
+const averageTopicsPerDay = activeDays
+  ? (weeklyTopics / activeDays).toFixed(1)
+  : "0";
+
+const previousWeekTopics = (() => {
+  let count = 0;
+
+  for (let i = 13; i >= 7; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const key = date.toLocaleDateString("en-CA");
+
+    count += (state.studyActivity?.[key] || []).length;
+  }
+
+  return count;
+})();
+
+const weeklyTrend = weeklyTopics - previousWeekTopics;
+
+const weeklyTrendMessage =
+  weeklyTrend > 0
+    ? `You recorded ${weeklyTrend} more topics than the previous week.`
+    : weeklyTrend < 0
+      ? `You recorded ${Math.abs(weeklyTrend)} fewer topics than the previous week.`
+      : "Your recorded weekly activity matches the previous week.";
+  const weekdayActivity = {};
+
+Object.entries(state.studyActivity || {}).forEach(([date, topics]) => {
+  if (!Array.isArray(topics) || !topics.length) return;
+
+  const dayName = new Date(date + "T12:00:00")
+    .toLocaleDateString("en-US", { weekday: "long" });
+
+  weekdayActivity[dayName] =
+    (weekdayActivity[dayName] || 0) + topics.length;
+});
+
+const bestStudyDay = Object.entries(weekdayActivity)
+  .sort((a, b) => b[1] - a[1])[0] || null;
+  const studyHabitInsight =
+  activeDays === 0
+    ? "Your study history is just getting started. Record some study sessions to discover your habits."
+    : activeDays >= 5
+      ? "You're building a consistent study routine. Keep protecting your study time."
+      : activeDays >= 3
+        ? "You're developing a study routine. A few more active days could strengthen it."
+        : "Try spreading your study sessions across more days to build consistency.";
+
+const bestStudyDayMessage = bestStudyDay
+  ? `${bestStudyDay[0]} is your most active study day, with ${bestStudyDay[1]} topics recorded.`
+  : "Not enough study activity to identify your best day yet.";
+  
   const consistencyMessage =
   consistencyRating >= 85
     ? "Outstanding consistency! You're building a strong study habit."
@@ -1016,6 +1070,60 @@ ${chartData.map(item => `
 
         <p class="muted" style="margin-top:14px">
           Most active day: <strong>${mostActiveDay.count > 0 ? mostActiveDay.day : "No activity yet"}</strong>
+        </p>
+      </div>
+    </section>
+        <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>🧠 Study Habit Insights</h2>
+        <span class="muted">Understanding your routine</span>
+      </div>
+
+      <p class="muted" style="margin-top:12px;line-height:1.6">
+        ${esc(studyHabitInsight)}
+      </p>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+        gap:12px;
+        margin-top:18px;
+      ">
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Best study day</small>
+          <h3 style="margin:8px 0">
+            ${bestStudyDay ? esc(bestStudyDay[0]) : "Not available"}
+          </h3>
+          <small class="muted">${bestStudyDay ? bestStudyDay[1] + " topics recorded" : "Keep studying to discover it"}</small>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Average topics per active day</small>
+          <h3 style="margin:8px 0">${averageTopicsPerDay}</h3>
+          <small class="muted">Based on the last 7 days</small>
+        </div>
+
+        <div style="padding:15px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Weekly activity change</small>
+          <h3 style="margin:8px 0">
+            ${weeklyTrend > 0 ? "+" : ""}${weeklyTrend}
+          </h3>
+          <small class="muted">Topics compared with previous week</small>
+        </div>
+      </div>
+
+      <div style="
+        margin-top:16px;
+        padding:15px;
+        border-radius:14px;
+        background:var(--surface);
+      ">
+        <strong>📈 Weekly trend</strong>
+        <p class="muted" style="margin-top:7px;line-height:1.6">
+          ${esc(weeklyTrendMessage)}
+        </p>
+        <p class="muted" style="margin-top:8px;line-height:1.6">
+          ${esc(bestStudyDayMessage)}
         </p>
       </div>
     </section>
