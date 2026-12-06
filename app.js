@@ -556,6 +556,13 @@ const prioritySubject = attentionSubjects[0];
 
   return a.subjectPct - b.subjectPct;
 }).slice(0, 5);
+  const recommendedTopic = attentionTopics[0] || null;
+
+const recommendationReason = recommendedTopic
+  ? recommendedTopic.status === "Not started"
+    ? "This topic has not been started yet. Starting it will help improve your syllabus coverage."
+    : "You've already started this topic. Completing it will move your subject closer to 100%."
+  : "Excellent work! There are no unfinished topics in your available syllabus.";
   const chartData = [
   { name: "Completed", value: done },
   { name: "In progress", value: inProgress },
@@ -775,6 +782,50 @@ ${chartData.map(item => `
         </div>
       ` : `
         <p class="muted">Your subject syllabus data is not available yet.</p>
+      `}
+    </section>
+        <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>🧠 Smart Study Recommendation</h2>
+        <span class="muted">Your next move</span>
+      </div>
+
+      ${recommendedTopic ? `
+        <div style="
+          margin-top:14px;
+          padding:18px;
+          border-radius:16px;
+          background:var(--surface);
+          border:1px solid var(--border);
+        ">
+          <small class="muted">WE RECOMMEND YOU STUDY</small>
+
+          <h3 style="margin:10px 0 5px">
+            ${esc(recommendedTopic.name)}
+          </h3>
+
+          <p class="muted">
+            ${esc(recommendedTopic.subject)}
+          </p>
+
+          <div style="
+            display:inline-block;
+            padding:6px 10px;
+            border-radius:20px;
+            background:var(--border);
+            font-size:12px;
+          ">
+            ${esc(recommendedTopic.status)}
+          </div>
+
+          <p style="margin-top:15px;line-height:1.6">
+            ${esc(recommendationReason)}
+          </p>
+        </div>
+      ` : `
+        <p class="muted" style="margin-top:14px">
+          ${esc(recommendationReason)}
+        </p>
       `}
     </section>
   `;
