@@ -560,7 +560,7 @@ const prioritySubject = attentionSubjects[0];
   };
 })
 .sort((a, b) => b.priorityScore - a.priorityScore)
-.slice(0, 5);
+.slice(0, 5));
   const recommendedTopic = attentionTopics[0] || null;
 
 const recommendationReason = recommendedTopic
