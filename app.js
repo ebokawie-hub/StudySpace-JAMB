@@ -530,6 +530,32 @@ function analyticsView() {
     colour
   };
 });
+  const attentionSubjects = subjectPerformance
+  .filter(subject => subject.total > 0)
+  .sort((a, b) => a.pct - b.pct);
+
+const prioritySubject = attentionSubjects[0];
+  const attentionTopics = attentionSubjects.flatMap(subject =>
+  (syllabus[subject.name] || [])
+    .filter(topic => {
+      const status =
+        state.progress[subject.name + "|" + topic.topic] || "Not started";
+
+      return status !== "Completed";
+    })
+    .map(topic => ({
+      name: topic.topic,
+      subject: subject.name,
+      status: state.progress[subject.name + "|" + topic.topic] || "Not started",
+      subjectPct: subject.pct
+    }))
+).sort((a, b) => {
+  if (a.status !== b.status) {
+    return a.status === "Not started" ? -1 : 1;
+  }
+
+  return a.subjectPct - b.subjectPct;
+}).slice(0, 5);
   const chartData = [
   { name: "Completed", value: done },
   { name: "In progress", value: inProgress },
@@ -703,6 +729,53 @@ ${chartData.map(item => `
           </small>
         </div>
       `).join("")}
+    </section>
+      <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>🎯 Your Attention Radar</h2>
+        <span class="muted">Topics to focus on next</span>
+      </div>
+
+      <p class="muted">
+        These topics need your attention based on your current syllabus progress.
+      </p>
+
+      ${prioritySubject ? `
+        <div style="
+          padding:14px;
+          border-radius:14px;
+          background:var(--surface);
+          margin-top:14px;
+        ">
+          <small class="muted">Subject needing the most attention</small>
+          <h3 style="margin:6px 0">
+            ${esc(prioritySubject.name)}
+          </h3>
+          <strong>${prioritySubject.pct}% completed</strong>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3>Recommended topics</h3>
+
+          ${attentionTopics.length ? attentionTopics.map(topic => `
+            <div style="
+              padding:13px;
+              border:1px solid var(--border);
+              border-radius:12px;
+              margin-top:10px;
+            ">
+              <strong>${esc(topic.name)}</strong>
+              <div class="muted" style="margin-top:5px">
+                ${esc(topic.subject)} · ${esc(topic.status)}
+              </div>
+            </div>
+          `).join("") : `
+            <p class="muted">Excellent! All your syllabus topics are completed.</p>
+          `}
+        </div>
+      ` : `
+        <p class="muted">Your subject syllabus data is not available yet.</p>
+      `}
     </section>
   `;
 }
