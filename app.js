@@ -543,19 +543,24 @@ const prioritySubject = attentionSubjects[0];
 
       return status !== "Completed";
     })
-    .map(topic => ({
-      name: topic.topic,
-      subject: subject.name,
-      status: state.progress[subject.name + "|" + topic.topic] || "Not started",
-      subjectPct: subject.pct
-    }))
-).sort((a, b) => {
-  if (a.status !== b.status) {
-    return a.status === "Not started" ? -1 : 1;
-  }
+   .map(topic => {
+  const status =
+    state.progress[subject.name + "|" + topic.topic] || "Not started";
 
-  return a.subjectPct - b.subjectPct;
-}).slice(0, 5);
+  const priorityScore =
+    (status === "Not started" ? 60 : 35) +
+    Math.round((100 - subject.pct) * 0.4);
+
+  return {
+    name: topic.topic,
+    subject: subject.name,
+    status,
+    subjectPct: subject.pct,
+    priorityScore
+  };
+})
+.sort((a, b) => b.priorityScore - a.priorityScore)
+.slice(0, 5);
   const recommendedTopic = attentionTopics[0] || null;
 
 const recommendationReason = recommendedTopic
@@ -808,15 +813,30 @@ ${chartData.map(item => `
             ${esc(recommendedTopic.subject)}
           </p>
 
-          <div style="
-            display:inline-block;
-            padding:6px 10px;
-            border-radius:20px;
-            background:var(--border);
-            font-size:12px;
-          ">
-            ${esc(recommendedTopic.status)}
-          </div>
+         <div style="
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+">
+  <span style="
+    padding:6px 10px;
+    border-radius:20px;
+    background:var(--border);
+    font-size:12px;
+  ">
+    ${esc(recommendedTopic.status)}
+  </span>
+
+  <span style="
+    padding:6px 10px;
+    border-radius:20px;
+    background:var(--border);
+    font-size:12px;
+  ">
+    Priority: ${recommendedTopic.priorityScore}/100
+  </span>
+</div>
 
           <p style="margin-top:15px;line-height:1.6">
             ${esc(recommendationReason)}
