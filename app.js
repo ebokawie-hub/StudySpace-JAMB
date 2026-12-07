@@ -630,6 +630,16 @@ const estimatedDaysRemaining = remainingTopics === 0
     })()
   : null;
   const forecastMessage =
+    const forecastConfidence =
+  remainingTopics === 0
+    ? "Syllabus completed"
+    : activeDays >= 5
+      ? "Strong recent data"
+      : activeDays >= 3
+        ? "Moderate recent data"
+        : activeDays > 0
+          ? "Early estimate"
+          : "Not enough study data";
   remainingTopics === 0
     ? "Congratulations! You've completed all available syllabus topics."
     : estimatedDaysRemaining === null
@@ -1161,6 +1171,13 @@ ${chartData.map(item => `
       <p class="muted" style="margin-top:12px;line-height:1.6">
         ${esc(forecastMessage)}
       </p>
+      <div class="muted" style="
+  margin-top:10px;
+  font-size:13px;
+">
+  Forecast confidence:
+  <strong>${esc(forecastConfidence)}</strong>
+</div>
 
       <div style="
         display:grid;
