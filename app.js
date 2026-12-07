@@ -695,6 +695,23 @@ const adaptivePaceMessage =
       : adaptivePaceStatus === "Steady"
         ? "Your study pace is holding steady. Keep up your routine!"
         : "Record more study activity to discover your study pace.";
+  const recoveryNeeded =
+  previousWeekTopics >= 5 &&
+  weeklyTopics <= previousWeekTopics * 0.7;
+
+const recoveryStatus =
+  previousWeekTopics === 0 && weeklyTopics === 0
+    ? "Not enough study history"
+    : recoveryNeeded
+      ? "Recovery recommended"
+      : "Study routine on track";
+
+const recoveryMessage =
+  recoveryNeeded
+    ? "Your study activity has dropped significantly compared with the previous week. Let's rebuild your momentum with manageable study sessions."
+    : recoveryStatus === "Not enough study history"
+      ? "Keep recording your study activity so StudySpace can recognise changes in your routine."
+      : "Your recent study activity does not show a significant drop. Keep building your routine.";
   const weekdayActivity = {};
 
 Object.entries(state.studyActivity || {}).forEach(([date, topics]) => {
@@ -1220,6 +1237,29 @@ ${chartData.map(item => `
       <h2 style="margin-top:8px">${weeklyTopics}</h2>
       <small class="muted">Topics completed</small>
     </div>
+  </div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <div class="section-head">
+    <h2>🛟 Smart Study Recovery</h2>
+    <span class="muted">Your personal study support</span>
+  </div>
+
+  <div style="
+    margin-top:16px;
+    padding:18px;
+    border-radius:16px;
+    background:var(--surface);
+  ">
+    <small class="muted">RECOVERY STATUS</small>
+
+    <h2 style="margin:9px 0">
+      ${esc(recoveryStatus)}
+    </h2>
+
+    <p class="muted" style="line-height:1.7">
+      ${esc(recoveryMessage)}
+    </p>
   </div>
 </section>
         <section class="panel" style="margin-top:16px">
