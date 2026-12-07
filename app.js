@@ -678,6 +678,23 @@ const weeklyTrendMessage =
     : weeklyTrend < 0
       ? `You recorded ${Math.abs(weeklyTrend)} fewer topics than the previous week.`
       : "Your recorded weekly activity matches the previous week.";
+ const adaptivePaceStatus =
+  weeklyTopics === 0 && previousWeekTopics === 0
+    ? "Not enough activity"
+    : weeklyTopics > previousWeekTopics
+      ? "Improving"
+      : weeklyTopics < previousWeekTopics
+        ? "Slowing down"
+        : "Steady";
+
+const adaptivePaceMessage =
+  adaptivePaceStatus === "Improving"
+    ? "Your study activity is increasing. Keep building on this momentum!"
+    : adaptivePaceStatus === "Slowing down"
+      ? "Your study activity has decreased. Consider reviewing your study schedule."
+      : adaptivePaceStatus === "Steady"
+        ? "Your study pace is holding steady. Keep up your routine!"
+        : "Record more study activity to discover your study pace.";
   const weekdayActivity = {};
 
 Object.entries(state.studyActivity || {}).forEach(([date, topics]) => {
@@ -1163,6 +1180,48 @@ ${chartData.map(item => `
         </p>
       </div>
     </section>
+    <section class="panel" style="margin-top:16px">
+  <div class="section-head">
+    <h2>⚡ Adaptive Study Pace</h2>
+    <span class="muted">Your learning momentum</span>
+  </div>
+
+  <div style="
+    margin-top:16px;
+    padding:18px;
+    border-radius:16px;
+    background:var(--surface);
+  ">
+    <small class="muted">CURRENT STUDY DIRECTION</small>
+
+    <h2 style="margin:9px 0">
+      ${esc(adaptivePaceStatus)}
+    </h2>
+
+    <p class="muted" style="line-height:1.6">
+      ${esc(adaptivePaceMessage)}
+    </p>
+  </div>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;
+    margin-top:12px;
+  ">
+    <div style="padding:14px;border-radius:14px;background:var(--surface)">
+      <small class="muted">Previous week</small>
+      <h2 style="margin-top:8px">${previousWeekTopics}</h2>
+      <small class="muted">Topics completed</small>
+    </div>
+
+    <div style="padding:14px;border-radius:14px;background:var(--surface)">
+      <small class="muted">Latest week</small>
+      <h2 style="margin-top:8px">${weeklyTopics}</h2>
+      <small class="muted">Topics completed</small>
+    </div>
+  </div>
+</section>
         <section class="panel" style="margin-top:16px">
       <div class="section-head">
         <h2>🎯 Personalised Study Forecast</h2>
