@@ -610,6 +610,31 @@ const weeklyTopics = weeklyActivity.reduce(
   (sum, day) => sum + day.count,
   0
 );
+  const averageDailyPace = weeklyTopics / 7;
+
+const estimatedDaysRemaining = remainingTopics === 0
+  ? 0
+  : averageDailyPace > 0
+    ? Math.ceil(remainingTopics / averageDailyPace)
+    : null;
+  const projectedCompletionDate = estimatedDaysRemaining !== null
+  ? (() => {
+      const date = new Date();
+      date.setDate(date.getDate() + estimatedDaysRemaining);
+
+      return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    })()
+  : null;
+  const forecastMessage =
+  remainingTopics === 0
+    ? "Congratulations! You've completed all available syllabus topics."
+    : estimatedDaysRemaining === null
+      ? "Complete some topics to build enough study history for your forecast."
+      : `At your current study pace, you could finish your remaining topics in approximately ${estimatedDaysRemaining} days.`;
 
 const mostActiveDay = [...weeklyActivity]
   .sort((a, b) => b.count - a.count)[0];
@@ -1125,6 +1150,56 @@ ${chartData.map(item => `
         <p class="muted" style="margin-top:8px;line-height:1.6">
           ${esc(bestStudyDayMessage)}
         </p>
+      </div>
+    </section>
+        <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>🎯 Personalised Study Forecast</h2>
+        <span class="muted">Your projected finish</span>
+      </div>
+
+      <p class="muted" style="margin-top:12px;line-height:1.6">
+        ${esc(forecastMessage)}
+      </p>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+        gap:12px;
+        margin-top:18px;
+      ">
+        <div style="padding:16px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Remaining topics</small>
+          <h2 style="margin:8px 0">${remainingTopics}</h2>
+        </div>
+
+        <div style="padding:16px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Daily study pace</small>
+          <h2 style="margin:8px 0">${averageDailyPace.toFixed(1)}</h2>
+          <small class="muted">Topics per day</small>
+        </div>
+
+        <div style="padding:16px;border-radius:14px;background:var(--surface)">
+          <small class="muted">Estimated days left</small>
+          <h2 style="margin:8px 0">
+            ${estimatedDaysRemaining !== null ? estimatedDaysRemaining : "—"}
+          </h2>
+        </div>
+      </div>
+
+      <div style="
+        margin-top:16px;
+        padding:16px;
+        border-radius:14px;
+        background:var(--surface);
+      ">
+        <small class="muted">PROJECTED COMPLETION DATE</small>
+        <h2 style="margin:9px 0">
+          ${projectedCompletionDate || "Not available yet"}
+        </h2>
+        <small class="muted">
+          Based on your recorded activity over the last 7 days.
+        </small>
       </div>
     </section>
   `;
