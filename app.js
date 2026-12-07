@@ -629,8 +629,15 @@ const estimatedDaysRemaining = remainingTopics === 0
       });
     })()
   : null;
+
   const forecastMessage =
-    const forecastConfidence =
+  remainingTopics === 0
+    ? "Congratulations! You've completed all available syllabus topics."
+    : estimatedDaysRemaining === null
+      ? "Complete some topics to build enough study history for your forecast."
+      : `At your current study pace, you could finish your remaining topics in approximately ${estimatedDaysRemaining} days.`;
+
+const forecastConfidence =
   remainingTopics === 0
     ? "Syllabus completed"
     : activeDays >= 5
@@ -640,12 +647,6 @@ const estimatedDaysRemaining = remainingTopics === 0
         : activeDays > 0
           ? "Early estimate"
           : "Not enough study data";
-  remainingTopics === 0
-    ? "Congratulations! You've completed all available syllabus topics."
-    : estimatedDaysRemaining === null
-      ? "Complete some topics to build enough study history for your forecast."
-      : `At your current study pace, you could finish your remaining topics in approximately ${estimatedDaysRemaining} days.`;
-
 const mostActiveDay = [...weeklyActivity]
   .sort((a, b) => b.count - a.count)[0];
 
