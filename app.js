@@ -927,7 +927,7 @@ ${chartData.map(item => `
         Compare your progress across all your selected subjects.
       </p>
 
-      ${subjectPerformance.map(subject => `
+      ${subjectPerformance.map(subject => 
         <div style="margin-top:22px">
           <div style="
             display:flex;
@@ -948,7 +948,7 @@ ${chartData.map(item => `
           margin-top:10px;
         ">
           <div style="
-            width:${totalSubjectActivity > 0 ? item.topics / totalSubjectActivity * 100 : 0}%;
+            width:${totalSubjectActivity > 0 ? subject => / totalSubjectActivity * 100 : 0}%;
             height:100%;
             border-radius:20px;
             background:var(--accent);
