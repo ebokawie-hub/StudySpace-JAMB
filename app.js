@@ -712,6 +712,7 @@ const recoveryMessage =
     : recoveryStatus === "Not enough study history"
       ? "Keep recording your study activity so StudySpace can recognise changes in your routine."
       : "Your recent study activity does not show a significant drop. Keep building your routine.";
+
   const weekdayActivity = {};
 
 Object.entries(state.studyActivity || {}).forEach(([date, topics]) => {
@@ -1263,6 +1264,49 @@ ${chartData.map(item => `
   </div>
 </section>
         <section class="panel" style="margin-top:16px">
+  <div class="section-head">
+    <h2>⚖️ Smart Subject Balancer</h2>
+    <span class="muted">Your study distribution</span>
+  </div>
+
+  <p class="muted" style="margin-top:12px;line-height:1.6">
+    ${esc(subjectBalanceMessage)}
+  </p>
+
+  <div style="
+    display:grid;
+    gap:12px;
+    margin-top:18px;
+  ">
+    ${subjectStudyBalance.map(item => `
+      <div style="
+        padding:14px;
+        border-radius:14px;
+        background:var(--surface);
+      ">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+          <strong>${esc(item.subject)}</strong>
+          <small class="muted">${item.topics} topics</small>
+        </div>
+
+        <div style="
+          height:7px;
+          border-radius:20px;
+          background:var(--border);
+          overflow:hidden;
+          margin-top:10px;
+        ">
+          <div style="
+            width:${totalSubjectActivity > 0 ? item.topics / totalSubjectActivity * 100 : 0}%;
+            height:100%;
+            border-radius:20px;
+            background:var(--accent);
+          "></div>
+        </div>
+      </div>
+    `).join("")}
+  </div>
+</section>
       <div class="section-head">
         <h2>🎯 Personalised Study Forecast</h2>
         <span class="muted">Your projected finish</span>
