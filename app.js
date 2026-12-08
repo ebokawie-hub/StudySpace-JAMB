@@ -603,7 +603,41 @@ for (let i = 6; i >= 0; i--) {
     count: topics.length
   });
 }
+const subjectStudyBalance = selectedSubjects().map(subject => {
+  const topicCount = weeklyActivity.reduce((total, day) => {
+    const topics = state.studyActivity?.[day.date] || [];
 
+    return total + topics.filter(topicKey =>
+      typeof topicKey === "string" &&
+      topicKey.startsWith(subject + "|")
+    ).length;
+  }, 0);
+
+  return {
+    subject,
+    topics: topicCount
+  };
+});
+
+const totalSubjectActivity = subjectStudyBalance.reduce(
+  (total, item) => total + item.topics,
+  0
+);
+
+const averageSubjectActivity =
+  subjectStudyBalance.length > 0
+    ? totalSubjectActivity / subjectStudyBalance.length
+    : 0;
+
+const leastStudiedSubject = [...subjectStudyBalance]
+  .sort((a, b) => a.topics - b.topics)[0] || null;
+
+const subjectBalanceMessage =
+  totalSubjectActivity === 0
+    ? "Record some study activity to discover how you balance your subjects."
+    : leastStudiedSubject
+      ? `${leastStudiedSubject.subject} has received the least study attention recently. Consider giving it some extra attention.`
+      : "Your subject activity is being analysed.";
 const activeDays = weeklyActivity.filter(day => day.count > 0).length;
 
 const weeklyTopics = weeklyActivity.reduce(
@@ -712,6 +746,7 @@ const recoveryMessage =
     : recoveryStatus === "Not enough study history"
       ? "Keep recording your study activity so StudySpace can recognise changes in your routine."
       : "Your recent study activity does not show a significant drop. Keep building your routine.";
+
 
   const weekdayActivity = {};
 
