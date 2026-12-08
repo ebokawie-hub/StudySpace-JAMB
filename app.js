@@ -948,8 +948,7 @@ ${chartData.map(item => `
           margin-top:10px;
         ">
           <div style="
-            width:${totalSubjectActivity > 0 ? subject => / totalSubjectActivity * 100 : 0}%;
-            height:100%;
+        width:${totalSubjectActivity > 0 ? item.topics / totalSubjectActivity * 100 : 0}%;
             border-radius:20px;
             background:var(--accent);
           "></div>
