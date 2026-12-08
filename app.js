@@ -927,7 +927,7 @@ ${chartData.map(item => `
         Compare your progress across all your selected subjects.
       </p>
 
-      ${subjectPerformance.map(subject => 
+      ${subjectPerformance.map(subject => `
         <div style="margin-top:22px">
           <div style="
             display:flex;
