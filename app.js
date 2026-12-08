@@ -535,32 +535,35 @@ function analyticsView() {
   .sort((a, b) => a.pct - b.pct);
 
 const prioritySubject = attentionSubjects[0];
-  const attentionTopics = attentionSubjects.flatMap(subject =>
-  (syllabus[subject.name] || [])
-    .filter(topic => {
-      const status =
-        state.progress[subject.name + "|" + topic.topic] || "Not started";
+  const attentionTopics = attentionSubjects
+    .flatMap(subject =>
+      (syllabus[subject.name] || [])
+        .filter(topic => {
+          const status =
+            state.progress[subject.name + "|" + topic.topic] || "Not started";
 
-      return status !== "Completed";
-    })
-   .map(topic => {
-  const status =
-    state.progress[subject.name + "|" + topic.topic] || "Not started";
+          return status !== "Completed";
+        })
+        .map(topic => {
+          const status =
+            state.progress[subject.name + "|" + topic.topic] || "Not started";
 
-  const priorityScore =
-    (status === "Not started" ? 60 : 35) +
-    Math.round((100 - subject.pct) * 0.4);
+          const priorityScore =
+            (status === "Not started" ? 60 : 35) +
+            Math.round((100 - subject.pct) * 0.4);
 
-  return {
-    name: topic.topic,
-    subject: subject.name,
-    status,
-    subjectPct: subject.pct,
-    priorityScore
-  };
-})
-.sort((a, b) => b.priorityScore - a.priorityScore)
-.slice(0, 5));
+          return {
+            name: topic.topic,
+            subject: subject.name,
+            status,
+            subjectPct: subject.pct,
+            priorityScore
+          };
+        })
+    )
+    .sort((a, b) => b.priorityScore - a.priorityScore)
+    .slice(0, 5);
+
   const recommendedTopic = attentionTopics[0] || null;
 
 const recommendationReason = recommendedTopic
@@ -937,32 +940,31 @@ ${chartData.map(item => `
             <strong>${subject.pct}%</strong>
           </div>
 
+        <div style="
+          height:7px;
+          border-radius:20px;
+          background:var(--border);
+          overflow:hidden;
+          margin-top:10px;
+        ">
           <div style="
-            height:12px;
+            width:${totalSubjectActivity > 0 ? item.topics / totalSubjectActivity * 100 : 0}%;
+            height:100%;
             border-radius:20px;
-            overflow:hidden;
-            background:var(--border);
-          ">
-            <div style="
-              width:${subject.pct}%;
-              height:100%;
-              border-radius:20px;
-              background:${subject.colour[1]};
-              transition:width .5s ease;
-            "></div>
-          </div>
-
-          <small class="muted">
-            ${subject.done} of ${subject.total} topics completed
-          </small>
+            background:var(--accent);
+          "></div>
         </div>
-      `).join("")}
-    </section>
-      <section class="panel" style="margin-top:16px">
-      <div class="section-head">
-        <h2>🎯 Your Attention Radar</h2>
-        <span class="muted">Topics to focus on next</span>
       </div>
+    `).join("")}
+  </div>
+</section>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <h2>🎯 Personalised Study Forecast</h2>
+        <span class="muted">Your projected finish</span>
+      </div>
+
 
       <p class="muted">
         These topics need your attention based on your current syllabus progress.
@@ -1550,8 +1552,40 @@ function mergeArrays(a, b) {
   r.readAsText(file);
 }
 
-$("#nav").addEventListener("click",e=>{let b=e.target.closest("[data-view]");if(b)setView(b.dataset.view)});$("#menuBtn").onclick = () =>
-document.querySelector(".sidebar").classList.toggle("open");$("#exportBtn").onclick=()=>{let choice=confirm("Export a backup of your progress now? Choose Cancel to import a backup instead.");if(choice)exportBackup();else $("#importFile").click()};$("#importFile").onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0])};
+$("#nav")?.addEventListener("click", e => {
+  let b = e.target.closest("[data-view]");
+  if (b) setView(b.dataset.view);
+});
+
+if ($("#menuBtn")) {
+  $("#menuBtn").onclick = () => document.querySelector(".sidebar")?.classList.toggle("open");
+}
+
+if ($("#exportBtn")) {
+  $("#exportBtn").onclick = () => {
+    let choice = confirm("Export a backup of your progress now? Choose Cancel to import a backup instead.");
+    if (choice) exportBackup();
+    else $("#importFile")?.click();
+  };
+}
+
+if ($("#importFile")) {
+  $("#importFile").onchange = e => {
+    if (e.target.files[0]) importBackup(e.target.files[0]);
+  };
+}
+
+function connection() {
+  let online = navigator.onLine;
+  const connText = $("#connectionText");
+  if (!connText) return;
+  connText.textContent = online ? "Online · saved on device" : "Offline mode · available";
+  if (connText.previousElementSibling) {
+    connText.previousElementSibling.style.background = online ? "#19a77a" : "#f0a343";
+  }
+}
+window.addEventListener("online", connection);
+window.addEventListener("offline", connection);
 function connection(){let online=navigator.onLine;$("#connectionText").textContent=online?"Online · saved on device":"Offline mode · available";$("#connectionText").previousElementSibling.style.background=online?"#19a77a":"#f0a343"}
 window.addEventListener("online",connection);window.addEventListener("offline",connection);
 
@@ -1642,6 +1676,7 @@ $("#accountCloseBtn").addEventListener("click", () => {
 $("#emailSignupBtn").addEventListener("click", signUpStudent);
 $("#emailLoginBtn").addEventListener("click", loginStudent);
 $("#googleLoginBtn").addEventListener("click", loginWithGoogle);
+
 // RESTORE STUDENT LOGIN SESSION
 
 // CHECK FOR A PENDING ACCOUNT SWITCH
@@ -2550,8 +2585,8 @@ if (headerAvatar && headerAvatarBtn) {
 
 // EDIT STUDENT PROFILE
 
-$("#editProfileBtn").addEventListener("click", async () => {
-  const currentName = $("#profileName").textContent;
+$("#editProfileBtn")?.addEventListener("click", async () => {
+  const currentName = $("#profileName")?.textContent || "";
 
   const newName = prompt("Enter your preferred display name:", currentName);
 
@@ -2564,21 +2599,22 @@ $("#editProfileBtn").addEventListener("click", async () => {
   });
 
   if (error) {
-    $("#profileSync").textContent = error.message;
+    if ($("#profileSync")) $("#profileSync").textContent = error.message;
     return;
   }
 
   cloudUser = data.user;
-  
+
   localStorage.setItem(
-  ACTIVE_USER_KEY,
-  cloudUser.id
-);
+    ACTIVE_USER_KEY,
+    cloudUser.id
+  );
   openStudentProfile();
 });
-$("#profileCloseBtn").addEventListener("click", () => {
-  $("#profilePanel").classList.remove("active");
+$("#profileCloseBtn")?.addEventListener("click", () => {
+  $("#profilePanel")?.classList.remove("active");
 });
+
 
 // PREPARE SAFE ACCOUNT SWITCH
 function prepareAccountSwitch(choice) {
@@ -2638,31 +2674,31 @@ async function chooseAccountSwitch(choice) {
   await signOutForAccountSwitch();
 }
 
-$("#replaceLocalBtn").addEventListener("click", () => {
+$("#replaceLocalBtn")?.addEventListener("click", () => {
   chooseAccountSwitch("replace");
 });
 
-$("#keepLocalBtn").addEventListener("click", () => {
+$("#keepLocalBtn")?.addEventListener("click", () => {
   chooseAccountSwitch("keep");
 });
 
-$("#mergeProgressBtn").addEventListener("click", () => {
+$("#mergeProgressBtn")?.addEventListener("click", () => {
   chooseAccountSwitch("merge");
 });
 
-$("#decideLaterBtn").addEventListener("click", () => {
+$("#decideLaterBtn")?.addEventListener("click", () => {
   chooseAccountSwitch("later");
 });
 // OPEN ACCOUNT DATA PROTECTION
-$("#signOutBtn").addEventListener("click", () => {
-  $("#profilePanel").classList.remove("active");
-  $("#dataProtectionPanel").classList.add("active");
+$("#signOutBtn")?.addEventListener("click", () => {
+  $("#profilePanel")?.classList.remove("active");
+  $("#dataProtectionPanel")?.classList.add("active");
 });
 
 // CANCEL ACCOUNT SWITCH
-$("#cancelProtectionBtn").addEventListener("click", () => {
-  $("#dataProtectionPanel").classList.remove("active");
-  $("#profilePanel").classList.add("active");
+$("#cancelProtectionBtn")?.addEventListener("click", () => {
+  $("#dataProtectionPanel")?.classList.remove("active");
+  $("#profilePanel")?.classList.add("active");
 });
 
 // STUDYSPACE THEME SETTINGS
