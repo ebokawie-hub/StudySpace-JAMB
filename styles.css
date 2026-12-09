@@ -2546,3 +2546,46 @@ body:not(.dark-theme) .analytics-distribution-panel .quick-row > span:nth-child(
   font-weight: 600;
   color: #49465f;
 }
+/* PREMIUM SUBJECT COMPARISON */
+
+body:not(.dark-theme) .analytics-comparison-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .14);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="margin-top:22px"] {
+  padding: 15px;
+  border-radius: 15px;
+  background: #f8f7fd;
+  border: 1px solid #efedf7;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="margin-top:22px"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(44, 35, 90, .06);
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="margin-top:22px"] > div[style*="height:7px"] {
+  height: 9px !important;
+  background: #eae8f3 !important;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="margin-top:22px"] > div[style*="height:7px"] > div {
+  height: 100%;
+  transition: width .6s ease;
+}
