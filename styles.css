@@ -2601,3 +2601,48 @@ body:not(.dark-theme) .analytics-comparison-panel div[style*="height:7px"] > div
     #a88ce8
   ) !important;
 }
+/* PREMIUM PERSONAL STUDY FORECAST */
+
+body:not(.dark-theme) .analytics-priority-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .14);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+body:not(.dark-theme) .analytics-priority-panel > div[style*="background:var(--surface)"] {
+  background: linear-gradient(
+    135deg,
+    #f4f0ff,
+    #faf8ff
+  ) !important;
+
+  border: 1px solid #e9e2fb;
+  border-radius: 17px !important;
+  padding: 19px !important;
+}
+
+body:not(.dark-theme) .analytics-priority-panel h3 {
+  color: #352b65;
+  letter-spacing: -.3px;
+}
+
+body:not(.dark-theme) .analytics-priority-panel > div[style*="border:1px solid var(--border)"] {
+  background: #ffffff;
+  border-color: #eeebf6 !important;
+  border-radius: 14px !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body:not(.dark-theme) .analytics-priority-panel > div[style*="border:1px solid var(--border)"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(44, 35, 90, .06);
+}
