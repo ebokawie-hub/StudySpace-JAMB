@@ -2766,3 +2766,69 @@ body:not(.dark-theme) .analytics-comparison-panel > div[style*="height:7px"] > d
   border-radius: 30px;
   transition: width .6s ease;
 }
+/* PREMIUM PERSONALISED STUDY FORECAST */
+
+body:not(.dark-theme) .analytics-priority-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .14);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+/* SUBJECT NEEDING ATTENTION */
+
+body:not(.dark-theme) .analytics-priority-panel > div[style*="padding:14px"] {
+  background: linear-gradient(
+    120deg,
+    #f3efff,
+    #faf7ff
+  ) !important;
+
+  border: 1px solid #e7ddff;
+  border-radius: 17px !important;
+  padding: 19px !important;
+}
+
+body:not(.dark-theme) .analytics-priority-panel > div[style*="padding:14px"] h3 {
+  color: #493778;
+  font-size: 17px;
+}
+
+/* RECOMMENDED TOPICS */
+
+body:not(.dark-theme) .analytics-priority-panel .priority-topic-card {
+  background: #ffffff;
+  border: 1px solid #eae6f5 !important;
+  border-radius: 15px !important;
+  padding: 17px !important;
+  margin-top: 11px !important;
+
+  box-shadow:
+    0 3px 12px rgba(44, 35, 90, .025);
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease;
+}
+
+body:not(.dark-theme) .analytics-priority-panel .priority-topic-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfc0f5 !important;
+
+  box-shadow:
+    0 9px 22px rgba(44, 35, 90, .07);
+}
+
+body:not(.dark-theme) .analytics-priority-panel .priority-topic-card strong {
+  color: #373052;
+  font-size: 14px;
+}
