@@ -2683,3 +2683,45 @@ body:not(.dark-theme) .analytics-priority-panel .priority-topic-card .muted {
   margin-top: 7px;
   font-size: 12px;
 }
+/* PREMIUM SMART STUDY RECOMMENDATION */
+
+body:not(.dark-theme) .analytics-recommendation-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf9ff
+  );
+
+  border: 1px solid rgba(112, 94, 190, .15);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow: 0 8px 25px rgba(44, 35, 90, .045);
+}
+
+body:not(.dark-theme) .analytics-recommendation-panel > div[style*="background:var(--surface)"] {
+  background: linear-gradient(
+    135deg,
+    #f2edff,
+    #faf7ff
+  ) !important;
+
+  border: 1px solid #e6defb !important;
+  border-radius: 18px !important;
+  padding: 22px !important;
+}
+
+body:not(.dark-theme) .analytics-recommendation-panel h3 {
+  color: #352b65;
+  font-size: 20px;
+  letter-spacing: -.4px;
+}
+
+body:not(.dark-theme) .analytics-recommendation-panel span {
+  border: 1px solid rgba(112, 94, 190, .13);
+  font-weight: 600;
+}
+
+body:not(.dark-theme) .analytics-recommendation-panel small {
+  letter-spacing: .35px;
+}
