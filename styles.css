@@ -2446,3 +2446,60 @@ body:not(.dark-theme) .stats .stat .label {
   font-size: 12px;
   letter-spacing: .2px;
 }
+
+/* PREMIUM SUBJECT PERFORMANCE CARDS */
+
+body:not(.dark-theme) .subject-grid .subject-card {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf9ff
+  );
+
+  border: 1px solid rgba(112, 94, 190, .13);
+  border-radius: 20px;
+
+  padding: 21px;
+
+  box-shadow:
+    0 5px 18px rgba(44, 35, 90, .035),
+    0 1px 3px rgba(44, 35, 90, .025);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+body:not(.dark-theme) .subject-grid .subject-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(112, 94, 190, .28);
+
+  box-shadow:
+    0 15px 32px rgba(44, 35, 90, .09);
+}
+
+body:not(.dark-theme) .subject-grid .subject-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  font-size: 16px;
+}
+
+body:not(.dark-theme) .subject-grid .subject-card h3 {
+  font-size: 14px;
+  letter-spacing: -.2px;
+}
+
+body:not(.dark-theme) .subject-grid .bar {
+  height: 9px;
+  border-radius: 20px;
+  background: #eeedf5;
+  overflow: hidden;
+}
+
+body:not(.dark-theme) .subject-grid .bar > i {
+  border-radius: 20px;
+  transition: width .6s ease;
+}
