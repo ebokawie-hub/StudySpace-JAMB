@@ -1006,7 +1006,7 @@ ${chartData.map(item => `
         <p class="muted">Your subject syllabus data is not available yet.</p>
       `}
     </section>
-        <section class="panel" style="margin-top:16px">
+       <section class="panel analytics-recommendation-panel" style="margin-top:16px">
       <div class="section-head">
         <h2>🧠 Smart Study Recommendation</h2>
         <span class="muted">Your next move</span>
