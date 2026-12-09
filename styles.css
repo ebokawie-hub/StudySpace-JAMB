@@ -2332,3 +2332,74 @@ body.performance-mode #accountPanel .account-card input {
 body.performance-mode .streak-wormhole-content h2 {
   animation: royalTitleReveal 1.5s ease 2.8s both !important;
 }
+
+/* =====================================
+   STUDYSPACE PREMIUM ANALYTICS HEADER
+===================================== */
+
+.welcome {
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(255,255,255,.17),
+      transparent 29%
+    ),
+    linear-gradient(
+      120deg,
+      #211b43 0%,
+      #493a7c 52%,
+      #8064bd 100%
+    );
+
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 18px 45px rgba(48,35,100,.20);
+
+  padding: 32px 34px;
+  isolation: isolate;
+}
+
+.welcome:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255,218,145,.12)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome:after {
+  z-index: 0;
+}
+
+.welcome > div {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  letter-spacing: -.7px;
+}
+
+.welcome p {
+  color: #e8e1ff;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.welcome .target {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #ffe2a1;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,226,161,.35);
+  box-shadow: 0 0 28px rgba(255,218,145,.12);
+  backdrop-filter: blur(10px);
+}
