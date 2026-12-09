@@ -948,7 +948,7 @@ ${chartData.map(item => `
           margin-top:10px;
         ">
           <div style="
-        width:${totalSubjectActivity > 0 ? item.topics / totalSubjectActivity * 100 : 0}%;
+      width:${subject.pct}%;
             border-radius:20px;
             background:var(--accent);
           "></div>
@@ -1343,6 +1343,7 @@ ${chartData.map(item => `
     `).join("")}
   </div>
 </section>
+<section class="panel" style="margin-top:16px">
       <div class="section-head">
         <h2>🎯 Personalised Study Forecast</h2>
         <span class="muted">Your projected finish</span>
