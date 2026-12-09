@@ -958,7 +958,7 @@ ${chartData.map(item => `
   </div>
 </section>
 
-    <section class="panel" style="margin-top:16px">
+    <section class="panel analytics-priority-panel" style="margin-top:16px">
       <div class="section-head">
         <h2>🎯 Personalised Study Forecast</h2>
         <span class="muted">Your projected finish</span>
