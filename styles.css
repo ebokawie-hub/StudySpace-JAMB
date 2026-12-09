@@ -2403,3 +2403,46 @@ body.performance-mode .streak-wormhole-content h2 {
   box-shadow: 0 0 28px rgba(255,218,145,.12);
   backdrop-filter: blur(10px);
 }
+/* PREMIUM ACADEMIC PERFORMANCE CARDS */
+
+body:not(.dark-theme) .stats .stat {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .13);
+  border-radius: 19px;
+
+  padding: 22px;
+
+  box-shadow:
+    0 5px 18px rgba(44, 35, 90, .035),
+    0 1px 3px rgba(44, 35, 90, .025);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+body:not(.dark-theme) .stats .stat:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(112, 94, 190, .28);
+
+  box-shadow:
+    0 14px 30px rgba(44, 35, 90, .09);
+}
+
+body:not(.dark-theme) .stats .stat strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+  color: #29234c;
+}
+
+body:not(.dark-theme) .stats .stat .label {
+  font-size: 12px;
+  letter-spacing: .2px;
+}
