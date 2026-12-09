@@ -987,12 +987,12 @@ ${chartData.map(item => `
           <h3>Recommended topics</h3>
 
           ${attentionTopics.length ? attentionTopics.map(topic => `
-            <div style="
-              padding:13px;
-              border:1px solid var(--border);
-              border-radius:12px;
-              margin-top:10px;
-            ">
+          <div class="priority-topic-card" style="
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-top:10px;
+">
               <strong>${esc(topic.name)}</strong>
               <div class="muted" style="margin-top:5px">
                 ${esc(topic.subject)} · ${esc(topic.status)}
