@@ -2725,3 +2725,44 @@ body:not(.dark-theme) .analytics-recommendation-panel span {
 body:not(.dark-theme) .analytics-recommendation-panel small {
   letter-spacing: .35px;
 }
+/* PREMIUM SUBJECT COMPARISON */
+
+body:not(.dark-theme) .analytics-comparison-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .14);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="margin-top:22px"] {
+  padding: 15px 14px;
+  margin-top: 16px !important;
+  border-radius: 15px;
+  background: rgba(112, 94, 190, .035);
+}
+
+body:not(.dark-theme) .analytics-comparison-panel strong {
+  color: #373052;
+  font-size: 13px;
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="height:7px"] {
+  height: 9px !important;
+  background: #eeedf5 !important;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+body:not(.dark-theme) .analytics-comparison-panel > div[style*="height:7px"] > div {
+  height: 100%;
+  border-radius: 30px;
+  transition: width .6s ease;
+}
