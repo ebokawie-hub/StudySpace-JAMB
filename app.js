@@ -860,7 +860,7 @@ const performanceInsight =
         </article>
       `).join("")}
     </div>
-     <section class="panel">
+  <section class="panel analytics-distribution-panel">
       <div class="section-head">
         <h2>Progress Distribution 📊</h2>
         <strong>${total} Topics</strong>
