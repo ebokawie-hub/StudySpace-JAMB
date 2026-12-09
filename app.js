@@ -917,7 +917,7 @@ ${chartData.map(item => `
       `).join("")}
      </section>
 
-    <section class="panel" style="margin-top:16px">
+  <section class="panel analytics-comparison-panel" style="margin-top:16px">
       <div class="section-head">
         <h2>Subject Comparison 📈</h2>
         <span class="muted">Completion by subject</span>
