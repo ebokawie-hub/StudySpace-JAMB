@@ -3884,3 +3884,113 @@ body.dark-theme .analytics-balance-panel div[style*="height:7px"] > div {
   border-radius: 30px;
   transition: width .6s ease;
 }
+
+/* =====================================
+   STUDYSPACE — PREMIUM THEME SETTINGS
+===================================== */
+
+.theme-setting {
+  padding: 19px;
+  margin: 16px 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5f0ff, #ffffff);
+  border: 1px solid rgba(126, 91, 200, .20);
+  box-shadow: 0 7px 22px rgba(75, 50, 130, .07);
+}
+
+.theme-setting label {
+  display: block;
+  margin-bottom: 11px;
+  font-weight: 700;
+  color: #493477;
+}
+
+.theme-setting select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid #ded3f5;
+  background: #fff;
+  color: #392b58;
+  font-weight: 600;
+  outline: none;
+}
+
+# setDefaultThemeBtn {
+  width: 100%;
+}
+
+# setDefaultThemeBtn {
+  margin-top: 13px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid rgba(190, 155, 255, .35);
+  background: linear-gradient(110deg, #493477, #8060bd);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow: 0 6px 17px rgba(91, 66, 160, .20);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+# setDefaultThemeBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(91, 66, 160, .30);
+}
+
+/* DARK THEME */
+
+body.dark-theme .theme-setting {
+  background: linear-gradient(135deg, #211a35, #151226);
+  border-color: rgba(177, 145, 255, .20);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+}
+
+body.dark-theme .theme-setting label {
+  color: #e5d6ff;
+}
+
+body.dark-theme .theme-setting select {
+  background: #1b162e;
+  color: #eee5ff;
+  border-color: rgba(177, 145, 255, .25);
+}
+
+body.dark-theme # setDefaultThemeBtn {
+  background: linear-gradient(110deg, #6543a5, #9871e8);
+  border-color: rgba(210, 185, 255, .35);
+  box-shadow: 0 6px 20px rgba(145, 91, 255, .20);
+}
+
+/* THEME DEFAULT — SAVED STATE */
+
+#setDefaultThemeBtn.is-saved {
+  background: linear-gradient(
+    110deg,
+    #24785c,
+    #36a77c
+  ) !important;
+
+  border-color: rgba(126, 230, 183, .45);
+
+  box-shadow:
+    0 6px 20px rgba(36, 160, 112, .22),
+    0 0 16px rgba(65, 210, 145, .12);
+
+  transform: translateY(-1px);
+}
+
+body.dark-theme #setDefaultThemeBtn.is-saved {
+  background: linear-gradient(
+    110deg,
+    #176447,
+    #279b70
+  ) !important;
+
+  color: #eafff4;
+
+  box-shadow:
+    0 6px 20px rgba(36, 160, 112, .24),
+    0 0 18px rgba(65, 210, 145, .16);
+}
