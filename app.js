@@ -1275,7 +1275,7 @@ ${chartData.map(item => `
     </div>
   </div>
 </section>
-<section class="panel" style="margin-top:16px">
+<section class="panel analytics-recovery-panel" style="margin-top:16px">
   <div class="section-head">
     <h2>🛟 Smart Study Recovery</h2>
     <span class="muted">Your personal study support</span>
