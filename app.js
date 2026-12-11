@@ -2706,6 +2706,7 @@ const themeSelects = [
   document.querySelector("#profileThemeSelect")
 ].filter(Boolean);
 
+
 function applyTheme(theme) {
   document.body.classList.toggle(
     "dark-theme",
@@ -2713,22 +2714,20 @@ function applyTheme(theme) {
   );
 
   localStorage.setItem("studyspace-theme", theme);
+  localStorage.setItem("studyspace-default-theme", theme);
 
   themeSelects.forEach(select => {
     select.value = theme;
   });
 }
 
-const savedTheme =
-  localStorage.getItem("studyspace-theme") || "light";
+// LOAD THE SAVED DEFAULT THEME
+const savedDefaultTheme =
+  localStorage.getItem("studyspace-default-theme") ||
+  localStorage.getItem("studyspace-theme") ||
+  "light";
 
-applyTheme(savedTheme);
-
-themeSelects.forEach(select => {
-  select.addEventListener("change", () => {
-    applyTheme(select.value);
-  });
-});
+applyTheme(savedDefaultTheme);
 // STUDYSPACE PERFORMANCE MODE
 function getPerformanceMode() {
   return localStorage.getItem("studyspace-performance-mode") || "auto";
