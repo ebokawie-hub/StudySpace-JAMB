@@ -2948,3 +2948,35 @@ body:not(.dark-theme) .analytics-insights-panel > div[style*="display:grid"] h3 
   font-size: 18px;
   letter-spacing: -.35px;
 }
+/* A MORE VISIBLE ACADEMIC INSIGHTS DESIGN */
+
+body:not(.dark-theme) .analytics-insights-panel > div[style*="grid-template-columns"] > div {
+  background: linear-gradient(
+    145deg,
+    #f8f5ff,
+    #f0ebff
+  ) !important;
+
+  border: 1px solid #ded3ff !important;
+  border-radius: 18px !important;
+
+  padding: 21px !important;
+
+  box-shadow:
+    0 5px 16px rgba(91, 66, 160, .07);
+}
+
+body:not(.dark-theme) .analytics-insights-panel > div[style*="grid-template-columns"] > div:hover {
+  transform: translateY(-5px);
+
+  border-color: #bba8f0 !important;
+
+  box-shadow:
+    0 12px 26px rgba(91, 66, 160, .13);
+}
+
+body:not(.dark-theme) .analytics-insights-panel > div[style*="grid-template-columns"] h3 {
+  color: #493477;
+  font-size: 19px;
+  font-weight: 750;
+}
