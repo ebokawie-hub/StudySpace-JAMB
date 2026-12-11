@@ -1234,7 +1234,7 @@ ${chartData.map(item => `
         </p>
       </div>
     </section>
-    <section class="panel" style="margin-top:16px">
+   <section class="panel analytics-consistency-panel" style="margin-top:16px">
   <div class="section-head">
     <h2>⚡ Adaptive Study Pace</h2>
     <span class="muted">Your learning momentum</span>
