@@ -3103,3 +3103,47 @@ body:not(.dark-theme) .analytics-habits-panel > div[style*="margin-top:16px"] {
   border-radius: 17px !important;
   padding: 19px !important;
 }
+/* PREMIUM ADAPTIVE STUDY PACE */
+
+body:not(.dark-theme) .analytics-pace-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf9ff
+  );
+
+  border: 1px solid rgba(112, 94, 190, .16);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+/* STUDY DIRECTION FEATURE */
+
+body:not(.dark-theme) .analytics-pace-panel > div[style*="margin-top:16px"] {
+  background: linear-gradient(
+    135deg,
+    #f3efff,
+    #eae3ff
+  ) !important;
+
+  border: 1px solid #ded3ff;
+  border-radius: 18px !important;
+  padding: 22px !important;
+
+  box-shadow:
+    0 5px 18px rgba(91, 66, 160, .06);
+}
+
+body:not(.dark-theme) .analytics-pace-panel h2 {
+  color: #493477;
+  letter-spacing: -.5px;
+  font-size: 23px;
+}
+
+body:not(.dark-theme) .analytics-pace-panel p {
+  color: #625878;
+  line-height: 1.8 !important;
+}
