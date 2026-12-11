@@ -2714,7 +2714,6 @@ function applyTheme(theme) {
   );
 
   localStorage.setItem("studyspace-theme", theme);
-  localStorage.setItem("studyspace-default-theme", theme);
 
   themeSelects.forEach(select => {
     select.value = theme;
@@ -2728,6 +2727,22 @@ const savedDefaultTheme =
   "light";
 
 applyTheme(savedDefaultTheme);
+
+// SAVE THE STUDENT'S DEFAULT THEME
+const setDefaultThemeBtn = document.querySelector("#setDefaultThemeBtn");
+
+if (setDefaultThemeBtn) {
+  setDefaultThemeBtn.addEventListener("click", () => {
+    const selectedTheme = themeSelects[0]?.value || "light";
+
+    localStorage.setItem("studyspace-default-theme", selectedTheme);
+
+    applyTheme(selectedTheme);
+
+    setDefaultThemeBtn.textContent = "✓ Default Saved";
+  });
+}
+
 // STUDYSPACE PERFORMANCE MODE
 function getPerformanceMode() {
   return localStorage.getItem("studyspace-performance-mode") || "auto";
