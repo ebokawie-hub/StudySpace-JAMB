@@ -1109,8 +1109,7 @@ ${chartData.map(item => `
           <small class="muted">${done} of ${total} topics completed</small>
         </div>
       </div>
-    </section>
-        <section class="panel" style="margin-top:16px">
+    </section><section class="panel analytics-consistency-panel" style="margin-top:16px">
       <div class="section-head">
         <h2>📅 Study Consistency</h2>
         <span class="muted">Your last 7 days</span>
