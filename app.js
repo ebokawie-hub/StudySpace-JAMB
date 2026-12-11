@@ -1180,7 +1180,7 @@ ${chartData.map(item => `
         </p>
       </div>
     </section>
-<section class="panel" style="margin-top:16px">
+<section class="panel analytics-habits-panel" style="margin-top:16px">
       <div class="section-head">
         <h2>🧠 Study Habit Insights</h2>
         <span class="muted">Understanding your routine</span>
