@@ -3235,3 +3235,67 @@ body:not(.dark-theme) .analytics-recovery-panel p {
   color: #625878;
   line-height: 1.8;
 }
+
+/* PREMIUM SMART SUBJECT BALANCER */
+
+body:not(.dark-theme) .analytics-balance-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf9ff
+  );
+
+  border: 1px solid rgba(112, 94, 190, .16);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+/* SUBJECT DISTRIBUTION CARDS */
+
+body:not(.dark-theme) .analytics-balance-panel > div[style*="display:grid"] > div {
+  background: linear-gradient(
+    135deg,
+    #f8f5ff,
+    #f0ebff
+  ) !important;
+
+  border: 1px solid #ded3ff;
+  border-radius: 16px !important;
+  padding: 18px !important;
+
+  box-shadow:
+    0 5px 16px rgba(91, 66, 160, .06);
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+body:not(.dark-theme) .analytics-balance-panel > div[style*="display:grid"] > div:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 25px rgba(91, 66, 160, .12);
+}
+
+/* SUBJECT NAMES */
+
+body:not(.dark-theme) .analytics-balance-panel strong {
+  color: #493477;
+}
+
+/* DISTRIBUTION BARS */
+
+body:not(.dark-theme) .analytics-balance-panel div[style*="height:7px"] {
+  height: 9px !important;
+  border-radius: 30px;
+  background: #e5e0f1 !important;
+}
+
+body:not(.dark-theme) .analytics-balance-panel div[style*="height:7px"] > div {
+  border-radius: 30px;
+  transition: width .6s ease;
+}
