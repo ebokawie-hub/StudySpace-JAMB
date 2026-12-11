@@ -2832,3 +2832,61 @@ body:not(.dark-theme) .analytics-priority-panel .priority-topic-card strong {
   color: #373052;
   font-size: 14px;
 }
+/* PREMIUM SMART STUDY RECOMMENDATION */
+
+body:not(.dark-theme) .analytics-recommendation-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #faf9ff 100%
+  );
+
+  border: 1px solid rgba(112, 94, 190, .14);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+/* RECOMMENDED TOPIC FEATURE */
+
+body:not(.dark-theme) .analytics-recommendation-panel > div[style*="padding:18px"] {
+  background: linear-gradient(
+    135deg,
+    #f3efff,
+    #fbf9ff
+  ) !important;
+
+  border: 1px solid #e6ddff !important;
+  border-radius: 18px !important;
+  padding: 22px !important;
+
+  box-shadow:
+    0 5px 18px rgba(91, 66, 160, .045);
+}
+
+body:not(.dark-theme) .analytics-recommendation-panel > div[style*="padding:18px"] h3 {
+  color: #392b68;
+  font-size: 19px;
+  letter-spacing: -.35px;
+}
+
+/* PRIORITY INDICATORS */
+
+body:not(.dark-theme) .analytics-recommendation-panel > div[style*="padding:18px"] span {
+  background: #eae3ff !important;
+  color: #59418d;
+  border: 1px solid #ded3ff;
+  font-weight: 600;
+  padding: 7px 12px !important;
+}
+
+/* RECOMMENDATION EXPLANATION */
+
+body:not(.dark-theme) .analytics-recommendation-panel > div[style*="padding:18px"] p[style*="margin-top:15px"] {
+  color: #5e5874;
+  line-height: 1.8 !important;
+  border-top: 1px solid #e9e2f7;
+  padding-top: 13px;
+}
