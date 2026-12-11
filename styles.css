@@ -3037,3 +3037,69 @@ body:not(.dark-theme) .analytics-consistency-panel h2:not(.section-head h2) {
   font-size: 25px;
   letter-spacing: -.6px;
 }
+/* PREMIUM STUDY HABIT INSIGHTS */
+
+body:not(.dark-theme) .analytics-habits-panel {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf9ff
+  );
+
+  border: 1px solid rgba(112, 94, 190, .16);
+  border-radius: 21px;
+  padding: 23px;
+
+  box-shadow:
+    0 8px 25px rgba(44, 35, 90, .045);
+}
+
+/* HABIT INSIGHT SUMMARY */
+
+body:not(.dark-theme) .analytics-habits-panel > p {
+  color: #625d76;
+  line-height: 1.8 !important;
+}
+
+/* THREE HABIT STATISTICS */
+
+body:not(.dark-theme) .analytics-habits-panel > div[style*="grid-template-columns"] > div {
+  background: linear-gradient(
+    145deg,
+    #f8f5ff,
+    #f0ebff
+  ) !important;
+
+  border: 1px solid #ded3ff;
+  border-radius: 17px !important;
+  padding: 19px !important;
+
+  box-shadow:
+    0 5px 16px rgba(91, 66, 160, .06);
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+body:not(.dark-theme) .analytics-habits-panel > div[style*="grid-template-columns"] > div:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 26px rgba(91, 66, 160, .12);
+}
+
+body:not(.dark-theme) .analytics-habits-panel h3 {
+  color: #493477;
+  font-size: 22px;
+  letter-spacing: -.5px;
+}
+
+/* WEEKLY TREND PANEL */
+
+body:not(.dark-theme) .analytics-habits-panel > div[style*="margin-top:16px"] {
+  background: #f8f5ff !important;
+  border: 1px solid #e5dcfa;
+  border-radius: 17px !important;
+  padding: 19px !important;
+}
