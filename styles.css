@@ -3147,3 +3147,47 @@ body:not(.dark-theme) .analytics-pace-panel p {
   color: #625878;
   line-height: 1.8 !important;
 }
+
+/* SPHERICAL 7-DAY ACTIVITY GLOW */
+
+body:not(.dark-theme) .analytics-consistency-panel
+> div[style*="margin-top:22px"]
+> div[style*="display:grid"] > div > div:first-child {
+
+  width: 58px;
+  height: 58px !important;
+  margin: 0 auto 9px;
+
+  border-radius: 50% !important;
+
+  background: radial-gradient(
+    circle at 32% 25%,
+    #ffffff,
+    #e5dcff 48%,
+    #b49af0 100%
+  ) !important;
+
+  border: 1px solid #c9b7f5 !important;
+
+  color: #493477;
+
+  box-shadow:
+    0 5px 12px rgba(91, 66, 160, .12),
+    0 0 18px rgba(151, 119, 225, .16),
+    inset 0 2px 5px rgba(255,255,255,.85);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+body:not(.dark-theme) .analytics-consistency-panel
+> div[style*="margin-top:22px"]
+> div[style*="display:grid"] > div > div:first-child:hover {
+
+  transform: translateY(-4px) scale(1.06);
+
+  box-shadow:
+    0 9px 20px rgba(91, 66, 160, .20),
+    0 0 24px rgba(151, 119, 225, .25);
+}
