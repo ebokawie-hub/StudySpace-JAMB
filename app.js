@@ -2763,8 +2763,12 @@ if (setDefaultThemeBtn) {
   });
 }
 
+
 themeSelects.forEach(select => {
-  select.addEventListener("change", updateDefaultThemeButton);
+  select.addEventListener("change", () => {
+    applyTheme(select.value);
+    updateDefaultThemeButton();
+  });
 });
 
 updateDefaultThemeButton();
