@@ -1,29 +1,35 @@
 // STUDYSPACE ADAPTIVE PERFORMANCE DETECTOR
-function getDevicePerformanceLevel() {
-  const cores = navigator.hardwareConcurrency;
-  const memory = navigator.deviceMemory;
 
-  // Use hardware information only when available
+function getDevicePerformanceLevel() {
+  const cores = navigator.hardwareConcurrency || 0;
+  const memory = navigator.deviceMemory || 0;
+
+  const isMobileDevice =
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // Safer fallback for mobile devices without hardware information
   if (!cores && !memory) {
-    return "medium";
+    return isMobileDevice ? "low" : "medium";
   }
 
+  // Detect more entry-level devices
   if (
-    (cores && cores <= 2) ||
-    (memory && memory <= 2)
+    (cores && cores <= 4) ||
+    (memory && memory <= 4)
   ) {
     return "low";
   }
 
   if (
-    (cores && cores <= 4) ||
-    (memory && memory <= 4)
+    (cores && cores <= 6) ||
+    (memory && memory <= 6)
   ) {
     return "medium";
   }
 
   return "high";
 }
+
 // STUDYSPACE ADAPTIVE VISUAL LIMITS
 function getParticleLimit() {
   const level = getDevicePerformanceLevel();
