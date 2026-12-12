@@ -2322,7 +2322,6 @@ body.performance-mode .fire-sprint-ember {
 /* REDUCE REPEATING DECORATIVE ANIMATIONS IN PERFORMANCE MODE */
 body.performance-mode .streak-flame,
 body.performance-mode .streak-orbit-stars,
-body.performance-mode .streak-wormhole-symbol::after,
 body.performance-mode .fire-sprint-core,
 body.performance-mode .fire-sprint-ember,
 body.performance-mode #accountPanel .account-card input {
