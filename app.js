@@ -2720,15 +2720,11 @@ function applyTheme(theme) {
   });
 }
 
-// LOAD THE SAVED DEFAULT THEME
+// LOAD THE STUDENT'S LAST SELECTED THEME
 const savedDefaultTheme =
-  localStorage.getItem("studyspace-default-theme") ||
-  localStorage.getItem("studyspace-theme") ||
-  "light";
+  localStorage.getItem("studyspace-theme") || "light";
 
 applyTheme(savedDefaultTheme);
-
-
 /* AUTOMATIC THEME SWITCHING */
 
 themeSelects.forEach(select => {
