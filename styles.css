@@ -3994,3 +3994,36 @@ body.dark-theme #setDefaultThemeBtn.is-saved {
     0 6px 20px rgba(36, 160, 112, .24),
     0 0 18px rgba(65, 210, 145, .16);
 }
+
+/* THEME DEFAULT — PREMIUM ACTIVE STATE */
+
+#setDefaultThemeBtn.is-saved {
+  background: linear-gradient(
+    110deg,
+    #24785c,
+    #36a77c
+  ) !important;
+
+  color: #ffffff;
+  border-color: rgba(126, 230, 183, .45);
+
+  box-shadow:
+    0 6px 20px rgba(36, 160, 112, .22),
+    0 0 16px rgba(65, 210, 145, .12);
+}
+
+#setDefaultThemeBtn:not(.is-saved) {
+  background: linear-gradient(
+    110deg,
+    #493477,
+    #8060bd
+  );
+}
+
+body.dark-theme #setDefaultThemeBtn:not(.is-saved) {
+  background: linear-gradient(
+    110deg,
+    #6543a5,
+    #9871e8
+  );
+}
