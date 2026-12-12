@@ -2739,7 +2739,8 @@ if (setDefaultThemeBtn) {
 
     applyTheme(selectedTheme);
 
-    setDefaultThemeBtn.textContent = "✓ Default Saved";
+   setDefaultThemeBtn.textContent = "✓ Default Saved";
+setDefaultThemeBtn.classList.add("is-saved");
   });
 }
 
