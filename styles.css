@@ -3962,3 +3962,10 @@ body.dark-theme # setDefaultThemeBtn {
   box-shadow: 0 6px 20px rgba(145, 91, 255, .20);
 }
 }
+
+/* STUDYSPACE — LOW-END DEVICE RENDERING OPTIMISATION */
+
+body.performance-mode .topic-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
