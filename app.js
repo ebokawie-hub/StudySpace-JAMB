@@ -2230,7 +2230,10 @@ function setStreakGoal(goal) {
     confetti.appendChild(piece);
   }
 
-  for (let i = 0; i < 3; i++) {
+const ringCount =
+  document.body.classList.contains("performance-mode") ? 1 : 3;
+
+for (let i = 0; i < ringCount; i++) {
     const ring = document.createElement("div");
     ring.className = "streak-energy-ring";
     ring.style.top = "50%";
