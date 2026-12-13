@@ -41,6 +41,7 @@ function getParticleLimit() {
 }
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let syllabus={}, state={progress:{},tasks:[],notes:[],quizHistory:[]}, view="overview", quiz=null;
+let pendingSyllabusSubject = null;
 // STUDENT DATA STORAGE MANAGER
 
 const STORAGE_PREFIX = "studyspace-jamb-2027";
@@ -495,7 +496,14 @@ ${!state.streakIdentitySetupComplete ? `
     </div>
   </div>
 </div>`;
-$$("[data-subject]").forEach(el=>el.onclick=()=>{setView("syllabus");$("#subjectFilter").value=el.dataset.subject;renderTopics()});$$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
+
+$$("[data-subject]").forEach(el => {
+  el.onclick = () => {
+    pendingSyllabusSubject = el.dataset.subject;
+    setView("syllabus");
+  };
+});
+$$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
 }
 function analyticsView() {
   const subjects = selectedSubjects();
@@ -1430,7 +1438,19 @@ function subjectsView(){
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
 
-$("#subjectFilter").addEventListener("change", renderTopics);
+
+const subjectFilter = $("#subjectFilter");
+
+if (
+  pendingSyllabusSubject &&
+  selectedSubjects().includes(pendingSyllabusSubject)
+) {
+  subjectFilter.value = pendingSyllabusSubject;
+}
+
+pendingSyllabusSubject = null;
+
+subjectFilter.addEventListener("change", renderTopics);
 $("#statusFilter").addEventListener("change", renderTopics);
 
 let topicSearchTimer;
@@ -1441,6 +1461,7 @@ $("#topicSearch").addEventListener("input", () => {
 });
 
 renderTopics();
+
 
 }
 function renderTopics(){if(!$("#topicResults"))return;let subj=$("#subjectFilter").value,st=$("#statusFilter").value,q=$("#topicSearch").value.toLowerCase();let html="";
