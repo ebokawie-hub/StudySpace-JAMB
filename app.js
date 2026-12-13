@@ -1429,7 +1429,19 @@ function subjectsView(){
 
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
-["subjectFilter","statusFilter","topicSearch"].forEach(id=>$("#"+id).addEventListener(id==="topicSearch"?"input":"change",renderTopics));renderTopics()
+
+$("#subjectFilter").addEventListener("change", renderTopics);
+$("#statusFilter").addEventListener("change", renderTopics);
+
+let topicSearchTimer;
+
+$("#topicSearch").addEventListener("input", () => {
+  clearTimeout(topicSearchTimer);
+  topicSearchTimer = setTimeout(renderTopics, 200);
+});
+
+renderTopics();
+
 }
 function renderTopics(){if(!$("#topicResults"))return;let subj=$("#subjectFilter").value,st=$("#statusFilter").value,q=$("#topicSearch").value.toLowerCase();let html="";
 Object.entries(syllabus).filter(([n])=>subj==="all"||subj===n).forEach(([n,arr])=>{let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><input type="checkbox" data-topic="${esc(key)}" ${status==="Completed"?"checked":""} aria-label="Mark ${esc(x.topic)} complete"><div><h4>${esc(x.topic)}</h4><p>${esc(x.detail)}</p></div><select class="status-select field" data-status="${esc(key)}" style="min-width:125px;padding:7px"><option ${status==="Not started"?"selected":""}>Not started</option><option ${status==="In progress"?"selected":""}>In progress</option><option ${status==="Completed"?"selected":""}>Completed</option></select></div>`}).join("")}</div>`});let remote=selectedSubjects().filter(n=>(syllabus[n]||[]).length===0&&(subj==="all"||subj===n));
@@ -2231,8 +2243,7 @@ function setStreakGoal(goal) {
   }
 
 const ringCount =
-  document.body.classList.contains("performance-mode") ? 1 : 3;
-
+  document.body.classList.contains("performance-mode") ? 0 : 3;
 for (let i = 0; i < ringCount; i++) {
     const ring = document.createElement("div");
     ring.className = "streak-energy-ring";
