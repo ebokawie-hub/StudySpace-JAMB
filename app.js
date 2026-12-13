@@ -2829,8 +2829,12 @@ let streakAnimationFrame = null;
 let streakRotation = 0;
 let streakLastTime = null;
 
+
 function animateStreakBorder(timestamp) {
-  if (document.hidden) {
+  if (
+    document.hidden ||
+    document.body.classList.contains("performance-mode")
+  ) {
     streakAnimationFrame = null;
     streakLastTime = null;
     return;
