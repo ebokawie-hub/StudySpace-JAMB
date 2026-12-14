@@ -4520,3 +4520,40 @@ body:not(.dark-theme) .jamb-speedometer-card {
 body.performance-mode .jamb-speedometer-card {
   transition: none;
 }
+
+/* JAMB COUNTDOWN — DYNAMIC STAGE INDICATOR */
+
+.jamb-engine-status.jamb-stage-green {
+  background: rgba(54, 201, 130, .16);
+  color: #36C982;
+  border: 1px solid rgba(54, 201, 130, .35);
+}
+
+.jamb-engine-status.jamb-stage-gold {
+  background: rgba(232, 182, 76, .17);
+  color: #E8B64C;
+  border: 1px solid rgba(232, 182, 76, .4);
+}
+
+.jamb-engine-status.jamb-stage-red {
+  background: rgba(230, 91, 97, .16);
+  color: #E65B61;
+  border: 1px solid rgba(230, 91, 97, .4);
+}
+
+/* Light theme stage indicators */
+
+body:not(.dark-theme) .jamb-engine-status.jamb-stage-green {
+  background: #e8f7ed;
+  color: #218653;
+}
+
+body:not(.dark-theme) .jamb-engine-status.jamb-stage-gold {
+  background: #fff4d9;
+  color: #986b13;
+}
+
+body:not(.dark-theme) .jamb-engine-status.jamb-stage-red {
+  background: #ffebeb;
+  color: #c33d45;
+}
