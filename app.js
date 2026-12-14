@@ -406,6 +406,122 @@ function render(){
     analytics:analyticsView
   }[view])();
 }
+
+/* =================================
+   STUDYSPACE — JAMB 2027 TIMER
+================================= */
+
+const JAMB_UTME_START_TIME =
+  new Date("2027-03-15T00:00:00+01:00").getTime();
+
+const JAMB_COUNTDOWN_ORIGIN =
+  new Date("2026-12-14T00:00:00+01:00").getTime();
+
+let jambCountdownInterval = null;
+
+
+function stopJambCountdown() {
+  if (jambCountdownInterval !== null) {
+    clearInterval(jambCountdownInterval);
+    jambCountdownInterval = null;
+  }
+}
+
+
+function updateJambCountdown() {
+  const daysEl = document.getElementById("jambGaugeDays");
+  const hoursEl = document.getElementById("jambHours");
+  const minutesEl = document.getElementById("jambMinutes");
+  const secondsEl = document.getElementById("jambSeconds");
+  const needle = document.getElementById("jambGaugeNeedle");
+
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) {
+    stopJambCountdown();
+    return;
+  }
+
+  const now = Date.now();
+  const remaining = JAMB_UTME_START_TIME - now;
+
+  if (remaining <= 0) {
+    daysEl.textContent = "000";
+    hoursEl.textContent = "00";
+    minutesEl.textContent = "00";
+    secondsEl.textContent = "00";
+
+    if (needle) {
+      needle.setAttribute(
+        "transform",
+        "rotate(90 160 155)"
+      );
+    }
+
+    return;
+  }
+
+  const totalSeconds = Math.floor(remaining / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  daysEl.textContent = String(days).padStart(3, "0");
+  hoursEl.textContent = String(hours).padStart(2, "0");
+  minutesEl.textContent = String(minutes).padStart(2, "0");
+  secondsEl.textContent = String(seconds).padStart(2, "0");
+
+  // Move the gauge needle as examination day approaches
+  const totalDuration =
+    JAMB_UTME_START_TIME - JAMB_COUNTDOWN_ORIGIN;
+
+  const progress = Math.min(
+    1,
+    Math.max(0, (now - JAMB_COUNTDOWN_ORIGIN) / totalDuration)
+  );
+
+  const angle = -90 + progress * 180;
+
+  if (needle) {
+    needle.setAttribute(
+      "transform",
+      `rotate(${angle} 160 155)`
+    );
+  }
+}
+
+
+function startJambCountdown() {
+  stopJambCountdown();
+
+  if (document.hidden) return;
+
+  updateJambCountdown();
+
+  if (document.getElementById("jambGaugeDays")) {
+    jambCountdownInterval =
+      setInterval(updateJambCountdown, 1000);
+  }
+}
+
+
+// Stop the timer when students leave Overview
+document.addEventListener("studyspace-view-changed", event => {
+  if (event.detail?.view !== "overview") {
+    stopJambCountdown();
+  }
+});
+
+
+// Pause timer while the app is in the background
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopJambCountdown();
+  } else if (view === "overview") {
+    startJambCountdown();
+  }
+});
+
 function overview(){
 
 let total = allTopics();
@@ -427,7 +543,92 @@ let streakMessage =
   todayCount >= goal ? 3 :
   todayCount >= Math.ceil(goal * 0.66) ? 2 :
   todayCount > 0 ? 1 : 0;
-$("#view").innerHTML=`<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
+$("#view").innerHTML=`
+<section class="jamb-speedometer-card">
+
+  <div class="jamb-speedometer-header">
+    <div>
+      <span class="jamb-speedometer-label">
+        STUDYSPACE MOTORSPORT
+      </span>
+      <h2>THE ROAD TO JAMB 2027</h2>
+      <p>Every second brings you closer.</p>
+    </div>
+
+    <span class="jamb-engine-status">
+      <i></i> LIVE
+    </span>
+  </div>
+
+  <div class="jamb-gauge">
+    <svg viewBox="0 0 320 185"
+      class="jamb-gauge-svg">
+
+      <defs>
+        <linearGradient id="jambGaugeGradient"
+          x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6549c8"/>
+          <stop offset="55%" stop-color="#a477f5"/>
+          <stop offset="100%" stop-color="#f0aa57"/>
+        </linearGradient>
+      </defs>
+
+      <path
+        d="M 35 155 A 125 125 0 0 1 285 155"
+        class="jamb-gauge-track"
+      />
+
+      <path
+        d="M 35 155 A 125 125 0 0 1 285 155"
+        class="jamb-gauge-active"
+      />
+
+      <g id="jambGaugeNeedle">
+        <path d="M160 155 L160 49"
+          class="jamb-gauge-needle"/>
+      </g>
+
+      <circle cx="160" cy="155" r="9"
+        class="jamb-gauge-hub"/>
+    </svg>
+
+    <div class="jamb-gauge-center">
+      <span>TIME REMAINING</span>
+      <strong id="jambGaugeDays">---</strong>
+      <small>DAYS TO EXAM</small>
+    </div>
+  </div>
+
+  <div class="jamb-stopwatch">
+
+    <div>
+      <strong id="jambHours">--</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="jamb-time-separator">:</div>
+
+    <div>
+      <strong id="jambMinutes">--</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="jamb-time-separator">:</div>
+
+    <div>
+      <strong id="jambSeconds">--</strong>
+      <span>SECONDS</span>
+    </div>
+
+  </div>
+
+  <div class="jamb-speedometer-footer">
+    <span>2027 UTME</span>
+    <strong>15–25 MARCH 2027</strong>
+  </div>
+
+</section>
+<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="grid two-col streak-goal-grid">
   <section class="panel streak-panel awakening-${awakeningStage}">
@@ -504,6 +705,8 @@ $$("[data-subject]").forEach(el => {
   };
 });
 $$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
+  
+  startJambCountdown();
 }
 function analyticsView() {
   const subjects = selectedSubjects();
