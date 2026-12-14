@@ -578,11 +578,24 @@ $("#view").innerHTML=`
         class="jamb-gauge-track"
       />
 
-      <path
-        d="M 35 155 A 125 125 0 0 1 285 155"
-        class="jamb-gauge-active"
-      />
+     
+<!-- GREEN: Plenty of preparation time -->
+<path
+  d="M 35 155 A 125 125 0 0 1 97.5 46.75"
+  class="jamb-gauge-green"
+/>
 
+<!-- GOLD: Time is running shorter -->
+<path
+  d="M 97.5 46.75 A 125 125 0 0 1 222.5 46.75"
+  class="jamb-gauge-gold"
+/>
+
+<!-- RED: Final revision stage -->
+<path
+  d="M 222.5 46.75 A 125 125 0 0 1 285 155"
+  class="jamb-gauge-red"
+/>
       <g id="jambGaugeNeedle">
         <path d="M160 155 L160 49"
           class="jamb-gauge-needle"/>
