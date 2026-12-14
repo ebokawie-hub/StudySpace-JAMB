@@ -3106,9 +3106,8 @@ themeSelects.forEach(select => {
 
 // STUDYSPACE PERFORMANCE MODE
 function getPerformanceMode() {
-  const savedMode = localStorage.getItem(
-    "studyspace-performance-mode"
-  );
+  return "auto";
+}
 
   return ["auto", "performance", "full"].includes(savedMode)
     ? savedMode
