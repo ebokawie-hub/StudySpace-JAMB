@@ -3109,11 +3109,6 @@ function getPerformanceMode() {
   return "auto";
 }
 
-  return ["auto", "performance", "full"].includes(savedMode)
-    ? savedMode
-    : "auto";
-}
-
 function applyPerformanceMode(mode) {
   const deviceLevel = getDevicePerformanceLevel();
 
