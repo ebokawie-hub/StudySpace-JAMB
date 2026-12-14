@@ -4596,3 +4596,345 @@ body.performance-mode .jamb-gauge-ticks line {
 body.performance-mode #jambGaugeNeedle {
   transition-duration: 450ms;
 }
+
+/* ==========================================
+   STUDYSPACE HOME — REFINED JAMB HERO
+========================================== */
+
+.jamb-speedometer-card {
+  display: block;
+  width: 100%;
+  padding: 22px;
+  margin-bottom: 19px;
+  border-radius: 21px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(143, 104, 215, .15),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #171426, #211a35 60%, #151321);
+  border: 1px solid rgba(174, 137, 255, .28);
+  box-shadow: 0 12px 28px rgba(15, 10, 30, .13);
+  transform: none;
+}
+
+/* Top heading */
+
+.jamb-speedometer-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.jamb-speedometer-topline > div {
+  min-width: 0;
+}
+
+.jamb-speedometer-label {
+  color: #b99be9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.jamb-speedometer-topline h2 {
+  margin: 6px 0 0;
+  color: #fff;
+  font: 800 clamp(17px, 3vw, 22px) 'Plus Jakarta Sans';
+  letter-spacing: -.5px;
+}
+
+/* Main integrated layout */
+
+.jamb-speedometer-main {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  min-width: 0;
+}
+
+.jamb-countdown-readout {
+  min-width: 0;
+}
+
+.jamb-countdown-eyebrow {
+  display: block;
+  color: #aaa1be;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.jamb-days-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.jamb-days-readout strong {
+  color: #fff;
+  font: 800 clamp(38px, 7vw, 58px) 'Plus Jakarta Sans';
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.jamb-days-readout span {
+  color: #c5b2e9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Digital stopwatch */
+
+.jamb-stopwatch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  width: 100%;
+}
+
+.jamb-stopwatch > div:not(.jamb-time-separator) {
+  min-width: 0;
+  padding: 9px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+}
+
+.jamb-stopwatch strong {
+  color: #fff;
+  font: 800 clamp(15px, 2.5vw, 21px) 'Plus Jakarta Sans';
+  font-variant-numeric: tabular-nums;
+}
+
+.jamb-stopwatch span {
+  color: #aaa1be;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.jamb-time-separator {
+  display: none;
+}
+
+/* Gauge */
+
+.jamb-gauge {
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
+  min-width: 0;
+}
+
+.jamb-gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.jamb-gauge-caption {
+  display: block;
+  text-align: center;
+  margin-top: -8px;
+  color: #b99be9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Examination footer */
+
+.jamb-speedometer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  color: #aaa1be;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.jamb-speedometer-footer strong {
+  color: #e6d0ad;
+}
+
+/* ==========================================
+   MOBILE — COMPACT EDITORIAL DASHBOARD
+========================================== */
+
+@media (max-width: 480px) {
+
+  .jamb-speedometer-card {
+    padding: 17px 13px;
+    border-radius: 18px;
+  }
+
+  .jamb-speedometer-topline {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .jamb-speedometer-topline h2 {
+    font-size: 17px;
+  }
+
+  .jamb-engine-status {
+    padding: 6px 8px;
+    font-size: 8px;
+    letter-spacing: .4px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 7px;
+    padding: 13px 0;
+  }
+
+  .jamb-days-readout strong {
+    font-size: clamp(36px, 10vw, 46px);
+  }
+
+  .jamb-days-readout span {
+    font-size: 9px;
+  }
+
+  .jamb-countdown-eyebrow {
+    font-size: 8px;
+    letter-spacing: .8px;
+  }
+
+  .jamb-stopwatch {
+    gap: 4px;
+  }
+
+  .jamb-stopwatch > div:not(.jamb-time-separator) {
+    padding: 8px 2px;
+    border-radius: 8px;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: 15px;
+  }
+
+  .jamb-stopwatch span {
+    font-size: 7px;
+  }
+
+  .jamb-gauge-caption {
+    font-size: 8px;
+    letter-spacing: .8px;
+  }
+
+  .jamb-speedometer-footer {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 340px) {
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .jamb-countdown-readout {
+    text-align: center;
+  }
+
+  .jamb-days-readout {
+    justify-content: center;
+  }
+
+  .jamb-gauge {
+    max-width: 230px;
+  }
+}
+
+/* LIGHT THEME — REFINED IVORY */
+
+body:not(.dark-theme) .jamb-speedometer-card {
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(224, 185, 108, .16),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #fffefa, #faf5e9);
+  border: 1px solid #e7d9b8;
+  box-shadow: 0 10px 25px rgba(116, 88, 39, .08);
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-speedometer-topline {
+  border-color: #e9dfce;
+}
+
+body:not(.dark-theme) .jamb-speedometer-topline h2,
+body:not(.dark-theme) .jamb-days-readout strong {
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-speedometer-label,
+body:not(.dark-theme) .jamb-gauge-caption {
+  color: #98732c;
+}
+
+body:not(.dark-theme) .jamb-countdown-eyebrow,
+body:not(.dark-theme) .jamb-stopwatch span {
+  color: #89816f;
+}
+
+body:not(.dark-theme) .jamb-days-readout span {
+  color: #92712f;
+}
+
+body:not(.dark-theme) .jamb-stopwatch > div:not(.jamb-time-separator) {
+  background: rgba(255,255,255,.85);
+  border-color: #e9dfc7;
+}
+
+body:not(.dark-theme) .jamb-stopwatch strong {
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-speedometer-footer {
+  border-color: #e9dfce;
+  color: #89816f;
+}
+
+body:not(.dark-theme) .jamb-speedometer-footer strong {
+  color: #8c692a;
+}
+
+/* Performance Mode */
+
+body.performance-mode .jamb-speedometer-card {
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
