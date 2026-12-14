@@ -4938,3 +4938,129 @@ body.performance-mode .jamb-speedometer-card {
   transform: none;
   transition: none;
 }
+
+/* ==========================================
+   STUDYSPACE — COMPACT TWO-COLUMN JAMB HERO
+========================================== */
+
+.jamb-speedometer-card {
+  padding: 17px 21px;
+  margin-bottom: 16px;
+}
+
+.jamb-speedometer-topline {
+  padding-bottom: 10px;
+}
+
+.jamb-speedometer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr);
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  min-width: 0;
+}
+
+.jamb-countdown-readout {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.jamb-gauge {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+  align-self: center;
+}
+
+.jamb-days-readout {
+  margin-bottom: 10px;
+}
+
+.jamb-days-readout strong {
+  font-size: clamp(38px, 4vw, 50px);
+}
+
+.jamb-stopwatch {
+  grid-column: auto;
+  width: 100%;
+  max-width: 430px;
+  gap: 6px;
+}
+
+.jamb-stopwatch > div:not(.jamb-time-separator) {
+  padding: 8px 4px;
+}
+
+.jamb-speedometer-footer {
+  padding-top: 10px;
+}
+
+/* MOBILE — KEEP BOTH SIDES COMPACT */
+
+@media (max-width: 480px) {
+  .jamb-speedometer-card {
+    padding: 15px 12px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 6px;
+    padding: 5px 0;
+  }
+
+  .jamb-countdown-readout {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .jamb-gauge {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 190px;
+    margin: auto;
+  }
+
+  .jamb-days-readout strong {
+    font-size: clamp(34px, 9vw, 43px);
+  }
+
+  .jamb-stopwatch {
+    grid-column: auto;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: 14px;
+  }
+}
+
+/* VERY NARROW PHONES */
+
+@media (max-width: 340px) {
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .jamb-countdown-readout,
+  .jamb-gauge {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .jamb-countdown-readout {
+    text-align: center;
+  }
+
+  .jamb-days-readout {
+    justify-content: center;
+  }
+}
+
+/* LIGHT THEME SPACING */
+
+body:not(.dark-theme) .jamb-speedometer-card {
+  padding: 17px 21px;
+}
