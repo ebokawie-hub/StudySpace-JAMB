@@ -471,13 +471,9 @@ function updateJambCountdown() {
 
     setStage("jamb-stage-red", "EXAM WINDOW OPEN");
 
-    if (needle) {
-      needle.setAttribute(
-        "transform",
-        "rotate(90 160 155)"
-      );
-    }
-
+if (needle) {
+  needle.style.transform = "rotate(90deg)";
+}
     stopJambCountdown();
     return;
   }
@@ -505,13 +501,9 @@ function updateJambCountdown() {
   // Move needle progressively across the gauge
   const angle = -90 + progress * 180;
 
-  if (needle) {
-    needle.setAttribute(
-      "transform",
-      `rotate(${angle} 160 155)`
-    );
-  }
-
+if (needle) {
+  needle.style.transform = `rotate(${angle}deg)`;
+}
   // Automatically select the preparation stage
   if (progress < 1 / 3) {
     setStage("jamb-stage-green", "PLENTY OF TIME");
