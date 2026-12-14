@@ -4557,3 +4557,29 @@ body:not(.dark-theme) .jamb-engine-status.jamb-stage-red {
   background: #ffebeb;
   color: #c33d45;
 }
+
+/* JAMB SPEEDOMETER — INSTRUMENT TICKS */
+
+.jamb-gauge-ticks {
+  fill: none;
+  pointer-events: none;
+}
+
+.jamb-gauge-ticks line {
+  stroke: rgba(210, 205, 225, .75);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Light theme markings */
+
+body:not(.dark-theme) .jamb-gauge-ticks line {
+  stroke: #897b60;
+  stroke-width: 2.5;
+}
+
+/* Keep markings lightweight */
+
+body.performance-mode .jamb-gauge-ticks line {
+  filter: none;
+}
