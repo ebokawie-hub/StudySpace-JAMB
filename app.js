@@ -428,6 +428,7 @@ function stopJambCountdown() {
 }
 
 
+
 function updateJambCountdown() {
   const daysEl = document.getElementById("jambGaugeDays");
   const hoursEl = document.getElementById("jambHours");
@@ -435,9 +436,28 @@ function updateJambCountdown() {
   const secondsEl = document.getElementById("jambSeconds");
   const needle = document.getElementById("jambGaugeNeedle");
 
+  const statusEl = document.getElementById("jambEngineStatus");
+  const stageLabel = document.getElementById("jambStageLabel");
+
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) {
     stopJambCountdown();
     return;
+  }
+
+  function setStage(stage, label) {
+    if (statusEl) {
+      statusEl.classList.remove(
+        "jamb-stage-green",
+        "jamb-stage-gold",
+        "jamb-stage-red"
+      );
+
+      statusEl.classList.add(stage);
+    }
+
+    if (stageLabel) {
+      stageLabel.textContent = label;
+    }
   }
 
   const now = Date.now();
@@ -449,6 +469,8 @@ function updateJambCountdown() {
     minutesEl.textContent = "00";
     secondsEl.textContent = "00";
 
+    setStage("jamb-stage-red", "EXAM WINDOW OPEN");
+
     if (needle) {
       needle.setAttribute(
         "transform",
@@ -456,6 +478,7 @@ function updateJambCountdown() {
       );
     }
 
+    stopJambCountdown();
     return;
   }
 
@@ -471,15 +494,15 @@ function updateJambCountdown() {
   minutesEl.textContent = String(minutes).padStart(2, "0");
   secondsEl.textContent = String(seconds).padStart(2, "0");
 
-  // Move the gauge needle as examination day approaches
+  // Calculate preparation time elapsed
   const totalDuration =
     JAMB_UTME_START_TIME - JAMB_COUNTDOWN_ORIGIN;
 
-  const progress = Math.min(
-    1,
-    Math.max(0, (now - JAMB_COUNTDOWN_ORIGIN) / totalDuration)
-  );
+  const progress = totalDuration > 0
+    ? Math.min(1, Math.max(0, 1 - remaining / totalDuration))
+    : 1;
 
+  // Move needle progressively across the gauge
   const angle = -90 + progress * 180;
 
   if (needle) {
@@ -488,8 +511,16 @@ function updateJambCountdown() {
       `rotate(${angle} 160 155)`
     );
   }
-}
 
+  // Automatically select the preparation stage
+  if (progress < 1 / 3) {
+    setStage("jamb-stage-green", "PLENTY OF TIME");
+  } else if (progress < 2 / 3) {
+    setStage("jamb-stage-gold", "STAY FOCUSED");
+  } else {
+    setStage("jamb-stage-red", "FINAL REVISION");
+  }
+}
 
 function startJambCountdown() {
   stopJambCountdown();
@@ -555,9 +586,11 @@ $("#view").innerHTML=`
 <p>Small steps. Big results. Keep showing up for your 2027 UTME goals. 🎯</p>
     </div>
 
-    <span class="jamb-engine-status">
-      <i></i> LIVE
-    </span>
+<span class="jamb-engine-status jamb-stage-green"
+  id="jambEngineStatus">
+  <i></i>
+  <span id="jambStageLabel">PLENTY OF TIME</span>
+</span>
   </div>
 
   <div class="jamb-gauge">
