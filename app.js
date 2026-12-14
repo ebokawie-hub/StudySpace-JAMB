@@ -429,6 +429,7 @@ function stopJambCountdown() {
 
 
 
+
 function updateJambCountdown() {
   const daysEl = document.getElementById("jambGaugeDays");
   const hoursEl = document.getElementById("jambHours");
@@ -445,17 +446,25 @@ function updateJambCountdown() {
   }
 
   function setStage(stage, label) {
-    if (statusEl) {
-      statusEl.classList.remove(
-        "jamb-stage-green",
-        "jamb-stage-gold",
-        "jamb-stage-red"
-      );
+    const stageClasses = [
+      "jamb-stage-green",
+      "jamb-stage-gold",
+      "jamb-stage-red"
+    ];
 
+    const card = document.querySelector(".jamb-speedometer-card");
+
+    if (statusEl && !statusEl.classList.contains(stage)) {
+      statusEl.classList.remove(...stageClasses);
       statusEl.classList.add(stage);
     }
 
-    if (stageLabel) {
+    if (card && !card.classList.contains(stage)) {
+      card.classList.remove(...stageClasses);
+      card.classList.add(stage);
+    }
+
+    if (stageLabel && stageLabel.textContent !== label) {
       stageLabel.textContent = label;
     }
   }
@@ -471,9 +480,10 @@ function updateJambCountdown() {
 
     setStage("jamb-stage-red", "EXAM WINDOW OPEN");
 
-if (needle) {
-  needle.style.transform = "rotate(90deg)";
-}
+    if (needle) {
+      needle.style.transform = "rotate(90deg)";
+    }
+
     stopJambCountdown();
     return;
   }
@@ -490,7 +500,6 @@ if (needle) {
   minutesEl.textContent = String(minutes).padStart(2, "0");
   secondsEl.textContent = String(seconds).padStart(2, "0");
 
-  // Calculate preparation time elapsed
   const totalDuration =
     JAMB_UTME_START_TIME - JAMB_COUNTDOWN_ORIGIN;
 
@@ -498,13 +507,12 @@ if (needle) {
     ? Math.min(1, Math.max(0, 1 - remaining / totalDuration))
     : 1;
 
-  // Move needle progressively across the gauge
   const angle = -90 + progress * 180;
 
-if (needle) {
-  needle.style.transform = `rotate(${angle}deg)`;
-}
-  // Automatically select the preparation stage
+  if (needle) {
+    needle.style.transform = `rotate(${angle}deg)`;
+  }
+
   if (progress < 1 / 3) {
     setStage("jamb-stage-green", "PLENTY OF TIME");
   } else if (progress < 2 / 3) {
@@ -514,36 +522,97 @@ if (needle) {
   }
 }
 
-function startJambCountdown() {
-  stopJambCountdown();
+function updateJambCountdown() {
+  const daysEl = document.getElementById("jambGaugeDays");
+  const hoursEl = document.getElementById("jambHours");
+  const minutesEl = document.getElementById("jambMinutes");
+  const secondsEl = document.getElementById("jambSeconds");
+  const needle = document.getElementById("jambGaugeNeedle");
 
-  if (document.hidden) return;
+  const statusEl = document.getElementById("jambEngineStatus");
+  const stageLabel = document.getElementById("jambStageLabel");
 
-  updateJambCountdown();
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) {
+    stopJambCountdown();
+    return;
+  }
 
-  if (document.getElementById("jambGaugeDays")) {
-    jambCountdownInterval =
-      setInterval(updateJambCountdown, 1000);
+  function setStage(stage, label) {
+    const stageClasses = [
+      "jamb-stage-green",
+      "jamb-stage-gold",
+      "jamb-stage-red"
+    ];
+
+    const card = document.querySelector(".jamb-speedometer-card");
+
+    if (statusEl && !statusEl.classList.contains(stage)) {
+      statusEl.classList.remove(...stageClasses);
+      statusEl.classList.add(stage);
+    }
+
+    if (card && !card.classList.contains(stage)) {
+      card.classList.remove(...stageClasses);
+      card.classList.add(stage);
+    }
+
+    if (stageLabel && stageLabel.textContent !== label) {
+      stageLabel.textContent = label;
+    }
+  }
+
+  const now = Date.now();
+  const remaining = JAMB_UTME_START_TIME - now;
+
+  if (remaining <= 0) {
+    daysEl.textContent = "000";
+    hoursEl.textContent = "00";
+    minutesEl.textContent = "00";
+    secondsEl.textContent = "00";
+
+    setStage("jamb-stage-red", "EXAM WINDOW OPEN");
+
+    if (needle) {
+      needle.style.transform = "rotate(90deg)";
+    }
+
+    stopJambCountdown();
+    return;
+  }
+
+  const totalSeconds = Math.floor(remaining / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  daysEl.textContent = String(days).padStart(3, "0");
+  hoursEl.textContent = String(hours).padStart(2, "0");
+  minutesEl.textContent = String(minutes).padStart(2, "0");
+  secondsEl.textContent = String(seconds).padStart(2, "0");
+
+  const totalDuration =
+    JAMB_UTME_START_TIME - JAMB_COUNTDOWN_ORIGIN;
+
+  const progress = totalDuration > 0
+    ? Math.min(1, Math.max(0, 1 - remaining / totalDuration))
+    : 1;
+
+  const angle = -90 + progress * 180;
+
+  if (needle) {
+    needle.style.transform = `rotate(${angle}deg)`;
+  }
+
+  if (progress < 1 / 3) {
+    setStage("jamb-stage-green", "PLENTY OF TIME");
+  } else if (progress < 2 / 3) {
+    setStage("jamb-stage-gold", "STAY FOCUSED");
+  } else {
+    setStage("jamb-stage-red", "FINAL REVISION");
   }
 }
-
-
-// Stop the timer when students leave Overview
-document.addEventListener("studyspace-view-changed", event => {
-  if (event.detail?.view !== "overview") {
-    stopJambCountdown();
-  }
-});
-
-
-// Pause timer while the app is in the background
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    stopJambCountdown();
-  } else if (view === "overview") {
-    startJambCountdown();
-  }
-});
 
 function overview(){
 
