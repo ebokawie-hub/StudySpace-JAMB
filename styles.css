@@ -4210,3 +4210,139 @@ body.performance-mode .jamb-speedometer-card {
 body.performance-mode .jamb-gauge-needle {
   filter: none;
 }
+
+/* ==========================================
+   STUDYSPACE — INTEGRATED JAMB HERO LAYOUT
+========================================== */
+
+.jamb-speedometer-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 12px;
+}
+
+.jamb-speedometer-header,
+.jamb-speedometer-footer {
+  grid-column: 1 / -1;
+}
+
+.jamb-gauge {
+  grid-column: 1;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.jamb-stopwatch {
+  grid-column: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  align-self: center;
+}
+
+.jamb-time-separator {
+  display: none;
+}
+
+.jamb-stopwatch > div:not(.jamb-time-separator) {
+  min-width: 0;
+  padding: 12px 4px;
+}
+
+.jamb-stopwatch strong {
+  font-size: clamp(16px, 2.5vw, 26px);
+}
+
+/* MOBILE DASHBOARD */
+
+@media (max-width: 480px) {
+  .jamb-speedometer-card {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    column-gap: 8px;
+    row-gap: 10px;
+    padding: 16px 12px;
+  }
+
+  .jamb-speedometer-header h2 {
+    font-size: 17px;
+  }
+
+  .jamb-speedometer-header p {
+    font-size: 11px;
+  }
+
+  .jamb-gauge-center strong {
+    font-size: clamp(23px, 7vw, 31px);
+  }
+
+  .jamb-stopwatch {
+    gap: 5px;
+  }
+
+  .jamb-stopwatch > div:not(.jamb-time-separator) {
+    padding: 9px 3px;
+    border-radius: 9px;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: clamp(14px, 4.2vw, 19px);
+  }
+
+  .jamb-stopwatch span {
+    font-size: 7px;
+    letter-spacing: .4px;
+  }
+}
+
+/* VERY NARROW PHONES */
+
+@media (max-width: 340px) {
+  .jamb-speedometer-card {
+    grid-template-columns: 1fr;
+  }
+
+  .jamb-gauge,
+  .jamb-stopwatch {
+    grid-column: 1;
+  }
+
+  .jamb-gauge {
+    max-width: 220px;
+  }
+}
+
+/* JAMB COUNTDOWN — THREE URGENCY ZONES */
+
+.jamb-gauge-green,
+.jamb-gauge-gold,
+.jamb-gauge-red {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.jamb-gauge-green {
+  stroke: #36C982;
+}
+
+.jamb-gauge-gold {
+  stroke: #E8B64C;
+}
+
+.jamb-gauge-red {
+  stroke: #E65B61;
+}
+
+/* Keep the gauge colours clear in Performance Mode */
+
+body.performance-mode .jamb-gauge-green,
+body.performance-mode .jamb-gauge-gold,
+body.performance-mode .jamb-gauge-red {
+  filter: none;
+  opacity: 1;
+}
