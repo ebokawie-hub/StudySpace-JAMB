@@ -614,6 +614,17 @@ function updateJambCountdown() {
   }
 }
 
+function startJambCountdown() {
+  stopJambCountdown();
+
+  if (document.hidden) return;
+
+  updateJambCountdown();
+
+  if (document.getElementById("jambGaugeDays")) {
+    jambCountdownInterval = setInterval(updateJambCountdown, 1000);
+  }
+}
 function overview(){
 
 let total = allTopics();
