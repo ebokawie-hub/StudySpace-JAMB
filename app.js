@@ -551,8 +551,8 @@ $("#view").innerHTML=`
       <span class="jamb-speedometer-label">
         STUDYSPACE MOTORSPORT
       </span>
-      <h2>THE ROAD TO JAMB 2027</h2>
-      <p>Every second brings you closer.</p>
+    <h2>THE ROAD TO JAMB 2027</h2>
+<p>Small steps. Big results. Keep showing up for your 2027 UTME goals. 🎯</p>
     </div>
 
     <span class="jamb-engine-status">
@@ -628,7 +628,6 @@ $("#view").innerHTML=`
   </div>
 
 </section>
-<div class="welcome"><div><h2>Small steps. Big results. 🎯</h2><p>Keep showing up for your 2027 UTME goals. Your progress is saved on this device.</p></div><div class="target">✦</div></div>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 <div class="grid two-col streak-goal-grid">
   <section class="panel streak-panel awakening-${awakeningStage}">
