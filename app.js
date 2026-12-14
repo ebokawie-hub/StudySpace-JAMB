@@ -3120,3 +3120,137 @@ document.addEventListener("studyspace-view-changed", (event) => {
     startStreakBorderAnimation();
   }
 });
+
+/* ==========================================
+   STUDYSPACE — JAMB SPEEDOMETER LIGHT THEME
+   Champagne • Ivory • Academic Purple
+========================================== */
+
+body:not(.dark-theme) .jamb-speedometer-card {
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(226, 185, 104, .15),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #fffefa,
+      #fbf7ed 60%,
+      #f5efdf
+    );
+
+  border: 1px solid #e9dfc7;
+
+  box-shadow:
+    0 10px 28px rgba(112, 87, 42, .07),
+    inset 0 1px rgba(255, 255, 255, .9);
+
+  color: #302b3b;
+}
+
+/* Header */
+
+body:not(.dark-theme) .jamb-speedometer-label {
+  color: #98732c;
+}
+
+body:not(.dark-theme) .jamb-speedometer-header h2 {
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-speedometer-header p {
+  color: #827b6c;
+}
+
+/* Live indicator */
+
+body:not(.dark-theme) .jamb-engine-status {
+  background: #e9f6ed;
+  color: #278354;
+}
+
+body:not(.dark-theme) .jamb-engine-status i {
+  background: #32a66b;
+}
+
+/* Gauge background */
+
+body:not(.dark-theme) .jamb-gauge-track {
+  stroke: #e5dfd2;
+}
+
+body:not(.dark-theme) .jamb-gauge-needle {
+  stroke: #806022;
+  stroke-width: 4;
+}
+
+body:not(.dark-theme) .jamb-gauge-hub {
+  fill: #d7a94c;
+  stroke: #fffaf0;
+  stroke-width: 3;
+}
+
+/* Keep urgency colours distinct */
+
+body:not(.dark-theme) .jamb-gauge-green {
+  stroke: #2eaa70;
+}
+
+body:not(.dark-theme) .jamb-gauge-gold {
+  stroke: #d9a333;
+}
+
+body:not(.dark-theme) .jamb-gauge-red {
+  stroke: #d84c53;
+}
+
+/* Gauge centre */
+
+body:not(.dark-theme) .jamb-gauge-center span {
+  color: #8b826e;
+}
+
+body:not(.dark-theme) .jamb-gauge-center strong {
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-gauge-center small {
+  color: #92712f;
+}
+
+/* Digital stopwatch */
+
+body:not(.dark-theme) .jamb-stopwatch > div:not(.jamb-time-separator) {
+  background: rgba(255, 255, 255, .85);
+  border: 1px solid #e9dfc7;
+}
+
+body:not(.dark-theme) .jamb-stopwatch strong {
+  color: #302943;
+}
+
+body:not(.dark-theme) .jamb-stopwatch span {
+  color: #89816f;
+}
+
+body:not(.dark-theme) .jamb-time-separator {
+  color: #b28a43;
+}
+
+/* Examination information */
+
+body:not(.dark-theme) .jamb-speedometer-footer {
+  border-color: #e8dfce;
+  color: #89816f;
+}
+
+body:not(.dark-theme) .jamb-speedometer-footer strong {
+  color: #8c692a;
+}
+
+/* Performance-friendly light theme */
+
+body.performance-mode:not(.dark-theme) .jamb-speedometer-card {
+  box-shadow: none;
+}
