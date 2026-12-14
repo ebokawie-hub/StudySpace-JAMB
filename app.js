@@ -629,6 +629,18 @@ $("#view").innerHTML=`
   d="M 222.5 46.75 A 125 125 0 0 1 285 155"
   class="jamb-gauge-red"
 />
+     
+<!-- SPEEDOMETER INSTRUMENT MARKINGS -->
+<g class="jamb-gauge-ticks">
+  <line x1="48" y1="155" x2="60" y2="155"/>
+  <line x1="63" y1="99" x2="73" y2="105"/>
+  <line x1="104" y1="58" x2="110" y2="68"/>
+  <line x1="160" y1="43" x2="160" y2="55"/>
+  <line x1="216" y1="58" x2="210" y2="68"/>
+  <line x1="257" y1="99" x2="247" y2="105"/>
+  <line x1="272" y1="155" x2="260" y2="155"/>
+</g>
+
       <g id="jambGaugeNeedle">
         <path d="M160 155 L160 49"
           class="jamb-gauge-needle"/>
