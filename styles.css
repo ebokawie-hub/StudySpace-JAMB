@@ -3969,3 +3969,244 @@ body.performance-mode .topic-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 96px;
 }
+
+/* ==========================================
+   STUDYSPACE — JAMB 2027 MOTORSPORT TIMER
+========================================== */
+
+.jamb-speedometer-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 24px;
+  border-radius: 24px;
+  color: #f5f2ff;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(137, 91, 220, .19),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #11121b, #1b1730 60%, #10111a);
+  border: 1px solid rgba(174, 137, 255, .25);
+  box-shadow: 0 14px 35px rgba(24, 16, 48, .17);
+}
+
+.jamb-speedometer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.jamb-speedometer-label {
+  color: #bd9bff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.jamb-speedometer-header h2 {
+  margin: 8px 0 5px;
+  color: #ffffff;
+  font: 800 clamp(18px, 4vw, 25px) 'Plus Jakarta Sans';
+  letter-spacing: -.5px;
+}
+
+.jamb-speedometer-header p {
+  margin: 0;
+  color: #aaa5bf;
+  font-size: 12px;
+}
+
+.jamb-engine-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: rgba(44, 190, 133, .12);
+  color: #62e6b2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.jamb-engine-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52e6a5;
+}
+
+.jamb-gauge {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 10px auto 0;
+}
+
+.jamb-gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.jamb-gauge-track,
+.jamb-gauge-active {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.jamb-gauge-track {
+  stroke: #343344;
+}
+
+.jamb-gauge-active {
+  stroke: url(#jambGaugeGradient);
+  opacity: .95;
+}
+
+.jamb-gauge-needle {
+  stroke: #ffbd6a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.jamb-gauge-hub {
+  fill: #ffbd6a;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.jamb-gauge-center {
+  position: absolute;
+  top: 69%;
+  left: 50%;
+  width: 65%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.jamb-gauge-center span {
+  display: block;
+  color: #aaa5bf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.jamb-gauge-center strong {
+  display: block;
+  margin: 3px 0;
+  color: #ffffff;
+  font: 800 clamp(29px, 8vw, 43px) 'Plus Jakarta Sans';
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jamb-gauge-center small {
+  color: #bd9bff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.jamb-stopwatch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 8px auto 20px;
+}
+
+.jamb-stopwatch > div:not(.jamb-time-separator) {
+  min-width: 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .09);
+}
+
+.jamb-stopwatch strong {
+  color: #ffffff;
+  font: 800 clamp(20px, 5vw, 27px) 'Plus Jakarta Sans';
+  font-variant-numeric: tabular-nums;
+}
+
+.jamb-stopwatch span {
+  color: #aaa5bf;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.jamb-time-separator {
+  color: #bd9bff;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.jamb-speedometer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #aaa5bf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.jamb-speedometer-footer strong {
+  color: #e2caff;
+}
+
+/* MOBILE OPTIMISATION */
+
+@media (max-width: 480px) {
+  .jamb-speedometer-card {
+    padding: 17px 13px;
+    border-radius: 19px;
+  }
+
+  .jamb-stopwatch {
+    gap: 5px;
+  }
+
+  .jamb-stopwatch > div:not(.jamb-time-separator) {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 5px;
+  }
+
+  .jamb-time-separator {
+    font-size: 15px;
+  }
+
+  .jamb-speedometer-footer {
+    font-size: 9px;
+  }
+}
+
+/* KEEP TIMER LIGHTWEIGHT ON LOW-END DEVICES */
+
+body.performance-mode .jamb-speedometer-card {
+  box-shadow: none;
+}
+
+body.performance-mode .jamb-gauge-needle {
+  filter: none;
+}
