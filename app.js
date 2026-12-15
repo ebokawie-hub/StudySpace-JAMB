@@ -1993,54 +1993,38 @@ window.addEventListener("online",connection);window.addEventListener("offline",c
 async function signUpStudent() {
   const email = $("#accountEmail").value.trim();
   const password = $("#accountPassword").value;
+  const button = $("#emailSignupBtn");
+  const message = $("#accountMessage");
 
   if (!email || !password) {
-    $("#accountMessage").textContent = "Enter your email and password.";
+    message.textContent = "Enter your email and password.";
     return;
   }
 
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+  button.disabled = true;
+  button.textContent = "Creating account...";
+  message.textContent = "Please wait while we create your account.";
 
-  $("#accountMessage").textContent = error
-    ? error.message
-    : "Account created! Check your email to confirm your account.";
-}
-async function loginStudent() {
-  const email = $("#accountEmail").value.trim();
-  const password = $("#accountPassword").value;
-
-  if (!email || !password) {
-    $("#accountMessage").textContent =
-      "Enter your email and password.";
-    return;
-  }
-
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
+  try {
+    const { error } = await supabaseClient.auth.signUp({
       email,
       password
     });
 
-  if (error) {
-    $("#accountMessage").textContent = error.message;
-    return;
-  }
+    message.textContent = error
+      ? error.message
+      : "Account created! Check your email to confirm your account.";
 
-  $("#accountMessage").textContent =
-    "Loading your personal StudySpace data...";
+  } catch (error) {
+    message.textContent = "Something went wrong. Please try again.";
+    console.error("Signup error:", error);
 
-  await handleStudentLogin(data.user);
-
-  if (cloudUser?.id === data.user.id) {
-    $("#accountPanel").classList.remove("active");
-
-    $("#accountMessage").textContent =
-      "Signed in successfully!";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create account";
   }
 }
+
 async function loginWithGoogle() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
