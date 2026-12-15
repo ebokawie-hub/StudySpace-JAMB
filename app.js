@@ -1,5 +1,4 @@
 // STUDYSPACE ADAPTIVE PERFORMANCE DETECTOR
-
 function getDevicePerformanceLevel() {
   const cores = navigator.hardwareConcurrency || 0;
   const memory = navigator.deviceMemory || 0;
@@ -7,26 +6,28 @@ function getDevicePerformanceLevel() {
   const isMobileDevice =
     /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  // Safer fallback for mobile devices without hardware information
+  // Unknown mobile devices receive a cautious setting
   if (!cores && !memory) {
     return isMobileDevice ? "low" : "medium";
   }
 
-  // Detect more entry-level devices
+  // Entry-level devices
   if (
-    (cores && cores <= 4) ||
-    (memory && memory <= 4)
+    (cores > 0 && cores <= 4) ||
+    (memory > 0 && memory <= 4)
   ) {
     return "low";
   }
 
+  // Mid-range devices
   if (
-    (cores && cores <= 6) ||
-    (memory && memory <= 6)
+    (cores > 0 && cores <= 6) ||
+    (memory > 0 && memory <= 6)
   ) {
     return "medium";
   }
 
+  // More capable devices
   return "high";
 }
 
