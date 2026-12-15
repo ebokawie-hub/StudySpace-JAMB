@@ -5064,3 +5064,29 @@ body.performance-mode .jamb-speedometer-card {
 body:not(.dark-theme) .jamb-speedometer-card {
   padding: 17px 21px;
 }
+/* STUDYSPACE — BALANCED MODE */
+body.balanced-mode .streak-edge-light {
+  filter: none;
+  opacity: 0.85;
+}
+
+body.balanced-mode .fire-sprint-burst {
+  filter: none;
+}
+
+body.balanced-mode .fire-sprint-ember {
+  box-shadow: 0 0 5px #ff6b00;
+}
+
+body.balanced-mode .streak-flame,
+body.balanced-mode .streak-orbit-stars {
+  animation-duration: 1.5s;
+}
+
+body.balanced-mode .streak-wormhole-content h2 {
+  animation-duration: 1.5s;
+}
+
+body.balanced-mode .jamb-speedometer-card {
+  transition: border-color 0.25s ease;
+}
