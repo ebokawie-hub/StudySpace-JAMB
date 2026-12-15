@@ -2008,7 +2008,6 @@ async function signUpStudent() {
     ? error.message
     : "Account created! Check your email to confirm your account.";
 }
-
 async function loginStudent() {
   const email = $("#accountEmail").value.trim();
   const password = $("#accountPassword").value;
