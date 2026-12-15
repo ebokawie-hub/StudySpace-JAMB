@@ -383,29 +383,35 @@ document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
 }));
 }
 
+const viewRenderers = {
+  overview,
+  subjects: subjectsView,
+  syllabus: syllabusView,
+  planner: plannerView,
+  notes: notesView,
+  cbt: cbtView,
+  analytics: analyticsView
+};
 
-function render(){
-  const names={
-    overview:"Good study day!",
-    subjects:"Choose your UTME subjects",
-    syllabus:"Your syllabus tracker",
-    planner:"Your study planner",
-    notes:"Your study notes",
-    cbt:"CBT practice",
-    analytics:"Academic Analytics"
+function render() {
+  const names = {
+    overview: "Good study day!",
+    subjects: "Choose your UTME subjects",
+    syllabus: "Your syllabus tracker",
+    planner: "Your study planner",
+    notes: "Your study notes",
+    cbt: "CBT practice",
+    analytics: "Academic Analytics"
   };
 
-  $("#pageTitle").textContent=names[view];
+  $("#pageTitle").textContent =
+    names[view] || "StudySpace";
 
-  ({
-    overview:overview,
-    subjects:subjectsView,
-    syllabus:syllabusView,
-    planner:plannerView,
-    notes:notesView,
-    cbt:cbtView,
-    analytics:analyticsView
-  }[view])();
+  const renderPage = viewRenderers[view];
+
+  if (renderPage) {
+    renderPage();
+  }
 }
 
 /* =================================
