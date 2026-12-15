@@ -3119,22 +3119,20 @@ function getPerformanceMode() {
 function applyPerformanceMode(mode) {
   const deviceLevel = getDevicePerformanceLevel();
 
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   const usePerformanceMode =
     mode === "performance" ||
-    (
-      mode === "auto" &&
-      (
-        deviceLevel === "low" ||
-        window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches
-      )
-    );
+    (mode === "auto" && (
+      deviceLevel === "low" || reducedMotion
+    ));
 
-  localStorage.setItem(
-    "studyspace-performance-mode",
-    mode
-  );
+  const useBalancedMode =
+    mode === "auto" &&
+    deviceLevel === "medium" &&
+    !reducedMotion;
 
   document.body.classList.toggle(
     "performance-mode",
@@ -3142,8 +3140,21 @@ function applyPerformanceMode(mode) {
   );
 
   document.body.classList.toggle(
+    "balanced-mode",
+    useBalancedMode
+  );
+
+  document.body.classList.toggle(
     "full-experience-mode",
-    mode === "full"
+    mode === "full" ||
+    (mode === "auto" &&
+      deviceLevel === "high" &&
+      !reducedMotion)
+  );
+
+  localStorage.setItem(
+    "studyspace-performance-mode",
+    mode
   );
 }
 
