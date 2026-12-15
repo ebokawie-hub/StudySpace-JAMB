@@ -2025,6 +2025,43 @@ async function signUpStudent() {
   }
 }
 
+async function loginStudent() {
+  const email = $("#accountEmail").value.trim();
+  const password = $("#accountPassword").value;
+  const button = $("#emailLoginBtn");
+  const message = $("#accountMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  message.textContent = "Checking your account...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = "Signed in successfully!";
+
+  } catch (error) {
+    console.error("Login error:", error);
+    message.textContent = "Something went wrong. Please try again.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+}
 async function loginWithGoogle() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
