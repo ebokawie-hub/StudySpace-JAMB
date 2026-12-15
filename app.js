@@ -239,16 +239,22 @@ function allTopics() {
 
 function completed() {
   const subjects = state.selectedSubjects || [];
+  let total = 0;
 
-  return subjects.reduce((total, name) => {
+  for (const name of subjects) {
     const topics = syllabus[name] || [];
 
-    return total + topics.filter(topic =>
-      state.progress[name + "|" + topic.topic] === "Completed"
-    ).length;
-  }, 0);
-}
+    for (const topic of topics) {
+      if (
+        state.progress[name + "|" + topic.topic] === "Completed"
+      ) {
+        total++;
+      }
+    }
+  }
 
+  return total;
+}
 function recordStudyActivity(topicKey) {
   const today = new Date().toLocaleDateString("en-CA");
 
