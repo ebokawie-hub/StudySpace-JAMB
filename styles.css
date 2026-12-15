@@ -170,12 +170,19 @@
   background: #54dfa0;
 }
 
-#emailSignupBtn {
-  background: transparent;
-  color: #e5eee8;
-  border: 1px solid #46534b !important;
+#emailSignupBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
+#accountPanel #accountMessage {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  padding: 0 4px;
+  text-align: center;
+}
 #googleLoginBtn {
   background: #252d28;
   color: #ffffff;
