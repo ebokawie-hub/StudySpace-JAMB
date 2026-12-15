@@ -96,8 +96,18 @@
 #accountPanel {
   background: rgba(5, 10, 8, 0.88);
   backdrop-filter: blur(10px);
-}
 
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 30px 16px;
+  box-sizing: border-box;
+
+  -webkit-overflow-scrolling: touch;
+}
 #accountPanel .account-card {
   max-width: 430px;
   padding: 38px;
@@ -180,6 +190,13 @@
 #accountPanel #accountMessage {
   color: #3ecf8e;
   margin-top: 15px;
+}
+
+#accountPanel .account-card {
+  max-height: none;
+  margin: auto 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 /* STUDYSPACE AUTH BRANDING */
