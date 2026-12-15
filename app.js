@@ -380,8 +380,26 @@ function checkFireSprintGoal() {
   }
 }
 
-function subjectStats(name){let arr=syllabus[name]||[],done=arr.filter(x=>state.progress[name+"|"+x.topic]==="Completed").length;return {done,total:arr.length,pct:arr.length?Math.round(done/arr.length*100):0}}
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function subjectStats(name) {
+  const topics = syllabus[name] || [];
+  let done = 0;
+
+  for (const topic of topics) {
+    if (
+      state.progress[name + "|" + topic.topic] === "Completed"
+    ) {
+      done++;
+    }
+  }
+
+  const total = topics.length;
+
+  return {
+    done,
+    total,
+    pct: total ? Math.round(done / total * 100) : 0
+  };
+}function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function setView(v){view=v;document.querySelector(".sidebar").classList.remove("open");;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render();
 document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
