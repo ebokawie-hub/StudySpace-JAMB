@@ -2199,6 +2199,7 @@ function findProgressConflicts(currentData, nextData) {
   return conflicts;
 }
 // SHOW MERGE CONFLICT REVIEW
+
 function showProgressConflictReview(conflicts) {
   const panel = document.createElement("div");
 
@@ -2207,7 +2208,15 @@ function showProgressConflictReview(conflicts) {
 
   panel.innerHTML = `
     <div class="account-card">
+      <button
+        type="button"
+        id="closeProgressConflict"
+        class="progress-conflict-close"
+        aria-label="Close"
+      >×</button>
+
       <h2>Review Progress Differences</h2>
+
       <p>
         Some syllabus topics have different statuses
         in the two accounts. Choose which status to keep.
@@ -2227,8 +2236,7 @@ function showProgressConflictReview(conflicts) {
 
   conflicts.forEach((conflict, index) => {
     const item = document.createElement("div");
-
-    item.style.marginBottom = "16px";
+    item.className = "progress-conflict-item";
 
     const heading = document.createElement("p");
     heading.textContent = conflict.key;
@@ -2246,7 +2254,21 @@ function showProgressConflictReview(conflicts) {
     list.appendChild(item);
   });
 
-   return new Promise(resolve => {
+  return new Promise(resolve => {
+    function closePanel() {
+      panel.remove();
+      resolve(null);
+    }
+
+    panel.addEventListener("click", event => {
+      if (event.target === panel) {
+        closePanel();
+      }
+    });
+
+    panel.querySelector("#closeProgressConflict")
+      .addEventListener("click", closePanel);
+
     panel.querySelector("#confirmProgressMerge")
       .addEventListener("click", () => {
         const choices = {};
@@ -2268,6 +2290,7 @@ function showProgressConflictReview(conflicts) {
       });
   });
 }
+
 // MERGE TWO STUDENT PROGRESS RECORDS
 async function mergeStudentProgressData(currentData, nextData) {
  currentData ||= {};
@@ -2283,6 +2306,10 @@ const conflicts = findProgressConflicts(
   if (conflicts.length > 0) {
     choices = await showProgressConflictReview(conflicts);
   }
+  
+  if (choices === null) {
+  return null;
+}
 
   // Merge syllabus progress
   const progress = {
@@ -2430,7 +2457,16 @@ updateHeaderAccount(user);
             return;
           }
 
-          await applyMergeChoice(user);
+         const mergedData = await applyMergeChoice(user);
+          if (!mergedData) {
+  message.textContent = "Merge cancelled. Your progress has not been combined.";
+  return;
+}
+
+if (!mergedData) {
+  await loadStudentCloudProgress(user);
+  return;
+}
 
           if (cloudUser?.id !== user.id) {
             throw new Error("Account changed during merging.");
@@ -2770,6 +2806,7 @@ async function applyKeepChoice(user) {
 
   return state;
 }
+
 // APPLY MERGE ACCOUNT CHOICE
 async function applyMergeChoice(user) {
   const accountData = await getStudentAccountData(user.id);
@@ -2791,6 +2828,8 @@ async function applyMergeChoice(user) {
       normalizeStudentData(accountData.localData),
       normalizeStudentData(accountData.cloudData)
     );
+
+    if (!nextData) return null;
   } else {
     nextData = normalizeStudentData(
       accountData.cloudData ||
@@ -2807,6 +2846,8 @@ async function applyMergeChoice(user) {
     currentData,
     nextData
   );
+
+  if (!mergedData) return null;
 
   if (cloudUser?.id !== user.id) {
     throw new Error("Account changed during progress review.");
