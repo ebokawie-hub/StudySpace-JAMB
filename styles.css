@@ -5369,3 +5369,122 @@ body.dark-theme #progressConflictPanel .progress-conflict-close {
     animation: none;
   }
 }
+
+/* PREMIUM DEFERRED ACCOUNT REVIEW */
+
+#deferredAccountReview {
+  z-index: 1101;
+  padding: 16px;
+  background: rgba(12, 12, 28, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#deferredAccountReview .account-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 34px 28px;
+  margin: auto 0;
+  border-radius: 24px;
+
+  background:
+    radial-gradient(circle at 90% 0%, rgba(139, 92, 246, .18), transparent 40%),
+    linear-gradient(145deg, #ffffff, #f5f3ff);
+
+  color: #30235c;
+  border: 1px solid rgba(139, 92, 246, .22);
+
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+
+  animation: progressReviewReveal .3s ease-out;
+}
+
+#deferredAccountReview h2 {
+  color: #30235c;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+#deferredAccountReview .account-card p {
+  color: #77718f;
+  text-align: center;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+#deferredAccountReview button {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 750;
+  transition: transform .2s, box-shadow .2s;
+}
+
+#deferredAccountReview #deferredMergeBtn {
+  background: linear-gradient(110deg, #7050d8, #9570ed);
+  color: white;
+  box-shadow: 0 8px 22px rgba(112, 80, 216, .24);
+}
+
+#deferredAccountReview #deferredKeepBtn {
+  background: #eee9ff;
+  color: #6045b2;
+  border: 1px solid #ddd3ff;
+}
+
+#deferredAccountReview #deferredLaterBtn {
+  background: transparent;
+  color: #827b98;
+  border: 1px solid #ded8ed;
+}
+
+#deferredAccountReview button:hover {
+  transform: translateY(-2px);
+}
+
+#deferredAccountReview #deferredReviewMessage {
+  overflow-wrap: anywhere;
+  margin: 16px 0 0;
+}
+
+/* DARK THEME */
+
+body.dark-theme #deferredAccountReview .account-card {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(139, 92, 246, .23), transparent 40%),
+    linear-gradient(145deg, #19162b, #100f20);
+
+  color: #f1edff;
+  border-color: rgba(164, 132, 255, .24);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+}
+
+body.dark-theme #deferredAccountReview h2 {
+  color: #f0eaff;
+}
+
+body.dark-theme #deferredAccountReview .account-card p {
+  color: #aaa2c5;
+}
+
+body.dark-theme #deferredAccountReview #deferredKeepBtn {
+  background: #292342;
+  color: #d7c9ff;
+  border-color: #494064;
+}
+
+body.dark-theme #deferredAccountReview #deferredLaterBtn {
+  background: transparent;
+  color: #b8aecf;
+  border-color: #494064;
+}
+
+@media (max-width: 480px) {
+  #deferredAccountReview .account-card {
+    padding: 28px 19px;
+    border-radius: 20px;
+  }
+}
