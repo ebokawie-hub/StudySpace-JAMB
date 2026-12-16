@@ -5818,6 +5818,7 @@ body.dark-theme .sidebar .sidebar-bottom small {
 
 @media (max-width: 700px) {
   .sidebar {
+    pointer-events: none;
     z-index: 40;
     width: min(275px, 86vw);
     height: 100vh;
@@ -5837,6 +5838,7 @@ body.dark-theme .sidebar .sidebar-bottom small {
   }
 
   .sidebar.open {
+    pointer-events: auto;
     left: 0;
     box-shadow: 18px 0 55px rgba(20, 16, 50, 0.18);
   }
