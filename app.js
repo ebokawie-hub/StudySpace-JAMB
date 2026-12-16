@@ -2011,11 +2011,14 @@ async function signUpStudent() {
       email,
       password
     });
+if (error) {
+  console.error("Supabase signup error:", error);
 
-    if (error) {
-      message.textContent = error.message;
-      return;
-    }
+  message.textContent =
+    "Signup failed: " + error.message;
+
+  return;
+}
 
     if (data.session && data.user) {
       await handleStudentLogin(data.user);
