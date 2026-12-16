@@ -1799,6 +1799,12 @@ function subjectsView(){
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
 
+// LIGHTWEIGHT SYLLABUS PAGE ENTRANCE
+const syllabusContainer = $("#view");
+
+syllabusContainer.classList.remove("syllabus-enter");
+void syllabusContainer.offsetWidth;
+syllabusContainer.classList.add("syllabus-enter");
 
 const subjectFilter = $("#subjectFilter");
 
