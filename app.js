@@ -2231,6 +2231,12 @@ function showProgressConflictReview(conflicts) {
   `;
 
   document.body.appendChild(panel);
+  // Close when the dimmed background is clicked
+panel.addEventListener("click", event => {
+  if (event.target === panel) {
+    panel.remove();
+  }
+});
 
   const list = panel.querySelector("#progressConflictList");
 
