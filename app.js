@@ -1960,6 +1960,25 @@ if ($("#menuBtn")) {
   $("#menuBtn").onclick = () => document.querySelector(".sidebar")?.classList.toggle("open");
 }
 
+
+// CLOSE SIDEBAR WHEN CLICKING OUTSIDE IT
+document.addEventListener("click", event => {
+  const sidebar = document.querySelector(".sidebar");
+  const menuBtn = $("#menuBtn");
+
+  if (!sidebar?.classList.contains("open")) return;
+
+  // Keep menu open when clicking inside it or its button
+  if (
+    sidebar.contains(event.target) ||
+    menuBtn?.contains(event.target)
+  ) {
+    return;
+  }
+
+  sidebar.classList.remove("open");
+});
+
 if ($("#exportBtn")) {
   $("#exportBtn").onclick = () => {
     let choice = confirm("Export a backup of your progress now? Choose Cancel to import a backup instead.");
