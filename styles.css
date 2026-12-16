@@ -5818,6 +5818,7 @@ body.dark-theme .sidebar .sidebar-bottom small {
 
 @media (max-width: 700px) {
   .sidebar {
+    position: fixed;
     pointer-events: none;
     z-index: 40;
     width: min(275px, 86vw);
