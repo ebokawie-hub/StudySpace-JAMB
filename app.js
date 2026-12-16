@@ -1990,6 +1990,7 @@ window.addEventListener("online",connection);window.addEventListener("offline",c
 
 // STUDYSPACE STUDENT AUTHENTICATION
 
+
 async function signUpStudent() {
   const email = $("#accountEmail").value.trim();
   const password = $("#accountPassword").value;
@@ -2006,18 +2007,30 @@ async function signUpStudent() {
   message.textContent = "Please wait while we create your account.";
 
   try {
-    const { error } = await supabaseClient.auth.signUp({
+    const { data, error } = await supabaseClient.auth.signUp({
       email,
       password
     });
 
-    message.textContent = error
-      ? error.message
-      : "Account created! Check your email to confirm your account.";
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    if (data.session && data.user) {
+      await handleStudentLogin(data.user);
+
+      message.textContent =
+        "Your StudySpace account has been created successfully!";
+    } else {
+      message.textContent =
+        "Account created. Please follow the email verification instructions.";
+    }
 
   } catch (error) {
-    message.textContent = "Something went wrong. Please try again.";
     console.error("Signup error:", error);
+    message.textContent =
+      "Something went wrong. Please try again.";
 
   } finally {
     button.disabled = false;
