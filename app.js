@@ -3254,51 +3254,26 @@ function getPerformanceMode() {
     "studyspace-performance-mode"
   );
 
-  return ["auto", "performance", "full"].includes(savedMode)
-    ? savedMode
-    : "auto";
-}
+  const userHasChosenMode =
+    localStorage.getItem(
+      "studyspace-performance-mode-chosen"
+    ) === "true";
 
-function applyPerformanceMode(mode) {
-  const deviceLevel = getDevicePerformanceLevel();
+  // Preserve a mode deliberately selected in this version
+  if (
+    userHasChosenMode &&
+    ["auto", "performance", "full"].includes(savedMode)
+  ) {
+    return savedMode;
+  }
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  // Preserve previously selected Performance or Full modes
+  if (savedMode === "performance" || savedMode === "full") {
+    return savedMode;
+  }
 
-  const usePerformanceMode =
-    mode === "performance" ||
-    (mode === "auto" && (
-      deviceLevel === "low" || reducedMotion
-    ));
-
-  const useBalancedMode =
-    mode === "auto" &&
-    deviceLevel === "medium" &&
-    !reducedMotion;
-
-  document.body.classList.toggle(
-    "performance-mode",
-    usePerformanceMode
-  );
-
-  document.body.classList.toggle(
-    "balanced-mode",
-    useBalancedMode
-  );
-
-  document.body.classList.toggle(
-    "full-experience-mode",
-    mode === "full" ||
-    (mode === "auto" &&
-      deviceLevel === "high" &&
-      !reducedMotion)
-  );
-
-  localStorage.setItem(
-    "studyspace-performance-mode",
-    mode
-  );
+  // Universal default for new and legacy Auto installations
+  return "performance";
 }
 
 applyPerformanceMode(getPerformanceMode());
@@ -3308,11 +3283,15 @@ const performanceModeSelect =
 if (performanceModeSelect) {
   performanceModeSelect.value = getPerformanceMode();
 
-  performanceModeSelect.addEventListener("change", () => {
-    applyPerformanceMode(performanceModeSelect.value);
-  });
-}
+ performanceModeSelect.addEventListener("change", () => {
+  localStorage.setItem(
+    "studyspace-performance-mode-chosen",
+    "true"
+  );
 
+   applyPerformanceMode(performanceModeSelect.value);
+ });
+}
 
 // STUDYSPACE APP STARTUP
 (async () => {
