@@ -5862,3 +5862,62 @@ body.dark-theme .sidebar .sidebar-bottom small {
     transition: none !important;
   }
 }
+
+/* ==========================================
+   STUDYSPACE — DEEP PERFORMANCE OPTIMISATION
+   OVERVIEW DASHBOARD
+========================================== */
+
+/* Remove expensive streak panel effects */
+
+body.performance-mode .streak-panel {
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+body.performance-mode .streak-panel::before {
+  filter: none !important;
+  opacity: 0.25;
+}
+
+body.performance-mode .streak-panel::after {
+  filter: none !important;
+  opacity: 0.10;
+  transition: none !important;
+}
+
+/* Simplify streak lighting */
+
+body.performance-mode .streak-edge-light {
+  filter: none !important;
+}
+
+body.performance-mode .streak-flame {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove unnecessary heading glow */
+
+body.performance-mode .streak-heading h2 {
+  text-shadow: none !important;
+}
+
+/* Lightweight JAMB speedometer */
+
+body.performance-mode .jamb-speedometer-card {
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* Avoid repeated needle transitions */
+
+body.performance-mode #jambGaugeNeedle {
+  transition: none !important;
+}
+
+/* Keep speedometer markings lightweight */
+
+body.performance-mode .jamb-gauge-ticks line {
+  filter: none !important;
+}
