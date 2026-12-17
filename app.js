@@ -825,9 +825,12 @@ $("#view").innerHTML=`
 
 </section>
 <div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
+
 <div class="grid two-col streak-goal-grid">
+
   <section class="panel streak-panel awakening-${awakeningStage}">
-  <span class="streak-edge-light" aria-hidden="true"></span>
+    <span class="streak-edge-light" aria-hidden="true"></span>
+
     <div class="streak-heading">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
@@ -835,31 +838,56 @@ $("#view").innerHTML=`
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
       </div>
       <span class="streak-flame">🔥</span>
- </div><p>${streakMessage}</p>
+    </div>
 
-  <button class="change-streak-identity-btn"
-    onclick="changeStreakIdentity()">
-    ✨ Change My Streak Identity
-  </button>
-d
+    <p>${streakMessage}</p>
+
+    <button class="change-streak-identity-btn"
+      onclick="changeStreakIdentity()">
+      ✨ Change My Streak Identity
+    </button>
+  </section>
+
+  ${!state.streakIdentitySetupComplete ? `
+    <section class="panel streak-identity-setup">
+      <h2>Choose Your Streak Identity ✨</h2>
+      <p>How many topics would you like to complete daily to build your streak?</p>
+
+      <div class="streak-choice-buttons">
+        ${[1, 2, 3, 4, 5].map(n => `
+          <button onclick="setStreakGoal(${n})">
+            ${n} topic${n === 1 ? "" : "s"}
+          </button>
+        `).join("")}
+      </div>
+    </section>
+  ` : ""}
+
+  <section class="panel daily-goal-panel">
     <div class="section-head">
       <h2>Today's goal</h2>
       <strong>${todayCount}/${goal}</strong>
     </div>
+
     <div class="bar">
       <i style="width:${goalPct}%"></i>
     </div>
-    <p>${todayCount >= goal
-      ? "Daily goal completed! 🔥"
-      : `${goal - todayCount} more topic(s) to reach today's goal.`}</p>
+
+    <p>
+      ${todayCount >= goal
+        ? "Daily goal completed! 🔥"
+        : `${goal - todayCount} more topic(s) to reach today's goal.`}
+    </p>
   </section>
+
 </div>
+
 <div class="section-head">
   <h2>Your four subjects</h2>
   <button class="btn secondary" data-go="subjects">Change subjects</button>
 </div>
 
-
+<div class="grid subject-grid">
 ${subjectSummaries.map(({ name, stats: s, colour: c }) => {
   return `<article class="subject-card" data-subject="${esc(name)}">
     <div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div>
@@ -872,6 +900,7 @@ ${subjectSummaries.map(({ name, stats: s, colour: c }) => {
     </div>
   </article>`;
 }).join("")}
+</div>
 
 <div class="grid two-col">
   <div>
