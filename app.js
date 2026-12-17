@@ -3276,6 +3276,49 @@ function getPerformanceMode() {
   return "performance";
 }
 
+function applyPerformanceMode(mode) {
+  const deviceLevel = getDevicePerformanceLevel();
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const usePerformanceMode =
+    mode === "performance" ||
+    (mode === "auto" && (
+      deviceLevel === "low" || reducedMotion
+    ));
+
+  const useBalancedMode =
+    mode === "auto" &&
+    deviceLevel === "medium" &&
+    !reducedMotion;
+
+  document.body.classList.toggle(
+    "performance-mode",
+    usePerformanceMode
+  );
+
+  document.body.classList.toggle(
+    "balanced-mode",
+    useBalancedMode
+  );
+
+  document.body.classList.toggle(
+    "full-experience-mode",
+    mode === "full" ||
+    (mode === "auto" &&
+      deviceLevel === "high" &&
+      !reducedMotion)
+  );
+
+  localStorage.setItem(
+    "studyspace-performance-mode",
+    mode
+  );
+}
+
+
 applyPerformanceMode(getPerformanceMode());
 const performanceModeSelect =
   document.querySelector("#performanceModeSelect");
