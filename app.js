@@ -268,34 +268,38 @@ function recordStudyActivity(topicKey) {
  checkFireSprintGoal();
 }
 
+
 function getStudyStreak() {
   const activity = state.studyActivity || {};
-  const dates = Object.keys(activity)
-    .filter(date => activity[date]?.length > 0)
-    .sort()
-    .reverse();
 
-  if (!dates.length) return 0;
-
-  const today = new Date();
   const dateKey = date =>
     date.toLocaleDateString("en-CA");
 
-  const todayKey = dateKey(today);
+  const hasActivity = key =>
+    activity[key]?.length > 0;
+
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
 
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
-  const yesterdayKey = dateKey(yesterday);
 
-  if (dates[0] !== todayKey && dates[0] !== yesterdayKey) {
+  let checkDate;
+
+  if (hasActivity(dateKey(today))) {
+    checkDate = today;
+  } else if (hasActivity(dateKey(yesterday))) {
+    checkDate = yesterday;
+  } else {
     return 0;
   }
 
   let streak = 0;
-  let checkDate = new Date(dates[0] + "T12:00:00");
 
-  while (activity[dateKey(checkDate)]?.length > 0) {
+  while (hasActivity(dateKey(checkDate))) {
     streak++;
+
+    checkDate = new Date(checkDate);
     checkDate.setDate(checkDate.getDate() - 1);
   }
 
