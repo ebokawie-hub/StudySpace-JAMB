@@ -662,9 +662,42 @@ function startJambCountdown() {
 }
 function overview(){
 
-let total = allTopics();
-let done = completed();
-let pct = total ? Math.round(done / total * 100) : 0;
+const subjects = selectedSubjects();
+
+let total = 0;
+let done = 0;
+
+const subjectSummaries = subjects.map(name => {
+  const topics = syllabus[name] || [];
+  let subjectDone = 0;
+
+  for (const topic of topics) {
+    if (
+      state.progress[name + "|" + topic.topic] === "Completed"
+    ) {
+      subjectDone++;
+    }
+  }
+
+  total += topics.length;
+  done += subjectDone;
+
+  return {
+    name,
+    stats: {
+      total: topics.length,
+      done: subjectDone,
+      pct: topics.length
+        ? Math.round(subjectDone / topics.length * 100)
+        : 0
+    },
+    colour: subjectColour(name)
+  };
+});
+
+const pct = total
+  ? Math.round(done / total * 100)
+  : 0;
 
 let streak = getStudyStreak();
 let todayCount = getTodayCompletedTopics();
@@ -808,22 +841,7 @@ $("#view").innerHTML=`
     onclick="changeStreakIdentity()">
     ✨ Change My Streak Identity
   </button>
-
-  </section>
-${!state.streakIdentitySetupComplete ? `
-  <section class="panel streak-identity-setup">
-    <h2>Choose Your Streak Identity ✨</h2>
-    <p>How many topics would you like to complete daily to build your streak?</p>
-    <div class="streak-choice-buttons">
-      ${[1, 2, 3, 4, 5].map(n => `
-        <button onclick="setStreakGoal(${n})">
-          ${n} topic${n === 1 ? "" : "s"}
-        </button>
-      `).join("")}
-    </div>
-  </section>
-` : ""}
-  <section class="panel daily-goal-panel">
+d
     <div class="section-head">
       <h2>Today's goal</h2>
       <strong>${todayCount}/${goal}</strong>
@@ -841,7 +859,20 @@ ${!state.streakIdentitySetupComplete ? `
   <button class="btn secondary" data-go="subjects">Change subjects</button>
 </div>
 
-<div class="grid subject-grid">${selectedSubjects().map(n=>{let s=subjectStats(n),c=subjectColour(n);return `<article class="subject-card" data-subject="${esc(n)}"><div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div><h3>${esc(n)}</h3><p>${s.total?s.done+" of "+s.total+" topics completed":"Syllabus not added yet"}</p><div class="bar"><i style="width:${s.pct}%;background:${c[1]}"></i></div><div class="subject-foot"><span>${s.total?s.pct+"% complete":"Not added yet"}</span><span>Open →</span></div></article>`}).join("")}</div>
+
+${subjectSummaries.map(({ name, stats: s, colour: c }) => {
+  return `<article class="subject-card" data-subject="${esc(name)}">
+    <div class="subject-icon" style="background:${c[0]};color:${c[1]}">${c[2]}</div>
+    <h3>${esc(name)}</h3>
+    <p>${s.total ? s.done + " of " + s.total + " topics completed" : "Syllabus not added yet"}</p>
+    <div class="bar"><i style="width:${s.pct}%;background:${c[1]}"></i></div>
+    <div class="subject-foot">
+      <span>${s.total ? s.pct + "% complete" : "Not added yet"}</span>
+      <span>Open →</span>
+    </div>
+  </article>`;
+}).join("")}
+
 <div class="grid two-col">
   <div>
     <div class="section-head">
