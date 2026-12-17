@@ -3320,6 +3320,9 @@ function applyPerformanceMode(mode) {
     "studyspace-performance-mode",
     mode
   );
+  document.dispatchEvent(
+  new Event("studyspace-performance-mode-changed")
+);
 }
 
 
@@ -3362,63 +3365,130 @@ if (performanceModeSelect) {
     });
   }
 })();
+
 // STUDYSPACE STREAK BORDER ANIMATION CONTROLLER
 let streakAnimationFrame = null;
 let streakRotation = 0;
 let streakLastTime = null;
 
+// Stop the animation completely
+function stopStreakBorderAnimation() {
+  if (streakAnimationFrame !== null) {
+    cancelAnimationFrame(streakAnimationFrame);
+  }
 
+  streakAnimationFrame = null;
+  streakLastTime = null;
+}
+
+// Animate only when the selected experience allows it
 function animateStreakBorder(timestamp) {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   if (
     document.hidden ||
-    document.body.classList.contains("performance-mode")
+    document.body.classList.contains("performance-mode") ||
+    reducedMotion
   ) {
-    streakAnimationFrame = null;
-    streakLastTime = null;
+    stopStreakBorderAnimation();
+    return;
+  }
+
+  const borders = document.querySelectorAll(
+    ".streak-edge-light"
+  );
+
+  if (!borders.length) {
+    stopStreakBorderAnimation();
     return;
   }
 
   if (streakLastTime !== null) {
-    const elapsed = timestamp - streakLastTime;
-    streakRotation = (streakRotation + elapsed * 0.072) % 360;
+    const elapsed = Math.min(
+      timestamp - streakLastTime,
+      50
+    );
+
+    streakRotation =
+      (streakRotation + elapsed * 0.072) % 360;
   }
 
   streakLastTime = timestamp;
 
-const borders = document.querySelectorAll(".streak-edge-light");
+  borders.forEach(border => {
+    border.style.setProperty(
+      "--streak-angle",
+      `${streakRotation}deg`
+    );
+  });
 
-if (borders.length === 0) {
-  streakAnimationFrame = null;
-  streakLastTime = null;
-  return;
+  streakAnimationFrame =
+    requestAnimationFrame(animateStreakBorder);
 }
 
-borders.forEach(border => {
-  border.style.setProperty(
-    "--streak-angle",
-    `${streakRotation}deg`
-  );
-});
-    streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
-}
+// Start the animation when allowed
 function startStreakBorderAnimation() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
   if (
-    streakAnimationFrame !== null ||
     document.hidden ||
+    document.body.classList.contains("performance-mode") ||
     reducedMotion
-  ) return;
-if (!document.querySelector(".streak-edge-light")) return;
+  ) {
+    stopStreakBorderAnimation();
+    return;
+  }
+
+  if (streakAnimationFrame !== null) return;
+
+  if (!document.querySelector(".streak-edge-light")) {
+    return;
+  }
+
   streakLastTime = null;
-  streakAnimationFrame = requestAnimationFrame(animateStreakBorder);
+
+  streakAnimationFrame =
+    requestAnimationFrame(animateStreakBorder);
 }
 
+// Start when the app loads
 startStreakBorderAnimation();
-document.addEventListener("studyspace-view-changed", (event) => {
-  if (event.detail?.view === "overview") {
+
+// Manage animation when switching pages
+document.addEventListener(
+  "studyspace-view-changed",
+  event => {
+    if (event.detail?.view === "overview") {
+      startStreakBorderAnimation();
+    } else {
+      stopStreakBorderAnimation();
+    }
+  }
+);
+
+// Resume when the app becomes visible
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopStreakBorderAnimation();
+  } else {
     startStreakBorderAnimation();
   }
 });
+
+// Respond when the user changes performance mode
+document.addEventListener(
+  "studyspace-performance-mode-changed",
+  () => {
+    if (
+      document.body.classList.contains("performance-mode")
+    ) {
+      stopStreakBorderAnimation();
+    } else {
+      startStreakBorderAnimation();
+    }
+  }
+);
