@@ -12,15 +12,56 @@
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark">J</div><div><b>StudySpace</b><small>JAMB 2027</small></div></div>
-    <nav id="nav">
-      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
-      <button class="nav-item" data-view="subjects"><span>◈</span> My four subjects</button>
-      <button class="nav-item" data-view="syllabus"><span>☑</span> Syllabus tracker</button>
-      <button class="nav-item" data-view="planner"><span>▣</span> Study planner</button>
-      <button class="nav-item" data-view="notes"><span>✎</span> My notes</button>
-      <button class="nav-item" data-view="cbt"><span>◉</span> CBT practice</button>
-      <button class="nav-item" data-view="analytics"><span>▤</span> Academic Analytics</button>
-    </nav>
+
+<nav id="nav">
+  <div class="academic-nav-group">
+
+    <button
+      type="button"
+      class="academic-nav-toggle"
+      id="academicNavToggle"
+      aria-expanded="true"
+      aria-controls="academicNavLinks"
+    >
+      <span class="academic-nav-icon">🎓</span>
+      <span>Academic Session</span>
+      <span class="academic-nav-arrow">⌄</span>
+    </button>
+
+    <div class="academic-nav-links" id="academicNavLinks">
+
+      <button class="nav-item active" data-view="overview">
+        <span>▦</span> Overview
+      </button>
+
+      <button class="nav-item" data-view="subjects">
+        <span>◈</span> My four subjects
+      </button>
+
+      <button class="nav-item" data-view="syllabus">
+        <span>☑</span> Syllabus tracker
+      </button>
+
+      <button class="nav-item" data-view="planner">
+        <span>▣</span> Study planner
+      </button>
+
+      <button class="nav-item" data-view="notes">
+        <span>✎</span> My notes
+      </button>
+
+      <button class="nav-item" data-view="cbt">
+        <span>◉</span> CBT practice
+      </button>
+
+      <button class="nav-item" data-view="analytics">
+        <span>▤</span> Academic Analytics
+      </button>
+
+    </div>
+  </div>
+</nav>
+
     <div class="sidebar-bottom"><div class="offline-pill"><i></i><span id="connectionText">Checking connection…</span></div><small>Your work is saved on this device.</small></div>
   </aside>
   <main class="main">
