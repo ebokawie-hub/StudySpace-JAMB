@@ -6062,21 +6062,22 @@ body.performance-mode .academic-nav-arrow {
 }
 
 
+
 .academic-nav-links .nav-item {
   border-radius: 10px;
   margin: 2px 0;
   transition:
-    background .3s ease,
-    color .3s ease,
-    border-color .3s ease,
-    box-shadow .3s ease;
+    background .35s cubic-bezier(.22, 1, .36, 1),
+    color .35s ease,
+    border-color .35s ease,
+    transform .45s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
 }
 
 .academic-nav-links .nav-item:hover {
-  transform: none;
+  transform: translateX(4px);
   background: rgba(145, 105, 255, .08);
 }
-
 
 .academic-nav-links .nav-item.active {
   background: rgba(145, 105, 255, .13);
