@@ -6092,3 +6092,29 @@ body.performance-mode .academic-nav-group {
 body.performance-mode .academic-nav-links .nav-item {
   transition: none !important;
 }
+
+/* ACADEMIC SESSION — REFINED ACTIVE INDICATOR */
+
+.academic-nav-links .nav-item {
+  transition:
+    background .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.academic-nav-links .nav-item.active {
+  border-left: none;
+  box-shadow:
+    0 4px 14px rgba(105, 86, 190, .09);
+}
+
+body.dark-theme .academic-nav-links .nav-item.active {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, .20);
+}
+
+body.performance-mode .academic-nav-links .nav-item {
+  transition: none !important;
+}
