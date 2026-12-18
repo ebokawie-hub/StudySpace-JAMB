@@ -6061,19 +6061,22 @@ body.performance-mode .academic-nav-arrow {
   border-left: 2px solid rgba(145, 105, 255, .28);
 }
 
+
 .academic-nav-links .nav-item {
   border-radius: 10px;
   margin: 2px 0;
   transition:
-    background .2s ease,
-    color .2s ease,
-    transform .2s ease;
+    background .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
 .academic-nav-links .nav-item:hover {
-  transform: translateX(3px);
+  transform: none;
   background: rgba(145, 105, 255, .08);
 }
+
 
 .academic-nav-links .nav-item.active {
   background: rgba(145, 105, 255, .13);
