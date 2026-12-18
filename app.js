@@ -3552,3 +3552,19 @@ document.addEventListener(
     }
   }
 );
+
+// ACADEMIC SESSION MENU TOGGLE
+
+const academicNavToggle = document.querySelector("#academicNavToggle");
+const academicNavGroup = document.querySelector(".academic-nav-group");
+
+if (academicNavToggle && academicNavGroup) {
+  academicNavToggle.addEventListener("click", () => {
+    const isCollapsed = academicNavGroup.classList.toggle("collapsed");
+
+    academicNavToggle.setAttribute(
+      "aria-expanded",
+      String(!isCollapsed)
+    );
+  });
+}
