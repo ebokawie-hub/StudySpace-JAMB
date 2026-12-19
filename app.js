@@ -3586,3 +3586,18 @@ if (academicNavToggle && academicNavGroup) {
     );
   });
 }
+// CBT PRACTICE MENU TOGGLE
+
+const cbtNavToggle = document.querySelector("#cbtNavToggle");
+const cbtNavGroup = document.querySelector(".cbt-nav-group");
+
+if (cbtNavToggle && cbtNavGroup) {
+  cbtNavToggle.addEventListener("click", () => {
+    const isCollapsed = cbtNavGroup.classList.toggle("collapsed");
+
+    cbtNavToggle.setAttribute(
+      "aria-expanded",
+      String(!isCollapsed)
+    );
+  });
+}
