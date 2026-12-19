@@ -6314,3 +6314,45 @@ body.performance-mode .academic-nav-group:not(.collapsed) {
   height: 36px;
   font-size: 18px;
 }
+/* ACADEMIC SESSION — COMPACT COLLAPSED STATE */
+
+.academic-nav-group.collapsed .academic-nav-toggle {
+  padding: 10px 12px;
+  border-radius: 11px;
+}
+
+.academic-nav-group.collapsed .academic-nav-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
+
+.academic-nav-group.collapsed .academic-nav-title {
+  font-size: 13px;
+}
+
+.academic-nav-group.collapsed .academic-nav-arrow {
+  font-size: 17px;
+}
+/* ACADEMIC SESSION — SMOOTH HEADER RESIZING */
+
+.academic-nav-toggle,
+.academic-nav-icon,
+.academic-nav-title,
+.academic-nav-arrow {
+  transition:
+    padding .3s ease,
+    width .3s ease,
+    height .3s ease,
+    font-size .3s ease,
+    background .3s ease,
+    border-radius .3s ease,
+    transform .3s ease;
+}
+
+body.performance-mode .academic-nav-toggle,
+body.performance-mode .academic-nav-icon,
+body.performance-mode .academic-nav-title,
+body.performance-mode .academic-nav-arrow {
+  transition: none !important;
+}
