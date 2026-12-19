@@ -49,10 +49,7 @@
       <button class="nav-item" data-view="notes">
         <span>✎</span> My notes
       </button>
-
-      <button class="nav-item" data-view="cbt">
-        <span>◉</span> CBT practice
-      </button>
+      
 
       <button class="nav-item" data-view="analytics">
         <span>▤</span> Academic Analytics
@@ -60,6 +57,31 @@
 
     </div>
   </div>
+  <!-- CBT PRACTICE NAVIGATION -->
+
+<div class="cbt-nav-group">
+
+  <button
+    type="button"
+    class="cbt-nav-toggle"
+    id="cbtNavToggle"
+    aria-expanded="true"
+    aria-controls="cbtNavLinks"
+  >
+    <span class="cbt-nav-icon">🖥️</span>
+    <strong class="cbt-nav-title">CBT Practice</strong>
+    <span class="cbt-nav-arrow">⌄</span>
+  </button>
+
+  <div class="cbt-nav-links" id="cbtNavLinks">
+
+    <button class="nav-item" data-view="cbt">
+      <span>◉</span> CBT Dashboard
+    </button>
+
+  </div>
+
+</div>
 </nav>
 
     <div class="sidebar-bottom"><div class="offline-pill"><i></i><span id="connectionText">Checking connection…</span></div><small>Your work is saved on this device.</small></div>
