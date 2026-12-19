@@ -6156,3 +6156,43 @@ body.performance-mode .academic-nav-links .nav-item {
 body.performance-mode .academic-nav-links .nav-item.active::after {
   box-shadow: none !important;
 }
+
+/* ACADEMIC SESSION — INTELLIGENT HEADER */
+
+.academic-nav-toggle {
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.academic-nav-group[data-active-view="overview"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="subjects"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="syllabus"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="planner"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="notes"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="cbt"] .academic-nav-toggle,
+.academic-nav-group[data-active-view="analytics"] .academic-nav-toggle {
+  border-color: rgba(145, 105, 255, .48);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(145, 105, 255, .15),
+      rgba(145, 105, 255, .045)
+    );
+  box-shadow: 0 0 13px rgba(145, 105, 255, .07);
+}
+
+body.dark-theme .academic-nav-group[data-active-view] .academic-nav-toggle {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(145, 105, 255, .20),
+      rgba(145, 105, 255, .06)
+    );
+  border-color: rgba(164, 139, 255, .42);
+}
+
+body.performance-mode .academic-nav-toggle {
+  transition: none !important;
+}
