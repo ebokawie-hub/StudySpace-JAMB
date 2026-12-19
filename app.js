@@ -405,11 +405,29 @@ function subjectStats(name) {
   };
 }function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function setView(v){view=v;document.querySelector(".sidebar").classList.remove("open");;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render();
-document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
-  detail: { view: v }
-}));
+
+function setView(v) {
+  view = v;
+
+  document.querySelector(".sidebar").classList.remove("open");
+
+  $$(".nav-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === v);
+  });
+
+  const academicGroup = document.querySelector(".academic-nav-group");
+
+  if (academicGroup) {
+    academicGroup.dataset.activeView = v;
+  }
+
+  render();
+
+  document.dispatchEvent(new CustomEvent("studyspace-view-changed", {
+    detail: { view: v }
+  }));
 }
+
 
 const viewRenderers = {
   overview,
