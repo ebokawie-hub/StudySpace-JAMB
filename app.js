@@ -1960,8 +1960,136 @@ function plannerView(){$("#view").innerHTML=`<div class="section-head"><div><h2>
 $("#taskForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);state.tasks.push({title:d.get("title"),subject:d.get("subject"),date:d.get("date"),time:d.get("time"),detail:d.get("detail"),done:false});save();plannerView();toast("Study task added")};$$("[data-task]").forEach(el=>el.onchange=()=>{state.tasks[+el.dataset.task].done=el.checked;save();plannerView()});$$("[data-delete-task]").forEach(el=>el.onclick=()=>{state.tasks.splice(+el.dataset.deleteTask,1);save();plannerView()})}
 function notesView(){$("#view").innerHTML=`<div class="section-head"><div><h2>Your personal notes</h2><p class="muted">Keep formulas, definitions, tricky concepts and revision reminders.</p></div></div><form id="noteForm" class="panel note-form"><input class="field" name="title" placeholder="Note title" required><select class="field" name="subject">${subjectSelectOptions()}<option>General</option></select><textarea class="field" name="body" placeholder="Write your notes here…" required></textarea><button class="btn">＋ Save note</button></form><div class="grid note-grid">${state.notes.map((n,i)=>`<article class="note-card"><h4>${esc(n.title)}</h4><span class="pill">${esc(n.subject)}</span><p>${esc(n.body)}</p><small>${esc(n.date)}</small><div style="text-align:right"><button class="btn ghost" data-delete-note="${i}">Delete</button></div></article>`).join("")||'<div class="empty panel">No notes yet. Your saved notes will be available offline on this device.</div>'}</div>`;
 $("#noteForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);state.notes.unshift({title:d.get("title"),subject:d.get("subject"),body:d.get("body"),date:new Date().toLocaleDateString()});save();notesView();toast("Note saved")};$$("[data-delete-note]").forEach(el=>el.onclick=()=>{state.notes.splice(+el.dataset.deleteNote,1);save();notesView()})}
-function cbtView(){if(!quiz){$("#view").innerHTML=`<div class="section-head"><div><h2>CBT practice corner</h2><p class="muted">Short starter quizzes to practise exam-style thinking.</p></div></div><div class="grid subject-grid">${selectedSubjects().map(n=>`<button class="subject-card" data-quiz="${esc(n)}" style="text-align:left" ${questionBank.filter(q=>q.subject===n).length===0?"disabled":""}><span class="pill">${questionBank.filter(q=>q.subject===n).length} sample questions</span><h3 style="margin-top:13px">${esc(n)}</h3><p>${questionBank.some(q=>q.subject===n)?"Start a quick practice set →":"Question bank not added yet"}</p></button>`).join("")}</div><div class="panel" style="margin-top:16px"><b>Practice history</b><p class="muted">${state.quizHistory.length?state.quizHistory.slice(0,8).map(h=>`${esc(h.subject)}: ${h.score}/${h.total} (${esc(h.date)})`).join("<br>"):"No attempts yet."}</p></div><p class="muted">Note: This first version includes a small starter question bank, not the full JAMB past-question database.</p>`;$$("[data-quiz]").forEach(el=>el.onclick=()=>startQuiz(el.dataset.quiz))}else showQuestion()}
-function startQuiz(subject){let qs=questionBank.filter(q=>q.subject===subject);if(!qs.length){toast("Sample questions for this subject are not included yet");return;}quiz={subject,qs,i:0,answers:{},submitted:false};showQuestion()}
+
+function cbtView() {
+  if (quiz) {
+    showQuestion();
+    return;
+  }
+
+  const subjects = selectedSubjects();
+  const totalQuestions = questionBank.length;
+  const totalTests = state.quizHistory.length;
+
+  const totalScore = state.quizHistory.reduce(
+    (sum, h) => sum + h.score,
+    0
+  );
+
+  const totalAnswered = state.quizHistory.reduce(
+    (sum, h) => sum + h.total,
+    0
+  );
+
+  const averageScore = totalAnswered
+    ? Math.round((totalScore / totalAnswered) * 100)
+    : 0;
+
+  $("#view").innerHTML = `
+    <div class="section-head">
+      <div>
+        <span class="pill">STUDYSPACE CBT CENTRE</span>
+        <h2 style="margin-top:12px">Your exam preparation starts here.</h2>
+        <p class="muted">
+          Practise consistently. Understand your mistakes.
+          Build confidence for your 2027 UTME.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid stats">
+      <div class="panel">
+        <span class="muted">Available questions</span>
+        <h2>${totalQuestions}</h2>
+      </div>
+
+      <div class="panel">
+        <span class="muted">Subjects</span>
+        <h2>${subjects.length}</h2>
+      </div>
+
+      <div class="panel">
+        <span class="muted">Tests completed</span>
+        <h2>${totalTests}</h2>
+      </div>
+
+      <div class="panel">
+        <span class="muted">Average score</span>
+        <h2>${totalAnswered ? averageScore + "%" : "—"}</h2>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:25px">
+      <div>
+        <h2>Practice by subject</h2>
+        <p class="muted">Choose a subject to begin practising.</p>
+      </div>
+    </div>
+
+    <div class="grid subject-grid">
+      ${subjects.map(name => {
+        const count = questionBank.filter(
+          q => q.subject === name
+        ).length;
+
+        return `
+          <button
+            class="subject-card"
+            data-quiz="${esc(name)}"
+            style="text-align:left"
+            ${count === 0 ? "disabled" : ""}
+          >
+            <span class="pill">
+              ${count} ${count === 1 ? "question" : "questions"}
+            </span>
+
+            <h3 style="margin-top:13px">
+              ${esc(name)}
+            </h3>
+
+            <p>
+              ${count
+                ? "Start practising →"
+                : "Questions coming soon"}
+            </p>
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="panel" style="margin-top:22px">
+      <h3>Recent practice activity</h3>
+
+      <div style="margin-top:12px">
+        ${
+          totalTests
+            ? state.quizHistory.slice(0, 5).map(h => `
+                <div class="quick-row">
+                  <span>📘</span>
+                  <span>
+                    ${esc(h.subject)}
+                    <small style="display:block;color:#888">
+                      ${h.score}/${h.total} correct · ${esc(h.date)}
+                    </small>
+                  </span>
+                </div>
+              `).join("")
+            : `<p class="muted">Your completed practice sessions will appear here.</p>`
+        }
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:16px">
+      Question bank currently contains starter practice questions.
+      More questions will be added as StudySpace CBT grows.
+    </p>
+  `;
+
+  $$("[data-quiz]").forEach(el => {
+    el.onclick = () => startQuiz(el.dataset.quiz);
+  });
+}
+
 function showQuestion(){let q=quiz.qs[quiz.i];if(!q){quiz=null;cbtView();return}let selected=quiz.answers[quiz.i];$("#view").innerHTML=`<div class="quiz-card"><div class="quiz-top"><span>${esc(quiz.subject)} · Practice</span><span>Question ${quiz.i+1} of ${quiz.qs.length}</span></div><div class="bar"><i style="width:${(quiz.i+1)/quiz.qs.length*100}%"></i></div><h2>${esc(q.q)}</h2>${q.opts.map((o,i)=>`<button class="option ${selected===i?"selected":""}" data-option="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}<div id="feedback"></div><div style="display:flex;justify-content:space-between;margin-top:19px"><button class="btn ghost" id="quitQuiz">Exit</button><button class="btn" id="nextQuestion" ${selected===undefined?"disabled":""}>${quiz.i===quiz.qs.length-1?"Finish quiz":"Next question →"}</button></div></div>`;
 $$("[data-option]").forEach(el=>el.onclick=()=>{quiz.answers[quiz.i]=+el.dataset.option;showQuestion()});$("#quitQuiz").onclick=()=>{quiz=null;cbtView()};$("#nextQuestion").onclick=()=>{if(quiz.i<quiz.qs.length-1){quiz.i++;showQuestion()}else finishQuiz()}}
 function finishQuiz(){let score=quiz.qs.filter((q,i)=>quiz.answers[i]===q.a).length;state.quizHistory.unshift({subject:quiz.subject,score,total:quiz.qs.length,date:new Date().toLocaleDateString()});save();$("#view").innerHTML=`<div class="quiz-card" style="text-align:center"><div style="font-size:42px">🎉</div><h2>Practice complete!</h2><div style="font:800 42px 'Plus Jakarta Sans';color:var(--purple)">${score}/${quiz.qs.length}</div><p class="muted">You answered ${Math.round(score/quiz.qs.length*100)}% correctly.</p>${quiz.qs.map((q,i)=>`<div class="quick-row" style="text-align:left"><span>${quiz.answers[i]===q.a?"✓":"✕"}</span><span>${esc(q.q)}<small style="display:block;color:#888">${esc(q.why)}</small></span></div>`).join("")}<button class="btn" id="again">Back to CBT practice</button></div>`;quiz=null;$("#again").onclick=cbtView}
