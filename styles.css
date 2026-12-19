@@ -6118,3 +6118,41 @@ body.dark-theme .academic-nav-links .nav-item.active {
 body.performance-mode .academic-nav-links .nav-item {
   transition: none !important;
 }
+
+/* ACADEMIC SESSION — LIVING CONNECTION */
+
+.academic-nav-links {
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(
+    180deg,
+    rgba(145, 105, 255, .75),
+    rgba(145, 105, 255, .12)
+  ) 1;
+  position: relative;
+}
+
+.academic-nav-links .nav-item.active {
+  position: relative;
+}
+
+.academic-nav-links .nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 22px;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    #a995ff,
+    #7155df
+  );
+  box-shadow: 0 0 9px rgba(145, 105, 255, .55);
+  pointer-events: none;
+}
+
+body.performance-mode .academic-nav-links .nav-item.active::after {
+  box-shadow: none !important;
+}
