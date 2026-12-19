@@ -6196,3 +6196,59 @@ body.dark-theme .academic-nav-group[data-active-view] .academic-nav-toggle {
 body.performance-mode .academic-nav-toggle {
   transition: none !important;
 }
+
+/* ACADEMIC SESSION — STAGGERED ENTRANCE */
+
+@keyframes academicLinkEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item {
+  animation: academicLinkEnter .35s ease both;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(1) {
+  animation-delay: .04s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(2) {
+  animation-delay: .08s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(3) {
+  animation-delay: .12s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(4) {
+  animation-delay: .16s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(5) {
+  animation-delay: .20s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(6) {
+  animation-delay: .24s;
+}
+
+.academic-nav-group:not(.collapsed) .academic-nav-links .nav-item:nth-child(7) {
+  animation-delay: .28s;
+}
+
+body.performance-mode .academic-nav-links .nav-item {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-nav-links .nav-item {
+    animation: none !important;
+  }
+}
