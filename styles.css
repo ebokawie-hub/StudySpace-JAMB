@@ -6356,3 +6356,18 @@ body.performance-mode .academic-nav-title,
 body.performance-mode .academic-nav-arrow {
   transition: none !important;
 }
+/* ACADEMIC SESSION — OPEN SIDEBAR DESIGN */
+
+.academic-nav-group {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 12px;
+}
+
+body.dark-theme .academic-nav-group {
+  background: transparent !important;
+  box-shadow: none !important;
+}
