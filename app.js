@@ -103,9 +103,8 @@ const ALL_SUBJECTS=["Use of English",...Object.values(SUBJECT_GROUPS).flat()];
 function selectedSubjects(){return (state.selectedSubjects||["Use of English","Mathematics","Physics","Chemistry"]).filter(n=>ALL_SUBJECTS.includes(n))}
 function subjectSelectOptions(){return selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}
 function subjectColour(n){return colors[n]||["#eeeaff","#6558d3","✦"]}
-
 const questionBank=[
-{subject:"Mathematics",q:"If {
+{
   subject: "Mathematics",
   topic: "Number bases / Modular arithmetic",
   difficulty: "Easy",
