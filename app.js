@@ -2066,31 +2066,39 @@ Object.entries(syllabus)
     selectedSubjects().includes(n) &&
     (subj === "all" || subj === n)
   )
-.forEach(([n, arr]) => {let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><input type="checkbox" data-topic="${esc(key)}" ${status==="Completed"?"checked":""} aria-label="Mark ${esc(x.topic)} complete"><div>
+.forEach(([n, arr]) => {let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><div>
   <h4>${esc(x.topic)}</h4>
   <p>${esc(x.detail)}</p>
 
   ${
     (recommendedStudyAreas[n] || {})[x.topic]
       ? `
-        <div class="recommended-areas">
-          <p style="color:var(--purple);font-weight:700;margin-top:12px">
-            ✦ RECOMMENDED STUDY AREAS
-          </p>
+<div class="recommended-areas">
+  <div class="recommended-heading">
+    ✦ RECOMMENDED STUDY AREAS
+  </div>
 
-          ${(recommendedStudyAreas[n][x.topic] || []).map(area => `
-            <div class="recommended-area">
-              <span>${esc(area)}</span>
-            </div>
-          `).join("")}
-        </div>
-      `
-      : ""
-  }
-</div><select class="status-select field" data-status="${esc(key)}" style="min-width:125px;padding:7px"><option ${status==="Not started"?"selected":""}>Not started</option><option ${status==="In progress"?"selected":""}>In progress</option><option ${status==="Completed"?"selected":""}>Completed</option></select></div>`}).join("")}</div>`});let remote=selectedSubjects().filter(n=>(syllabus[n]||[]).length===0&&(subj==="all"||subj===n));
- if(remote.length)html+=remote.map(n=>`<div class="panel official-syllabus"><h3>${esc(n)}</h3><p class="muted">The in-app topic checklist for ${esc(n)} has not been added yet. This subject will appear here when its syllabus content is included in a future update.</p></div>`).join("");
- $("#topicResults").innerHTML=html||'<div class="empty">No matching topics. Try another search or filter.</div>';
+  ${(recommendedStudyAreas[n][x.topic] || []).map(area => {
+    const areaKey = `recommended|${n}|${x.topic}|${area}`;
+    const areaStatus = state.progress[areaKey] || "Not started";
 
+    return `
+      <div class="recommended-area">
+        <span>${esc(area)}</span>
+
+        <select
+          class="status-select field"
+          data-recommended-status="${esc(areaKey)}"
+          style="min-width:115px;padding:6px;font-size:12px"
+        >
+          <option ${areaStatus === "Not started" ? "selected" : ""}>Not started</option>
+          <option ${areaStatus === "In progress" ? "selected" : ""}>In progress</option>
+          <option ${areaStatus === "Completed" ? "selected" : ""}>Completed</option>
+        </select>
+      </div>
+    `;
+  }).join("")}
+</div>
 
 $$("[data-topic]").forEach(el=>el.onchange=()=>{
   let k=el.dataset.topic;
@@ -2110,6 +2118,20 @@ $$("[data-topic]").forEach(el=>el.onchange=()=>{
 $$("[data-status]").forEach(el => {
   el.onchange = () => {
     const key = el.dataset.status;
+
+    state.progress[key] = el.value;
+
+    if (el.value === "Completed") {
+      recordStudyActivity(key);
+    }
+
+    save();
+    renderTopics();
+  };
+});
+$$("[data-recommended-status]").forEach(el => {
+  el.onchange = () => {
+    const key = el.dataset.recommendedStatus;
 
     state.progress[key] = el.value;
 
