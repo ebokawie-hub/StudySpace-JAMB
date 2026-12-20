@@ -2060,91 +2060,139 @@ renderTopics();
 
 
 }
-function renderTopics(){if(!$("#topicResults"))return;let subj=$("#subjectFilter").value,st=$("#statusFilter").value,q=$("#topicSearch").value.toLowerCase();let html="";
-Object.entries(syllabus)
-  .filter(([n]) =>
-    selectedSubjects().includes(n) &&
+
+function renderTopics() {
+  if (!$("#topicResults")) return;
+
+  let subj = $("#subjectFilter").value;
+  let st = $("#statusFilter").value;
+  let q = $("#topicSearch").value.toLowerCase();
+  let html = "";
+
+  Object.entries(syllabus)
+    .filter(([n]) =>
+      selectedSubjects().includes(n) &&
+      (subj === "all" || subj === n)
+    )
+    .forEach(([n, arr]) => {
+      let rows = arr.filter(x =>
+        (x.topic + " " + x.detail).toLowerCase().includes(q) &&
+        (st === "all" ||
+          (state.progress[n + "|" + x.topic] || "Not started") === st)
+      );
+
+      if (!rows.length) return;
+
+      html += `
+        <div class="section-head">
+          <h2>${esc(n)}</h2>
+          <span class="muted">${subjectStats(n).pct}% complete</span>
+        </div>
+        <div class="topic-list">
+          ${rows.map(x => {
+            let key = n + "|" + x.topic;
+            let status = state.progress[key] || "Not started";
+            let areas = (recommendedStudyAreas[n] || {})[x.topic] || [];
+
+            return `
+              <div class="topic-card">
+                <div>
+                  <h4>${esc(x.topic)}</h4>
+                  <p>${esc(x.detail)}</p>
+
+                  ${areas.length ? `
+                    <div class="recommended-areas">
+                      <div class="recommended-heading">
+                        ✦ RECOMMENDED STUDY AREAS
+                      </div>
+
+                      ${areas.map(area => {
+                        const areaKey = `recommended|${n}|${x.topic}|${area}`;
+                        const areaStatus = state.progress[areaKey] || "Not started";
+
+                        return `
+                          <div class="recommended-area">
+                            <span>${esc(area)}</span>
+                            <select
+                              class="status-select field"
+                              data-recommended-status="${esc(areaKey)}"
+                              style="min-width:115px;padding:6px;font-size:12px"
+                            >
+                              <option ${areaStatus === "Not started" ? "selected" : ""}>Not started</option>
+                              <option ${areaStatus === "In progress" ? "selected" : ""}>In progress</option>
+                              <option ${areaStatus === "Completed" ? "selected" : ""}>Completed</option>
+                            </select>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+
+                <select
+                  class="status-select field"
+                  data-status="${esc(key)}"
+                  style="min-width:125px;padding:7px"
+                >
+                  <option ${status === "Not started" ? "selected" : ""}>Not started</option>
+                  <option ${status === "In progress" ? "selected" : ""}>In progress</option>
+                  <option ${status === "Completed" ? "selected" : ""}>Completed</option>
+                </select>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    });
+
+  let remote = selectedSubjects().filter(n =>
+    (syllabus[n] || []).length === 0 &&
     (subj === "all" || subj === n)
-  )
-$("#topicResults").innerHTML=html||'<div class="empty">No matching topics. Try another search or filter.</div>';let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><div>
-  <h4>${esc(x.topic)}</h4>
-  <p>${esc(x.detail)}</p>
+  );
 
-  ${
-    (recommendedStudyAreas[n] || {})[x.topic]
-      ? `
-<div class="recommended-areas">
-  <div class="recommended-heading">
-    ✦ RECOMMENDED STUDY AREAS
-  </div>
-
-  ${(recommendedStudyAreas[n][x.topic] || []).map(area => {
-    const areaKey = `recommended|${n}|${x.topic}|${area}`;
-    const areaStatus = state.progress[areaKey] || "Not started";
-
-    return `
-      <div class="recommended-area">
-        <span>${esc(area)}</span>
-
-        <select
-          class="status-select field"
-          data-recommended-status="${esc(areaKey)}"
-          style="min-width:115px;padding:6px;font-size:12px"
-        >
-          <option ${areaStatus === "Not started" ? "selected" : ""}>Not started</option>
-          <option ${areaStatus === "In progress" ? "selected" : ""}>In progress</option>
-          <option ${areaStatus === "Completed" ? "selected" : ""}>Completed</option>
-        </select>
+  if (remote.length) {
+    html += remote.map(n => `
+      <div class="panel official-syllabus">
+        <h3>${esc(n)}</h3>
+        <p class="muted">
+          The in-app topic checklist for ${esc(n)} has not been added yet.
+          This subject will appear here when its syllabus content is included in a future update.
+        </p>
       </div>
-    `;
-  }).join("")}
-</div>
-
-$$("[data-topic]").forEach(el=>el.onchange=()=>{
-  let k=el.dataset.topic;
-
-  state.progress[k] = el.checked
-    ? "Completed"
-    : "Not started";
-
-  if (el.checked) {
-    recordStudyActivity(k);
+    `).join("");
   }
 
-  save();
-  renderTopics();
-});
+  $("#topicResults").innerHTML = html ||
+    '<div class="empty">No matching topics. Try another search or filter.</div>';
 
-$$("[data-status]").forEach(el => {
-  el.onchange = () => {
-    const key = el.dataset.status;
+  $$("[data-status]").forEach(el => {
+    el.onchange = () => {
+      const key = el.dataset.status;
+      state.progress[key] = el.value;
 
-    state.progress[key] = el.value;
+      if (el.value === "Completed") {
+        recordStudyActivity(key);
+      }
 
-    if (el.value === "Completed") {
-      recordStudyActivity(key);
-    }
+      save();
+      renderTopics();
+    };
+  });
 
-    save();
-    renderTopics();
-  };
-});
-$$("[data-recommended-status]").forEach(el => {
-  el.onchange = () => {
-    const key = el.dataset.recommendedStatus;
+  $$("[data-recommended-status]").forEach(el => {
+    el.onchange = () => {
+      const key = el.dataset.recommendedStatus;
+      state.progress[key] = el.value;
 
-    state.progress[key] = el.value;
+      if (el.value === "Completed") {
+        recordStudyActivity(key);
+      }
 
-    if (el.value === "Completed") {
-      recordStudyActivity(key);
-    }
-
-    save();
-    renderTopics();
-  };
-});
-
-}                        
+      save();
+      renderTopics();
+    };
+  });
+}                      
 
 function plannerView(){$("#view").innerHTML=`<div class="section-head"><div><h2>Build a realistic study routine</h2><p class="muted">Add study goals and tick them off when finished.</p></div></div><form id="taskForm" class="panel planner-form"><input class="field" name="title" placeholder="What will you study?" required><select class="field" name="subject">${subjectSelectOptions()}<option>General revision</option></select><input class="field" type="date" name="date"><input class="field" type="time" name="time"><textarea class="field" name="detail" placeholder="Optional: chapter, target or reminder"></textarea><button class="btn">＋ Add study task</button></form><div class="section-head"><h2>Your study tasks</h2><span class="pill">${state.tasks.filter(t=>!t.done).length} remaining</span></div><div>${state.tasks.length?state.tasks.map((t,i)=>`<div class="task-card ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><div class="task-text"><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${esc(t.date||"No date")} ${esc(t.time||"")} ${t.detail?" · "+esc(t.detail):""}</small></div><button class="btn ghost" data-delete-task="${i}">Remove</button></div>`).join(""):'<div class="empty panel">Your planner is empty. Add your first study task above.</div>'}</div>`;
 $("#taskForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);state.tasks.push({title:d.get("title"),subject:d.get("subject"),date:d.get("date"),time:d.get("time"),detail:d.get("detail"),done:false});save();plannerView();toast("Study task added")};$$("[data-task]").forEach(el=>el.onchange=()=>{state.tasks[+el.dataset.task].done=el.checked;save();plannerView()});$$("[data-delete-task]").forEach(el=>el.onclick=()=>{state.tasks.splice(+el.dataset.deleteTask,1);save();plannerView()})}
