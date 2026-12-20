@@ -114,17 +114,126 @@ const questionBank=[
   a: 1,
   why: "Subtract 5 from both sides, then divide by 3."
 },
-{subject:"Mathematics",q:"What is the gradient of the line joining (1, 2) and (3, 6)?",opts:["1","2","3","4"],a:1,why:"Gradient = (6 − 2) / (3 − 1) = 2."},
-{subject:"Mathematics",q:"What is the probability of getting a head when a fair coin is tossed once?",opts:["1/4","1/3","1/2","1"],a:2,why:"There is one favourable outcome among two equally likely outcomes."},
-{subject:"Physics",q:"The SI unit of force is the…",opts:["Joule","Watt","Newton","Pascal"],a:2,why:"Force is measured in newtons (N)."},
-{subject:"Physics",q:"Which instrument is used to measure electric current?",opts:["Voltmeter","Ammeter","Barometer","Thermometer"],a:1,why:"An ammeter measures current and is connected in series."},
-{subject:"Physics",q:"The energy possessed by a moving body is…",opts:["Potential","Chemical","Kinetic","Nuclear"],a:2,why:"Kinetic energy is the energy of motion."},
-{subject:"Chemistry",q:"The atomic number of an element is the number of…",opts:["Neutrons","Protons","Shells","Isotopes"],a:1,why:"Atomic number equals the number of protons in the nucleus."},
-{subject:"Chemistry",q:"A solution with pH 3 is…",opts:["Acidic","Neutral","Alkaline","Saturated"],a:0,why:"A pH below 7 is acidic."},
-{subject:"Chemistry",q:"Which method is best for separating the colours in ink?",opts:["Filtration","Chromatography","Decantation","Sublimation"],a:1,why:"Paper chromatography separates components based on their movement through a medium."},
-{subject:"Use of English",q:"Choose the word nearest in meaning to 'abundant'.",opts:["Scarce","Plentiful","Tiny","Empty"],a:1,why:"Abundant means existing in large quantities; plentiful is a close synonym."},
-{subject:"Use of English",q:"Choose the correct option: Neither the teacher nor the students ___ late.",opts:["was","is","were","has"],a:2,why:"With neither…nor, the verb agrees with the nearer subject: students."},
-{subject:"Use of English",q:"Which word contains the /ʃ/ sound?",opts:["Ship","Sip","Chip","Zip"],a:0,why:"The initial sound in 'ship' is /ʃ/."}
+{
+  subject: "Mathematics",
+  topic: "Coordinate Geometry",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "What is the gradient of the line joining (1, 2) and (3, 6)?",
+  opts: ["1", "2", "3", "4"],
+  a: 1,
+  why: "Gradient = (6 − 2) / (3 − 1) = 2."
+},
+{
+  subject: "Mathematics",
+  topic: "Probability",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "What is the probability of getting a head when a fair coin is tossed once?",
+  opts: ["1/4", "1/3", "1/2", "1"],
+  a: 2,
+  why: "There is one favourable outcome among two equally likely outcomes."
+},
+{
+  subject: "Physics",
+  topic: "Physical Quantities and Units",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "The SI unit of force is the…",
+  opts: ["Joule", "Watt", "Newton", "Pascal"],
+  a: 2,
+  why: "Force is measured in newtons (N)."
+},
+{
+  subject: "Physics",
+  topic: "Electric Current",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "Which instrument is used to measure electric current?",
+  opts: ["Voltmeter", "Ammeter", "Barometer", "Thermometer"],
+  a: 1,
+  why: "An ammeter measures electric current."
+},
+{
+  subject: "Physics",
+  topic: "Energy and Work",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "The energy possessed by a moving body is…",
+  opts: ["Potential", "Chemical", "Kinetic", "Nuclear"],
+  a: 2,
+  why: "Kinetic energy is the energy of motion."
+},
+{
+  subject: "Physics",
+  topic: "Energy and Work",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "The energy possessed by a moving body is…",
+  opts: ["Potential", "Chemical", "Kinetic", "Nuclear"],
+  a: 2,
+  why: "Kinetic energy is the energy of motion."
+},
+{
+  subject: "Chemistry",
+  topic: "Atomic Structure",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "The atomic number of an element is the number of…",
+  opts: ["Neutrons", "Protons", "Shells", "Isotopes"],
+  a: 1,
+  why: "Atomic number equals the number of protons in the nucleus."
+},
+{
+  subject: "Chemistry",
+  topic: "Acids, Bases and Salts",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "A solution with pH 3 is…",
+  opts: ["Acidic", "Neutral", "Alkaline", "Saturated"],
+  a: 0,
+  why: "A pH below 7 is acidic."
+},
+{
+  subject: "Chemistry",
+  topic: "Separation of Mixtures",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "Which method is best for separating the colours in ink?",
+  opts: ["Filtration", "Chromatography", "Decantation", "Sublimation"],
+  a: 1,
+  why: "Paper chromatography separates components based on their movement through a medium."
+},
+{
+  subject: "Use of English",
+  topic: "Synonyms and Antonyms",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "Choose the word nearest in meaning to 'abundant'.",
+  opts: ["Scarce", "Plentiful", "Tiny", "Empty"],
+  a: 1,
+  why: "Abundant means existing in large quantities; plentiful is a close synonym."
+},
+{
+  subject: "Use of English",
+  topic: "Concord (Subject–Verb Agreement)",
+  difficulty: "Medium",
+  source: "StudySpace Original",
+  q: "Choose the correct option: Neither the teacher nor the students ___ late.",
+  opts: ["was", "is", "were", "has"],
+  a: 2,
+  why: "With neither…nor, the verb agrees with the nearer subject: students."
+},
+{
+  subject: "Use of English",
+  topic: "Oral English – Consonant Sounds",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "Which word contains the /ʃ/ sound?",
+  opts: ["Ship", "Sip", "Chip", "Zip"],
+  a: 0,
+  why: "The initial sound in 'ship' is /ʃ/."
+},
 ];
 async function loadData(){try{const r=await fetch("syllabus.json");syllabus=await r.json()}catch(e){syllabus={}}}
 
