@@ -2066,7 +2066,7 @@ Object.entries(syllabus)
     selectedSubjects().includes(n) &&
     (subj === "all" || subj === n)
   )
-.forEach(([n, arr]) => {let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><div>
+$("#topicResults").innerHTML=html||'<div class="empty">No matching topics. Try another search or filter.</div>';let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><div>
   <h4>${esc(x.topic)}</h4>
   <p>${esc(x.detail)}</p>
 
