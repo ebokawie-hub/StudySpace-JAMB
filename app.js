@@ -2202,10 +2202,11 @@ function cbtView() {
     </p>
   `;
 
-  $$("[data-quiz]").forEach(el => {
-    el.onclick = () => startQuiz(el.dataset.quiz);
-  });
+$$("[data-quiz]").forEach(el => {
+  el.onclick = () => showTopicPractice(el.dataset.quiz);
+});
 }
+
 
 function startQuiz(subject) {
   const qs = questionBank.filter(
@@ -2227,7 +2228,79 @@ function startQuiz(subject) {
 
   showQuestion();
 }
+function showTopicPractice(subject) {
+  const syllabusTopics = syllabus[subject] || [];
 
+  const topics = syllabusTopics.map(item =>
+    typeof item === "string" ? item : item.topic
+  ).filter(Boolean);
+
+  $("#view").innerHTML = `
+    <div class="section-head">
+      <div>
+        <span class="pill">TOPIC PRACTICE</span>
+        <h2 style="margin-top:12px">${esc(subject)}</h2>
+        <p class="muted">
+          Choose a syllabus topic to begin practising.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid subject-grid">
+      ${topics.map(topic => {
+        const count = questionBank.filter(
+          q => q.subject === subject && q.topic === topic
+        ).length;
+
+        return `
+          <button
+            class="subject-card"
+            data-topic="${esc(topic)}"
+            style="text-align:left"
+            ${count === 0 ? "disabled" : ""}
+          >
+            <span class="pill">
+              ${count} ${count === 1 ? "question" : "questions"}
+            </span>
+
+            <h3 style="margin-top:13px">
+              ${esc(topic)}
+            </h3>
+
+            <p>
+              ${count ? "Start practising →" : "Questions coming soon"}
+            </p>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  $$("[data-topic]").forEach(el => {
+    el.onclick = () =>
+      startTopicQuiz(subject, el.dataset.topic);
+  });
+}
+function startTopicQuiz(subject, topic) {
+  const qs = questionBank.filter(
+    q => q.subject === subject && q.topic === topic
+  );
+
+  if (!qs.length) {
+    toast("Questions for this topic are coming soon.");
+    return;
+  }
+
+  quiz = {
+    subject: subject + " · " + topic,
+    qs,
+    i: 0,
+    answers: {},
+    submitted: false
+  };
+
+  showQuestion();
+}
 function showQuestion(){let q=quiz.qs[quiz.i];if(!q){quiz=null;cbtView();return}let selected=quiz.answers[quiz.i];$("#view").innerHTML=`<div class="quiz-card"><div class="quiz-top"><span>${esc(quiz.subject)} · Practice</span><span>Question ${quiz.i+1} of ${quiz.qs.length}</span></div><div class="bar"><i style="width:${(quiz.i+1)/quiz.qs.length*100}%"></i></div><div style="margin:14px 0 10px;color:var(--purple);font-weight:700;font-size:13px">
   TOPIC: ${esc(q.topic || "Topic not assigned")}
 </div>
