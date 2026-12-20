@@ -105,7 +105,16 @@ function subjectSelectOptions(){return selectedSubjects().map(n=>`<option>${esc(
 function subjectColour(n){return colors[n]||["#eeeaff","#6558d3","✦"]}
 
 const questionBank=[
-{subject:"Mathematics",q:"If 3x + 5 = 20, what is x?",opts:["3","5","7","8"],a:1,why:"Subtract 5 from both sides, then divide by 3."},
+{subject:"Mathematics",q:"If {
+  subject: "Mathematics",
+  topic: "Number bases / Modular arithmetic",
+  difficulty: "Easy",
+  source: "StudySpace Original",
+  q: "If 3x + 5 = 20, what is x?",
+  opts: ["3", "5", "7", "8"],
+  a: 1,
+  why: "Subtract 5 from both sides, then divide by 3."
+},
 {subject:"Mathematics",q:"What is the gradient of the line joining (1, 2) and (3, 6)?",opts:["1","2","3","4"],a:1,why:"Gradient = (6 − 2) / (3 − 1) = 2."},
 {subject:"Mathematics",q:"What is the probability of getting a head when a fair coin is tossed once?",opts:["1/4","1/3","1/2","1"],a:2,why:"There is one favourable outcome among two equally likely outcomes."},
 {subject:"Physics",q:"The SI unit of force is the…",opts:["Joule","Watt","Newton","Pascal"],a:2,why:"Force is measured in newtons (N)."},
