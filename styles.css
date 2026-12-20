@@ -6520,3 +6520,43 @@ body.performance-mode .cbt-nav-links {
     font-size: 12px;
   }
 }
+.recommended-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.recommended-area > span {
+  flex: 1;
+  min-width: 130px;
+}
+
+.recommended-area select {
+  flex-shrink: 0;
+  max-width: 145px;
+  border-radius: 8px;
+}
+
+.recommended-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .recommended-area {
+    align-items: flex-start;
+  }
+
+  .recommended-area > span {
+    flex-basis: 100%;
+  }
+
+  .recommended-area select {
+    width: 100%;
+    max-width: none;
+  }
+}
