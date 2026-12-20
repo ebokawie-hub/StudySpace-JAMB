@@ -1994,6 +1994,36 @@ function subjectsView(){
  });
  $("#saveSubjects").onclick=()=>{if(selectedSubjects().length!==4){toast("Please select exactly four subjects");return;}state.selectedSubjects=selectedSubjects();save();render();toast("Your four subjects have been saved")};
 }
+const recommendedStudyAreas = {
+  "Use of English": {
+    "A. Comprehension / Summary": [
+      "Main ideas and topic sentences",
+      "Supporting details",
+      "Inference and implied meaning",
+      "Writer's tone, mood and attitude",
+      "Figures of speech and idiomatic expressions",
+      "Summary and synthesis"
+    ],
+
+    "B. Lexis and Structure": [
+      "Synonyms and antonyms",
+      "Homonyms and word meanings",
+      "Concord and grammatical agreement",
+      "Tenses and sentence patterns",
+      "Idioms and figurative expressions",
+      "Punctuation and spelling"
+    ],
+
+    "C. Oral Forms": [
+      "Vowel sounds",
+      "Consonant sounds",
+      "Monophthongs and diphthongs",
+      "Rhymes and homophones",
+      "Word stress",
+      "Intonation and emphatic stress"
+    ]
+  }
+};
 
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
@@ -2036,7 +2066,28 @@ Object.entries(syllabus)
     selectedSubjects().includes(n) &&
     (subj === "all" || subj === n)
   )
-.forEach(([n, arr]) => {let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><input type="checkbox" data-topic="${esc(key)}" ${status==="Completed"?"checked":""} aria-label="Mark ${esc(x.topic)} complete"><div><h4>${esc(x.topic)}</h4><p>${esc(x.detail)}</p></div><select class="status-select field" data-status="${esc(key)}" style="min-width:125px;padding:7px"><option ${status==="Not started"?"selected":""}>Not started</option><option ${status==="In progress"?"selected":""}>In progress</option><option ${status==="Completed"?"selected":""}>Completed</option></select></div>`}).join("")}</div>`});let remote=selectedSubjects().filter(n=>(syllabus[n]||[]).length===0&&(subj==="all"||subj===n));
+.forEach(([n, arr]) => {let rows=arr.filter(x=>(x.topic+" "+x.detail).toLowerCase().includes(q)&&(st==="all"||(state.progress[n+"|"+x.topic]||"Not started")===st));if(!rows.length)return;html+=`<div class="section-head"><h2>${esc(n)}</h2><span class="muted">${subjectStats(n).pct}% complete</span></div><div class="topic-list">${rows.map(x=>{let key=n+"|"+x.topic,status=state.progress[key]||"Not started";return `<div class="topic-card"><input type="checkbox" data-topic="${esc(key)}" ${status==="Completed"?"checked":""} aria-label="Mark ${esc(x.topic)} complete"><div>
+  <h4>${esc(x.topic)}</h4>
+  <p>${esc(x.detail)}</p>
+
+  ${
+    (recommendedStudyAreas[n] || {})[x.topic]
+      ? `
+        <div class="recommended-areas">
+          <p style="color:var(--purple);font-weight:700;margin-top:12px">
+            ✦ RECOMMENDED STUDY AREAS
+          </p>
+
+          ${(recommendedStudyAreas[n][x.topic] || []).map(area => `
+            <div class="recommended-area">
+              <span>${esc(area)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `
+      : ""
+  }
+</div><select class="status-select field" data-status="${esc(key)}" style="min-width:125px;padding:7px"><option ${status==="Not started"?"selected":""}>Not started</option><option ${status==="In progress"?"selected":""}>In progress</option><option ${status==="Completed"?"selected":""}>Completed</option></select></div>`}).join("")}</div>`});let remote=selectedSubjects().filter(n=>(syllabus[n]||[]).length===0&&(subj==="all"||subj===n));
  if(remote.length)html+=remote.map(n=>`<div class="panel official-syllabus"><h3>${esc(n)}</h3><p class="muted">The in-app topic checklist for ${esc(n)} has not been added yet. This subject will appear here when its syllabus content is included in a future update.</p></div>`).join("");
  $("#topicResults").innerHTML=html||'<div class="empty">No matching topics. Try another search or filter.</div>';
 
