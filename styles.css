@@ -6560,3 +6560,30 @@ body.performance-mode .cbt-nav-links {
     max-width: none;
   }
 }
+/* REFINED OFFICIAL TOPIC CARD LAYOUT */
+
+.topic-card {
+  grid-template-columns: minmax(0, 1fr) 145px !important;
+  align-items: start;
+  gap: 16px;
+}
+
+.topic-card > div {
+  min-width: 0;
+}
+
+.topic-card > select {
+  width: 100%;
+  max-width: 145px;
+}
+
+@media (max-width: 600px) {
+  .topic-card {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .topic-card > select {
+    max-width: none;
+  }
+}
