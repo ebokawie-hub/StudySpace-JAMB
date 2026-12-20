@@ -2098,6 +2098,27 @@ function cbtView() {
   });
 }
 
+function startQuiz(subject) {
+  const qs = questionBank.filter(
+    q => q.subject === subject
+  );
+
+  if (!qs.length) {
+    toast("Questions for this subject are coming soon.");
+    return;
+  }
+
+  quiz = {
+    subject,
+    qs,
+    i: 0,
+    answers: {},
+    submitted: false
+  };
+
+  showQuestion();
+}
+
 function showQuestion(){let q=quiz.qs[quiz.i];if(!q){quiz=null;cbtView();return}let selected=quiz.answers[quiz.i];$("#view").innerHTML=`<div class="quiz-card"><div class="quiz-top"><span>${esc(quiz.subject)} · Practice</span><span>Question ${quiz.i+1} of ${quiz.qs.length}</span></div><div class="bar"><i style="width:${(quiz.i+1)/quiz.qs.length*100}%"></i></div><h2>${esc(q.q)}</h2>${q.opts.map((o,i)=>`<button class="option ${selected===i?"selected":""}" data-option="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}<div id="feedback"></div><div style="display:flex;justify-content:space-between;margin-top:19px"><button class="btn ghost" id="quitQuiz">Exit</button><button class="btn" id="nextQuestion" ${selected===undefined?"disabled":""}>${quiz.i===quiz.qs.length-1?"Finish quiz":"Next question →"}</button></div></div>`;
 $$("[data-option]").forEach(el=>el.onclick=()=>{quiz.answers[quiz.i]=+el.dataset.option;showQuestion()});$("#quitQuiz").onclick=()=>{quiz=null;cbtView()};$("#nextQuestion").onclick=()=>{if(quiz.i<quiz.qs.length-1){quiz.i++;showQuestion()}else finishQuiz()}}
 function finishQuiz(){let score=quiz.qs.filter((q,i)=>quiz.answers[i]===q.a).length;state.quizHistory.unshift({subject:quiz.subject,score,total:quiz.qs.length,date:new Date().toLocaleDateString()});save();$("#view").innerHTML=`<div class="quiz-card" style="text-align:center"><div style="font-size:42px">🎉</div><h2>Practice complete!</h2><div style="font:800 42px 'Plus Jakarta Sans';color:var(--purple)">${score}/${quiz.qs.length}</div><p class="muted">You answered ${Math.round(score/quiz.qs.length*100)}% correctly.</p>${quiz.qs.map((q,i)=>`<div class="quick-row" style="text-align:left"><span>${quiz.answers[i]===q.a?"✓":"✕"}</span><span>${esc(q.q)}<small style="display:block;color:#888">${esc(q.why)}</small></span></div>`).join("")}<button class="btn" id="again">Back to CBT practice</button></div>`;quiz=null;$("#again").onclick=cbtView}
