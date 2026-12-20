@@ -2093,6 +2093,13 @@ function renderTopics() {
             let key = n + "|" + x.topic;
             let status = state.progress[key] || "Not started";
             let areas = (recommendedStudyAreas[n] || {})[x.topic] || [];
+            let completedAreas = areas.filter(area =>
+  state.progress[`recommended|${n}|${x.topic}|${area}`] === "Completed"
+).length;
+
+let areaPercent = areas.length
+  ? Math.round((completedAreas / areas.length) * 100)
+  : 0;
 
             return `
               <div class="topic-card">
@@ -2105,6 +2112,19 @@ function renderTopics() {
                       <div class="recommended-heading">
                         ✦ RECOMMENDED STUDY AREAS
                       </div>
+                      <div class="recommended-progress">
+  <div class="recommended-progress-info">
+    <span>${completedAreas} of ${areas.length} completed</span>
+    <strong>${areaPercent}%</strong>
+  </div>
+
+  <div class="recommended-progress-track">
+    <div
+      class="recommended-progress-fill"
+      style="width:${areaPercent}%"
+    ></div>
+  </div>
+</div>
 
                       ${areas.map(area => {
                         const areaKey = `recommended|${n}|${x.topic}|${area}`;
