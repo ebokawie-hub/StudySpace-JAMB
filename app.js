@@ -2249,8 +2249,287 @@ const recommendedStudyAreas = {
       "Supporting interpretations with textual evidence",
       "Comparing literary texts and their techniques"
     ]
+
+  },
+
+  "Biology": {
+    "Living Organisms": [
+      "Characteristics of living and non-living things",
+      "Differences between plant and animal cells",
+      "Cell structures and their functions",
+      "Levels of organization in living organisms",
+      "Differences between cells, tissues, organs and systems"
+    ],
+
+    "Evolution Among Organisms": [
+      "Characteristics of Monera and bacteria",
+      "Characteristics of Protista",
+      "Features of fungi",
+      "Classification of plant groups",
+      "Characteristics of invertebrates",
+      "Classification of vertebrates",
+      "Structural complexity and evolutionary relationships",
+      "Economic and environmental importance of organisms"
+    ],
+
+    "Structural, Functional and Behavioural Adaptations of Organisms": [
+      "Adaptive colouration and camouflage",
+      "Warning colouration and countershading",
+      "Behavioural adaptations in social animals",
+      "Hibernation and aestivation",
+      "Basking and territorial behaviour",
+      "Adaptations for feeding and obtaining food",
+      "Adaptations for protection and defence",
+      "Adaptations for temperature regulation and water conservation"
+    ],
+
+    "Internal Structure of a Flowering Plant and a Mammal": [
+      "Internal structure of plant roots",
+      "Internal structure of plant stems",
+      "Internal structure of leaves",
+      "Supporting tissues in flowering plants",
+      "Distribution and functions of xylem and phloem",
+      "Position of mammalian internal organs",
+      "Structure and arrangement of digestive, reproductive and excretory organs"
+    ],
+
+    "Nutrition": [
+      "Autotrophic and heterotrophic nutrition",
+      "Photosynthesis and its stages",
+      "Factors necessary for photosynthesis",
+      "Chemosynthesis",
+      "Holozoic, parasitic and saprophytic nutrition",
+      "Carnivorous plants and their feeding methods",
+      "Mineral requirements and deficiency symptoms in plants",
+      "Classes of food and their functions",
+      "Food tests for starch, reducing sugar, protein and fats",
+      "Balanced diet and nutritional deficiencies",
+      "Structure and functions of mammalian teeth",
+      "Mammalian alimentary canal and accessory organs",
+      "Digestion, absorption and assimilation",
+      "Digestive enzymes and their functions"
+    ],
+
+    "Transport": [
+      "Need for transportation in living organisms",
+      "Materials transported in plants and animals",
+      "Structure and functions of the mammalian heart",
+      "Arteries, veins and capillaries",
+      "Composition and functions of blood and lymph",
+      "Functions of major blood vessels",
+      "Plant vascular tissues: xylem and phloem",
+      "Diffusion and osmosis",
+      "Plasmolysis and turgidity",
+      "Transpiration pull and root pressure"
+    ],
+
+    "Respiration": [
+      "Meaning and importance of respiration",
+      "Aerobic and anaerobic respiration",
+      "Glycolysis and the Krebs cycle",
+      "ATP and energy release",
+      "Respiratory organs in plants and animals",
+      "Gaseous exchange in plants",
+      "Gaseous exchange in animals",
+      "Opening and closing of stomata",
+      "Fermentation in yeast",
+      "Economic importance of yeast"
+    ],
+
+    "Excretion": [
+      "Meaning and importance of excretion",
+      "Excretory structures in simple organisms",
+      "Flame cells and nephridia",
+      "Malpighian tubules and contractile vacuoles",
+      "Structure and functions of the mammalian kidney",
+      "Excretion through the lungs and skin",
+      "Excretory products of plants",
+      "Functions of stomata and lenticels in plant excretion"
+    ],
+
+    "Support and Movement": [
+      "Tropic movements in plants",
+      "Tactic and nastic movements",
+      "Sleep movements in plants",
+      "Plant responses to light, water, gravity and touch",
+      "Supporting tissues in plants",
+      "Exoskeleton and endoskeleton",
+      "Structure and functions of the mammalian skeleton",
+      "Types of joints and their functions",
+      "Support, protection and locomotion in animals"
+    ],
+
+    "Reproduction": [
+      "Asexual and sexual reproduction",
+      "Binary fission and budding",
+      "Natural vegetative propagation",
+      "Artificial vegetative propagation",
+      "Parts of a flower and their functions",
+      "Pollination and its types",
+      "Fertilization in flowering plants",
+      "Formation of fruits and seeds",
+      "Male and female mammalian reproductive organs",
+      "Fertilization and embryo development in mammals"
+    ],
+
+    "Growth": [
+      "Meaning and characteristics of growth",
+      "Conditions necessary for seed germination",
+      "Stages of seed germination",
+      "Epigeal germination",
+      "Hypogeal germination",
+      "Differences between epigeal and hypogeal germination"
+    ],
+
+    "Co-ordination and Control": [
+      "Central nervous system and its functions",
+      "Peripheral nervous system",
+      "Transmission of nerve impulses",
+      "Reflex actions and reflex arc",
+      "Voluntary and involuntary actions",
+      "Structure and functions of the sense organs",
+      "Animal endocrine glands and their hormones",
+      "Plant hormones and their functions",
+      "Homeostasis and body temperature regulation",
+      "Water and salt balance in organisms"
+    ],
+
+    "Factors Affecting the Distribution of Organisms": [
+      "Abiotic factors affecting distribution",
+      "Effects of temperature and rainfall",
+      "Effects of humidity and wind",
+      "Effects of soil and water conditions",
+      "Biotic factors affecting distribution",
+      "Effects of human activities on organisms",
+      "Ecological equipment used to measure environmental factors"
+    ],
+
+    "Symbiotic Interactions of Plants and Animals": [
+      "Meaning and examples of symbiosis",
+      "Parasitism and saprophytism",
+      "Mutualism and commensalism",
+      "Amensalism and cooperation",
+      "Competition and predation",
+      "Food chains and food webs",
+      "Trophic levels and energy flow",
+      "Carbon cycle",
+      "Water cycle",
+      "Nitrogen cycle and the role of bacteria"
+    ],
+
+    "Natural Habitats": [
+      "Meaning and types of natural habitats",
+      "Aquatic habitats and their characteristics",
+      "Terrestrial habitats",
+      "Arboreal habitats",
+      "Organisms found in different habitats",
+      "Structural adaptations to habitats",
+      "Relationships between organisms and their habitats"
+    ],
+
+    "Local (Nigerian) Biomes": [
+      "Characteristics of the tropical rainforest",
+      "Southern and northern Guinea savanna",
+      "Characteristics of the Sudan savanna",
+      "Desert biome",
+      "Montane forests and grasslands",
+      "Obudu, Jos and Mambilla Plateau environments",
+      "Distribution of Nigerian biomes"
+    ],
+
+    "The Ecology of Populations": [
+      "Meaning of population and population density",
+      "Population growth and overcrowding",
+      "Adaptations for survival",
+      "Intra-specific and inter-specific competition",
+      "Factors affecting population size",
+      "Biotic and abiotic population factors",
+      "Primary ecological succession",
+      "Secondary ecological succession",
+      "Stages of ecological succession"
+    ],
+
+    "Soil": [
+      "Characteristics of sandy, loamy and clayey soils",
+      "Soil structure and particle size",
+      "Soil porosity and capillarity",
+      "Humus and soil organisms",
+      "Organic and inorganic soil components",
+      "Soil air and water",
+      "Causes of loss of soil fertility",
+      "Methods of maintaining and improving soil fertility",
+      "Soil conservation practices"
+    ],
+
+    "Humans and Environment": [
+      "Common and endemic diseases",
+      "Disease-causing organisms and their vectors",
+      "Transmission and prevention of diseases",
+      "Vaccination and immunization",
+      "Drug abuse, addiction and prevention",
+      "Types and sources of environmental pollution",
+      "Effects and control of pollution",
+      "Sanitation and sewage disposal",
+      "Conservation of natural resources",
+      "Game reserves and national parks in Nigeria",
+      "Roles of national and international conservation agencies"
+    ],
+
+    "Variation in Population": [
+      "Meaning and types of variation",
+      "Continuous and discontinuous variation",
+      "Morphological variation",
+      "Physiological variation",
+      "Blood groups and their importance",
+      "Fingerprints and identity detection",
+      "Tongue rolling and PTC tasting",
+      "Applications of variation in medicine and crime detection"
+    ],
+
+    "Heredity": [
+      "Meaning of heredity and inheritance",
+      "Heritable and non-heritable characteristics",
+      "Structure and functions of chromosomes",
+      "DNA and transmission of hereditary information",
+      "Genes and inheritance",
+      "Genetic probability and simple genetic crosses",
+      "Sex determination",
+      "Applications of heredity in agriculture and medicine",
+      "Sex-linked characteristics",
+      "Inbreeding and outbreeding"
+    ],
+
+    "Biotechnology": [
+      "Meaning and principles of biotechnology",
+      "Applications in agriculture",
+      "Applications in medicine",
+      "Biotechnology in pharmaceutical production",
+      "Applications in the food industry",
+      "Genetic modification and its applications",
+      "Basic understanding of gene-related technologies"
+    ],
+
+    "Theories of Evolution": [
+      "Meaning of organic evolution",
+      "Lamarck's theory of evolution",
+      "Darwin's theory of evolution",
+      "Comparison of evolutionary theories",
+      "Contributions of Lamarck and Darwin",
+      "Adaptive changes and diversity of organisms"
+    ],
+
+    "Evidence of Evolution": [
+      "Fossil records as evidence of evolution",
+      "Comparative anatomy",
+      "Comparative physiology",
+      "Comparative embryology",
+      "Evolutionary trends in plants",
+      "Evolutionary trends in animals",
+      "Genetic studies and mutation as evidence of evolution"
+    ]
   }
 };
+
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
 
