@@ -6810,3 +6810,22 @@ body.performance-mode .cbt-nav-links {
     transition: none;
   }
 }
+/* STUDYSPACE STREAK DASHBOARD LAYOUT */
+
+.streak-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.streak-dashboard-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .streak-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
