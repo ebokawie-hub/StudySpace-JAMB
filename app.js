@@ -1008,8 +1008,12 @@ $("#view").innerHTML=`
     <small>Topics awaiting attention</small>
   </div>
 
-</div>
 
+<div class="grid two-col">
+
+  <section class="panel">
+    <div class="streak-header">
+      <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
         <small>${identity.symbol} ${identity.name}</small>
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
@@ -1059,8 +1063,6 @@ $("#view").innerHTML=`
 
 </div>
 
-<div class="section-head">
-  <h2>Your four subjects</h2>
   <button class="btn secondary" data-go="subjects">Change subjects</button>
 </div>
 
