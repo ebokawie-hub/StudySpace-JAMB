@@ -2022,9 +2022,235 @@ const recommendedStudyAreas = {
       "Word stress",
       "Intonation and emphatic stress"
     ]
+  },
+
+  "Arabic": {
+    "Comprehension": [
+      "Identifying main ideas and central themes",
+      "Finding supporting details in passages",
+      "Understanding the lessons and messages of passages",
+      "Choosing suitable titles for passages",
+      "Understanding Arabic vocabulary in context",
+      "Drawing conclusions from written passages"
+    ],
+
+    "Translation": [
+      "Arabic-to-English word translation",
+      "English-to-Arabic word translation",
+      "Translating simple Arabic sentences",
+      "Translating phrases accurately",
+      "Understanding and translating idiomatic expressions",
+      "Preserving meaning when translating between languages"
+    ],
+
+    "Grammar": [
+      "Demonstrative and relative pronouns",
+      "Gender and noun classification",
+      "Singular, dual and plural forms",
+      "Construct phrases and sentence structures",
+      "Adjectives, conjunctions and prepositions",
+      "Verb types and tenses",
+      "Modifiers and word derivatives",
+      "Conditional sentences and numerals",
+      "Active and passive voice",
+      "Subject, predicate and accusative nouns"
+    ],
+
+    "Composition": [
+      "Writing short compositions in Arabic",
+      "Writing about education and culture",
+      "Writing about health and current affairs",
+      "Writing about politics and the economy",
+      "Writing about sports and familiar subjects",
+      "Using appropriate Arabic vocabulary",
+      "Using idioms and organising ideas clearly"
+    ],
+
+    "Arabic Literature": [
+      "Understanding prescribed Arabic literary texts",
+      "Identifying themes and central messages",
+      "Studying literary authors and their backgrounds",
+      "Understanding the historical and cultural contexts of texts",
+      "Appreciating Arabic prose",
+      "Appreciating Arabic poetry",
+      "Understanding language and literary expression"
+    ]
+  },
+  
+  "Hausa": {
+    "Harshe (Language)": [
+      "Reading and understanding Hausa passages",
+      "Writing clear Hausa sentences",
+      "Hausa sounds and pronunciation",
+      "Hausa vocabulary and word meanings",
+      "Word formation and derivation",
+      "Nouns, verbs and other word classes",
+      "Hausa grammar and sentence structure",
+      "Morphology and syntax",
+      "Translation from English to Hausa",
+      "Translation from Hausa to English"
+    ],
+
+    "Al’adu (Culture)": [
+      "Hausa peoples and communities",
+      "Customs and traditional practices",
+      "Hausa beliefs and values",
+      "Family and social institutions",
+      "Traditional occupations and economic activities",
+      "Festivals and cultural celebrations",
+      "Community life and social relationships",
+      "The importance of preserving Hausa culture"
+    ],
+
+    "Adabi (Literature)": [
+      "Forms of oral Hausa literature",
+      "Forms of written Hausa literature",
+      "Hausa prose and its features",
+      "Hausa poetry and its features",
+      "Hausa drama and its features",
+      "Themes and messages in literary works",
+      "Literary styles and techniques",
+      "Appreciation of prescribed Hausa texts"
+    ]
+  },
+
+  "Yoruba": {
+    "Èdè (Language)": [
+      "Reading and understanding Yoruba passages",
+      "Yoruba vocabulary and word meanings",
+      "Parts of speech and their functions",
+      "Nouns, verbs, adjectives and pronouns",
+      "Sentence construction and grammatical structure",
+      "Word formation and derivation",
+      "Yoruba proverbs and idiomatic expressions",
+      "Translation between Yoruba and English",
+      "Correct spelling and written expression"
+    ],
+
+    "Lítíréṣọ̀ (Literature)": [
+      "Forms of oral Yoruba literature",
+      "Forms of written Yoruba literature",
+      "Yoruba folktales and traditional stories",
+      "Yoruba poetry and its features",
+      "Yoruba drama and its features",
+      "Themes and messages in literary works",
+      "Literary devices and techniques",
+      "Appreciation of prescribed Yoruba texts"
+    ],
+
+    "Àṣà (Culture)": [
+      "Yoruba origins and historical background",
+      "Family structure and social organisation",
+      "Yoruba traditional beliefs and values",
+      "Marriage and naming ceremonies",
+      "Festivals and cultural celebrations",
+      "Traditional occupations and crafts",
+      "Food, clothing and traditional lifestyles",
+      "Greetings, respect and social conduct",
+      "Yoruba customs and traditional institutions"
+     ]
+  },
+
+  "French": {
+    "Written Comprehension in French": [
+      "Identifying main ideas in French passages",
+      "Finding supporting details",
+      "Understanding vocabulary in context",
+      "Identifying the writer's message and intention",
+      "Drawing conclusions from written texts",
+      "Understanding short dialogues and notices"
+    ],
+
+    "Principles Governing the Structure and Use of Written French": [
+      "French nouns and gender",
+      "Articles and determiners",
+      "Subject and object pronouns",
+      "Adjectives and agreement",
+      "Verb conjugation and tenses",
+      "Negation and question formation",
+      "Prepositions and conjunctions",
+      "Sentence construction and word order"
+    ],
+
+    "Workings of French Sounds": [
+      "French vowels and consonants",
+      "Nasal vowels",
+      "French accent marks",
+      "Silent letters",
+      "Liaison and enchaînement",
+      "Syllables and word stress",
+      "Pronunciation of common French words"
+    ],
+
+    "Culture and Civilization": [
+      "French-speaking countries and communities",
+      "French customs and traditions",
+      "Family and social life",
+      "Education in French-speaking societies",
+      "Food and everyday lifestyles",
+      "Festivals and cultural celebrations",
+      "French history and notable cultural landmarks",
+      "Francophone contributions to arts and society"
+     ]
+  },
+
+  "Literature in English": {
+    "Drama": [
+      "Elements and features of drama",
+      "Plot structure and dramatic conflict",
+      "Characterisation and character relationships",
+      "Dialogue, monologue and soliloquy",
+      "Setting, atmosphere and stage directions",
+      "Themes and messages in plays",
+      "Tragedy, comedy and tragicomedy",
+      "Dramatic irony and other dramatic techniques"
+    ],
+
+    "Prose": [
+      "Types and features of prose",
+      "Plot development and narrative structure",
+      "Characterisation and character development",
+      "Setting and atmosphere",
+      "Narrative point of view",
+      "Themes and central messages",
+      "Language, style and imagery",
+      "Conflict and relationships in novels"
+    ],
+
+    "Poetry": [
+      "Types and forms of poetry",
+      "Poetic structure and stanza arrangement",
+      "Rhyme scheme and rhythm",
+      "Figures of speech and imagery",
+      "Tone, mood and voice",
+      "Themes and central ideas",
+      "Sound devices and their effects",
+      "Understanding and interpreting poems"
+    ],
+
+    "General Literary Principles and Terms": [
+      "Plot and subplot",
+      "Character and characterisation",
+      "Setting and atmosphere",
+      "Theme and subject matter",
+      "Style and diction",
+      "Irony, symbolism and satire",
+      "Imagery and figures of speech",
+      "Literary genres and their features"
+    ],
+
+    "Literary Appreciation": [
+      "Identifying themes in literary texts",
+      "Analysing characters and their actions",
+      "Explaining the significance of setting",
+      "Interpreting figurative language",
+      "Understanding tone and mood",
+      "Explaining the writer's purpose",
+      "Supporting interpretations with textual evidence",
+      "Comparing literary texts and their techniques"
+    ]
   }
 };
-
 function syllabusView(){
 $("#view").innerHTML=`<div class="section-head"><div><h2>Track every syllabus topic</h2><p class="muted">Choose a status as you study. Your changes save automatically.</p></div><span class="pill">${completed()}/${allTopics()} completed</span></div><div class="toolbar"><select class="field" id="subjectFilter"><option value="all">All subjects</option>${selectedSubjects().map(n=>`<option>${esc(n)}</option>`).join("")}</select><select class="field" id="statusFilter"><option value="all">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select><input class="field search" id="topicSearch" placeholder="Search topics or subtopics…"></div><div id="topicResults"></div>`;
 
