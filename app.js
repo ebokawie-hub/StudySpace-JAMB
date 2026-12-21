@@ -1011,7 +1011,7 @@ $("#view").innerHTML=`
 
 <div class="grid streak-dashboard-grid">
 
-  <section class="panel">
+  <section class="panel streak-panel">
     <div class="streak-header">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
@@ -1028,21 +1028,6 @@ $("#view").innerHTML=`
       ✨ Change My Streak Identity
     </button>
   </section>
-
-  ${!state.streakIdentitySetupComplete ? `
-    <section class="panel streak-identity-setup">
-      <h2>Choose Your Streak Identity ✨</h2>
-      <p>How many topics would you like to complete daily to build your streak?</p>
-
-      <div class="streak-choice-buttons">
-        ${[1, 2, 3, 4, 5].map(n => `
-          <button onclick="setStreakGoal(${n})">
-            ${n} topic${n === 1 ? "" : "s"}
-          </button>
-        `).join("")}
-      </div>
-    </section>
-  ` : ""}
 
   <section class="panel daily-goal-panel">
     <div class="section-head">
@@ -1063,8 +1048,25 @@ $("#view").innerHTML=`
 
 </div>
 
+${!state.streakIdentitySetupComplete ? `
+  <section class="panel streak-identity-setup">
+    <h2>Choose Your Streak Identity ✨</h2>
+    <p>How many topics would you like to complete daily to build your streak?</p>
+
+    <div class="streak-choice-buttons">
+      ${[1, 2, 3, 4, 5].map(n => `
+        <button onclick="setStreakGoal(${n})">
+          ${n} topic${n === 1 ? "" : "s"}
+        </button>
+      `).join("")}
+    </div>
+  </section>
+` : ""}
+
+<div style="margin-top:16px">
   <button class="btn secondary" data-go="subjects">Change subjects</button>
 </div>
+
 
 <div class="grid subject-grid">
 ${subjectSummaries.map(({ name, stats: s, colour: c }) => {
