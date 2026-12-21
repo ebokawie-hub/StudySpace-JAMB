@@ -1009,7 +1009,7 @@ $("#view").innerHTML=`
   </div>
 
 
-<div class="grid two-col">
+<div class="grid streak-dashboard-grid">
 
   <section class="panel">
     <div class="streak-header">
