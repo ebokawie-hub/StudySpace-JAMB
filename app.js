@@ -801,19 +801,26 @@ const subjects = selectedSubjects();
 
 let total = 0;
 let done = 0;
+let inProgress = 0;
+let notStarted = 0;
 
 const subjectSummaries = subjects.map(name => {
   const topics = syllabus[name] || [];
   let subjectDone = 0;
 
+
   for (const topic of topics) {
-    if (
-      state.progress[name + "|" + topic.topic] === "Completed"
-    ) {
+    const status =
+      state.progress[name + "|" + topic.topic] || "Not started";
+
+    if (status === "Completed") {
       subjectDone++;
+    } else if (status === "In progress") {
+      inProgress++;
+    } else {
+      notStarted++;
     }
   }
-
   total += topics.length;
   done += subjectDone;
 
@@ -967,10 +974,10 @@ $("#view").innerHTML=`
       <span class="label">Overall completion</span>
       <span class="stat-icon">✦</span>
     </div>
-    <strong>${percentage}%</strong>
+    <strong>${pct}%</strong>
     <small>${done} of ${total} topics completed</small>
     <div class="stat-mini-track">
-      <div class="stat-mini-fill" style="width:${percentage}%"></div>
+      <div class="stat-mini-fill" style="width:${pct}%"></div>
     </div>
   </div>
 
