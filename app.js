@@ -959,15 +959,50 @@ $("#view").innerHTML=`
   </div>
 
 </section>
-<div class="grid stats"><div class="stat"><span class="label">Overall syllabus progress</span><strong>${pct}%</strong><small>${done} of ${total} topics completed</small></div><div class="stat"><span class="label">Study tasks</span><strong>${state.tasks.filter(t=>t.done).length}/${state.tasks.length}</strong><small>Tasks completed</small></div><div class="stat"><span class="label">Notes saved</span><strong>${state.notes.length}</strong><small>Your personal study notes</small></div><div class="stat"><span class="label">CBT attempts</span><strong>${state.quizHistory.length}</strong><small>Practice sessions completed</small></div></div>
 
-<div class="grid two-col streak-goal-grid">
+<div class="grid stats">
 
-  <section class="panel streak-panel awakening-${awakeningStage}">
-    <span class="streak-edge-light" aria-hidden="true"></span>
+  <div class="stat stat-overall">
+    <div class="stat-top">
+      <span class="label">Overall completion</span>
+      <span class="stat-icon">✦</span>
+    </div>
+    <strong>${percentage}%</strong>
+    <small>${done} of ${total} topics completed</small>
+    <div class="stat-mini-track">
+      <div class="stat-mini-fill" style="width:${percentage}%"></div>
+    </div>
+  </div>
 
-    <div class="streak-heading">
-      <div>
+  <div class="stat stat-completed">
+    <div class="stat-top">
+      <span class="label">Completed</span>
+      <span class="stat-icon">✓</span>
+    </div>
+    <strong>${done}</strong>
+    <small>Topics mastered</small>
+  </div>
+
+  <div class="stat stat-progress">
+    <div class="stat-top">
+      <span class="label">In progress</span>
+      <span class="stat-icon">◷</span>
+    </div>
+    <strong>${inProgress}</strong>
+    <small>Topics you're studying</small>
+  </div>
+
+  <div class="stat stat-pending">
+    <div class="stat-top">
+      <span class="label">Not started</span>
+      <span class="stat-icon">◎</span>
+    </div>
+    <strong>${notStarted}</strong>
+    <small>Topics awaiting attention</small>
+  </div>
+
+</div>
+
         <span class="eyebrow">YOUR STUDY STREAK</span>
         <small>${identity.symbol} ${identity.name}</small>
         <h2>🔥 ${streak} day${streak === 1 ? "" : "s"}</h2>
