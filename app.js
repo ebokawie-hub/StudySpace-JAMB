@@ -853,6 +853,17 @@ const awakeningLevel = streak === 0 ? 0
   : streak < 30 ? 4
   : streak < 60 ? 5
   : 6;
+  const streakRanks = [
+  "Dormant",
+  "First Spark",
+  "Growing Flame",
+  "Strong Flame",
+  "Blazing Flame",
+  "Legendary Flame",
+  "Eternal Flame"
+];
+
+const streakRank = streakRanks[awakeningLevel];
 let streakMessage =
   streak === 0 ? "Your journey starts today. 🌱" :
   streak === 1 ? "A great start. Keep the momentum!" :
@@ -1022,7 +1033,7 @@ $("#view").innerHTML=`
     <div class="streak-header">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
-        <small>${identity.symbol} ${identity.name}</small>
+        <small>${identity.symbol} ${identity.name} · ${streakRank}</small>
         <h2>${streak} day${streak === 1 ? "" : "s"}</h2>
       </div>
       <span class="streak-flame">🔥</span>
