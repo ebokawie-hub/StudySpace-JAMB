@@ -846,10 +846,13 @@ let todayCount = getTodayCompletedTopics();
 let goal = state.dailyGoal || 3;
   let identity = getStreakIdentity(goal); 
 let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
-  const awakeningLevel = todayCount === 0 ? 0
-  : todayCount === 1 ? 1
-  : todayCount === 2 ? 2
-  : 3;
+const awakeningLevel = streak === 0 ? 0
+  : streak < 3 ? 1
+  : streak < 7 ? 2
+  : streak < 14 ? 3
+  : streak < 30 ? 4
+  : streak < 60 ? 5
+  : 6;
 let streakMessage =
   streak === 0 ? "Your journey starts today. 🌱" :
   streak === 1 ? "A great start. Keep the momentum!" :
