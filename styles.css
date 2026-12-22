@@ -6829,3 +6829,54 @@ body.performance-mode .cbt-nav-links {
     grid-template-columns: 1fr;
   }
 }
+/* Blazing Flame — 14 to 29 days */
+.streak-panel.awakening-4 {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 190, 50, 0.42), transparent 55%),
+    linear-gradient(135deg, #482615, #17130f);
+  border-color: rgba(255, 190, 65, 0.7);
+  box-shadow: 0 0 38px rgba(255, 140, 20, 0.28);
+}
+
+/* Legendary Flame — 30 to 59 days */
+.streak-panel.awakening-5 {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 210, 80, 0.5), transparent 58%),
+    linear-gradient(135deg, #533014, #19120c);
+  border-color: rgba(255, 205, 85, 0.8);
+  box-shadow: 0 0 45px rgba(255, 160, 30, 0.35);
+}
+
+/* Eternal Flame — 60+ days */
+.streak-panel.awakening-6 {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 225, 130, 0.62), transparent 60%),
+    linear-gradient(135deg, #614016, #211509);
+  border-color: rgba(255, 220, 120, 0.9);
+  box-shadow:
+    0 0 50px rgba(255, 175, 40, 0.4),
+    inset 0 0 28px rgba(255, 200, 80, 0.1);
+}
+
+.streak-panel.awakening-4 .streak-flame,
+.streak-panel.awakening-5 .streak-flame,
+.streak-panel.awakening-6 .streak-flame {
+  filter: none;
+  opacity: 1;
+}
+/* Advanced flame badge progression */
+
+.streak-panel.awakening-4 .streak-flame {
+  background: linear-gradient(145deg, #ffb347, #e85d04);
+  box-shadow: 0 0 28px rgba(255, 150, 30, 0.35);
+}
+
+.streak-panel.awakening-5 .streak-flame {
+  background: linear-gradient(145deg, #ffe08a, #ff8c00);
+  box-shadow: 0 0 38px rgba(255, 190, 50, 0.5);
+}
+
+.streak-panel.awakening-6 .streak-flame {
+  background: linear-gradient(145deg, #fff0b3, #ff9d00, #e85d04);
+  box-shadow: 0 0 48px rgba(255, 205, 90, 0.65);
+}
