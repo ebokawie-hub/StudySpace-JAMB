@@ -549,14 +549,14 @@
   z-index: -1;
 }
 
-.streak-heading {
+.streak-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.streak-heading h2 {
+.streak-header h2 {
   margin: 8px 0 0;
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 900;
