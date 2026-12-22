@@ -853,15 +853,15 @@ const awakeningLevel = streak === 0 ? 0
   : streak < 30 ? 4
   : streak < 60 ? 5
   : 6;
-  const streakRanks = [
+const streakRanks = [
   "Dormant",
   "First Spark",
   "Growing Flame",
-  "Strong Flame",
-  "Blazing Flame",
+  "Thunder Flame",
+  "Volcanic Flame",
   "Legendary Flame",
   "Eternal Flame"
-];
+];;
 
 const streakRank = streakRanks[awakeningLevel];
 let streakMessage =
@@ -1039,7 +1039,7 @@ $("#view").innerHTML=`
   <small>DAY${streak === 1 ? "" : "S"}</small>
 </h2>
       </div>
-      <span class="streak-flame">🔥</span>
+      <span class="streak-flame" aria-hidden="true"></span>
     </div>
 
     <p>${streakMessage}</p>
