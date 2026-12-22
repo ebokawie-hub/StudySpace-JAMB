@@ -861,15 +861,18 @@ const streakRanks = [
   "Volcanic Flame",
   "Legendary Flame",
   "Eternal Flame"
-];;
+];
 
 const streakRank = streakRanks[awakeningLevel];
-let streakMessage =
-  streak === 0 ? "Your journey starts today. 🌱" :
-  streak === 1 ? "A great start. Keep the momentum!" :
-  streak <= 3 ? "You're building a habit! 💪" :
-  streak <= 6 ? "Your consistency is catching fire! 🔥" :
-  "You're unstoppable. Keep that streak alive! 🚀";
+let streakMessage = [
+  "Your journey starts today. 🌱",
+  "Your first spark has awakened. Keep going!",
+  "Your flame is growing stronger every day! 🔥",
+  "Thunder answers your consistency. ⚡",
+  "Your determination burns like a volcano! 🌋",
+  "Your legendary flame is becoming unstoppable! ✨",
+  "Your eternal flame shines with extraordinary consistency! 👑"
+][awakeningLevel];
  let awakeningStage =
   todayCount >= goal ? 3 :
   todayCount >= Math.ceil(goal * 0.66) ? 2 :
