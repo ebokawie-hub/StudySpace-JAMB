@@ -846,6 +846,10 @@ let todayCount = getTodayCompletedTopics();
 let goal = state.dailyGoal || 3;
   let identity = getStreakIdentity(goal); 
 let goalPct = Math.min(100, Math.round(todayCount / goal * 100));
+  const awakeningLevel = todayCount === 0 ? 0
+  : todayCount === 1 ? 1
+  : todayCount === 2 ? 2
+  : 3;
 let streakMessage =
   streak === 0 ? "Your journey starts today. 🌱" :
   streak === 1 ? "A great start. Keep the momentum!" :
@@ -1011,7 +1015,7 @@ $("#view").innerHTML=`
 </div>
 
 <div class="grid streak-dashboard-grid">
-  <section class="panel streak-panel">
+<section class="panel streak-panel awakening-${awakeningLevel}">
     <div class="streak-header">
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
