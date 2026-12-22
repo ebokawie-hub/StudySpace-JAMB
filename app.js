@@ -1034,7 +1034,10 @@ $("#view").innerHTML=`
       <div>
         <span class="eyebrow">YOUR STUDY STREAK</span>
         <small>${identity.symbol} ${identity.name} · ${streakRank}</small>
-        <h2>${streak} day${streak === 1 ? "" : "s"}</h2>
+      <h2 class="streak-count">
+  <span>${streak}</span>
+  <small>DAY${streak === 1 ? "" : "S"}</small>
+</h2>
       </div>
       <span class="streak-flame">🔥</span>
     </div>
