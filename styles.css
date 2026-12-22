@@ -6946,3 +6946,38 @@ body:not(.dark-theme) .streak-panel.awakening-6 {
 body:not(.dark-theme) .streak-panel .streak-flame {
   color: #e85d04;
 }
+/* CLEAR STREAK COUNT AND DAYS LABEL */
+
+.streak-panel .streak-count {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 12px 0 4px;
+  color: #352719 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.streak-panel .streak-count > span {
+  color: #352719;
+  font-size: clamp(2.5rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.streak-panel .streak-count small {
+  color: #a45b16 !important;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 1 !important;
+}
+
+body.dark-theme .streak-panel .streak-count,
+body.dark-theme .streak-panel .streak-count > span {
+  color: #fff3d6 !important;
+}
+
+body.dark-theme .streak-panel .streak-count small {
+  color: #ffbd62 !important;
+}
