@@ -1008,9 +1008,9 @@ $("#view").innerHTML=`
     <small>Topics awaiting attention</small>
   </div>
 
+</div>
 
 <div class="grid streak-dashboard-grid">
-
   <section class="panel streak-panel">
     <div class="streak-header">
       <div>
