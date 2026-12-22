@@ -6981,3 +6981,107 @@ body.dark-theme .streak-panel .streak-count > span {
 body.dark-theme .streak-panel .streak-count small {
   color: #ffbd62 !important;
 }
+/* =================================
+   STUDYSPACE — THUNDER FLAME
+   Awakening Level 3
+================================= */
+
+.streak-panel.awakening-3 {
+  background:
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(168, 85, 247, .28),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #17132d,
+      #211747 55%,
+      #11152b
+    ) !important;
+
+  border: 1px solid rgba(167, 139, 250, .65) !important;
+
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, .18),
+    0 12px 35px rgba(0, 0, 0, .2),
+    inset 0 1px rgba(255, 255, 255, .08) !important;
+}
+
+/* Electric energy across the card */
+.streak-panel.awakening-3::before {
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(192, 132, 252, .25),
+      transparent 55%
+    ) !important;
+}
+
+/* Thunder badge */
+.streak-panel.awakening-3 .streak-flame {
+  display: grid;
+  place-items: center;
+
+  background:
+    linear-gradient(145deg, #a855f7, #4f46e5) !important;
+
+  border: 1px solid rgba(221, 214, 254, .7) !important;
+
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, .5),
+    inset 0 1px 5px rgba(255, 255, 255, .3);
+
+  animation: thunderPulse 2.5s ease-in-out infinite;
+}
+
+.streak-panel.awakening-3 .streak-flame::before {
+  content: "⚡";
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 7px rgba(255,255,255,.65));
+}
+
+/* Thunder energy pulse */
+@keyframes thunderPulse {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(168, 85, 247, .35);
+  }
+
+  50% {
+    box-shadow:
+      0 0 27px rgba(168, 85, 247, .65),
+      0 0 42px rgba(99, 102, 241, .25);
+  }
+}
+
+/* Light theme version */
+body:not(.dark-theme) .streak-panel.awakening-3 {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(167, 139, 250, .25),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #f4efff, #e8e7ff) !important;
+
+  border: 1px solid #a78bfa !important;
+
+  box-shadow: 0 10px 28px rgba(91, 65, 160, .13) !important;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-count,
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-count > span {
+  color: #302052 !important;
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-count small,
+body:not(.dark-theme) .streak-panel.awakening-3 .streak-header small,
+body:not(.dark-theme) .streak-panel.awakening-3 > p {
+  color: #62518b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-panel.awakening-3 .streak-flame {
+    animation: none;
+  }
+}
