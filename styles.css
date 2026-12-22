@@ -6880,3 +6880,69 @@ body.performance-mode .cbt-nav-links {
   background: linear-gradient(145deg, #fff0b3, #ff9d00, #e85d04);
   box-shadow: 0 0 48px rgba(255, 205, 90, 0.65);
 }
+/* =====================================
+   STUDYSPACE — LIGHT THEME STREAK CARD
+===================================== */
+
+body:not(.dark-theme) .streak-panel {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(255, 170, 40, 0.13),
+      transparent 42%
+    ),
+    linear-gradient(135deg, #fffdf7, #fff8e9);
+
+  border: 1px solid rgba(218, 155, 55, 0.25);
+
+  box-shadow:
+    0 8px 25px rgba(130, 95, 35, 0.07),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+body:not(.dark-theme) .streak-header h2 {
+  color: #352719;
+  text-shadow: none;
+}
+
+body:not(.dark-theme) .streak-header small {
+  color: #80643d;
+}
+
+body:not(.dark-theme) .streak-panel > p {
+  color: #76634b;
+}
+
+body:not(.dark-theme) .streak-flame {
+  background: linear-gradient(145deg, #fff0c2, #ffd17a);
+  border: 1px solid rgba(225, 155, 40, 0.25);
+  box-shadow: 0 5px 18px rgba(225, 145, 30, 0.16);
+}
+
+/* Growing streak glow */
+
+body:not(.dark-theme) .streak-panel.awakening-2 {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 170, 40, 0.19), transparent 48%),
+    linear-gradient(135deg, #fffdf6, #fff5df);
+}
+
+body:not(.dark-theme) .streak-panel.awakening-3 {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 160, 30, 0.24), transparent 50%),
+    linear-gradient(135deg, #fffaf0, #ffefd0);
+}
+
+body:not(.dark-theme) .streak-panel.awakening-4,
+body:not(.dark-theme) .streak-panel.awakening-5,
+body:not(.dark-theme) .streak-panel.awakening-6 {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 160, 30, 0.3), transparent 52%),
+    linear-gradient(135deg, #fff9e9, #ffebbd);
+}
+
+/* Keep the flame readable */
+
+body:not(.dark-theme) .streak-panel .streak-flame {
+  color: #e85d04;
+}
