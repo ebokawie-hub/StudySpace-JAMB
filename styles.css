@@ -671,16 +671,23 @@
   box-shadow: 0 0 28px rgba(255, 107, 0, 0.16);
 }
 
-/* Fully awakened */
+/* THUNDER FLAME — AWAKENING LEVEL 3 */
 .streak-panel.awakening-3 {
   --awakening-glow: 1;
+
   background:
-    radial-gradient(circle at 80% 25%, rgba(255, 180, 50, 0.38), transparent 55%),
-    linear-gradient(135deg, #402416, #17130f);
-  border-color: rgba(255, 180, 65, 0.65);
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(168, 85, 247, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #21113f, #100d25 65%, #090817);
+
+  border: 1px solid rgba(167, 139, 250, 0.75);
+
   box-shadow:
-    0 0 35px rgba(255, 107, 0, 0.25),
-    inset 0 0 30px rgba(255, 107, 0, 0.08);
+    0 0 30px rgba(139, 92, 246, 0.28),
+    inset 0 0 35px rgba(124, 58, 237, 0.12);
 }
 
 .streak-panel.awakening-1 .streak-flame,
@@ -699,12 +706,74 @@
   opacity: 0.75;
   filter: sepia(1);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .streak-panel,
+  .streak-panel *,
+  .streak-panel::before,
   .streak-panel::after {
-    transition: none;
+    animation: none !important;
+    transition: none !important;
   }
+}
+/* THUNDER FLAME LIGHTNING EFFECT */
+
+.streak-panel.awakening-3::before {
+  content: "⚡";
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  font-size: 42px;
+  opacity: 0.75;
+  color: #c4b5fd;
+  filter: drop-shadow(0 0 12px #a78bfa);
+  animation: thunderPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes thunderPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+/* THUNDER FLAME BADGE */
+
+.streak-panel.awakening-3 .streak-flame {
+  filter:
+    drop-shadow(0 0 5px #a78bfa)
+    drop-shadow(0 0 12px #8b5cf6);
+
+  animation: thunderFlame 1.8s ease-in-out infinite;
+}
+
+@keyframes thunderFlame {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px #a78bfa);
+  }
+
+  50% {
+    transform: scale(1.12);
+    filter:
+      drop-shadow(0 0 10px #c4b5fd)
+      drop-shadow(0 0 18px #8b5cf6);
+  }
+}
+
+/* PERFORMANCE MODE — REDUCE THUNDER EFFECTS */
+
+body.performance-mode .streak-panel.awakening-3::before,
+body.performance-mode .streak-panel.awakening-3 .streak-flame {
+  animation: none !important;
+}
+
+body.performance-mode .streak-panel.awakening-3 {
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.15);
 }
 
 /* STUDYSPACE ACCOUNT DATA PROTECTION */
@@ -6829,41 +6898,184 @@ body.performance-mode .cbt-nav-links {
     grid-template-columns: 1fr;
   }
 }
-/* Blazing Flame — 14 to 29 days */
+/* VOLCANIC FLAME — AWAKENING LEVEL 4 */
+
 .streak-panel.awakening-4 {
-  background:
-    radial-gradient(circle at 80% 25%, rgba(255, 190, 50, 0.42), transparent 55%),
-    linear-gradient(135deg, #482615, #17130f);
-  border-color: rgba(255, 190, 65, 0.7);
-  box-shadow: 0 0 38px rgba(255, 140, 20, 0.28);
-}
+  position: relative;
+  overflow: hidden;
 
-/* Legendary Flame — 30 to 59 days */
-.streak-panel.awakening-5 {
   background:
-    radial-gradient(circle at 80% 25%, rgba(255, 210, 80, 0.5), transparent 58%),
-    linear-gradient(135deg, #533014, #19120c);
-  border-color: rgba(255, 205, 85, 0.8);
-  box-shadow: 0 0 45px rgba(255, 160, 30, 0.35);
-}
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 75, 20, 0.38),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 15% 100%,
+      rgba(255, 170, 0, 0.18),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #42150d, #1d0c0a 65%, #100807);
 
-/* Eternal Flame — 60+ days */
-.streak-panel.awakening-6 {
-  background:
-    radial-gradient(circle at 80% 25%, rgba(255, 225, 130, 0.62), transparent 60%),
-    linear-gradient(135deg, #614016, #211509);
-  border-color: rgba(255, 220, 120, 0.9);
+  border: 1px solid rgba(255, 105, 45, 0.8);
+
   box-shadow:
-    0 0 50px rgba(255, 175, 40, 0.4),
-    inset 0 0 28px rgba(255, 200, 80, 0.1);
+    0 0 35px rgba(255, 75, 20, 0.3),
+    inset 0 0 35px rgba(255, 100, 20, 0.12);
 }
-
 .streak-panel.awakening-4 .streak-flame,
 .streak-panel.awakening-5 .streak-flame,
 .streak-panel.awakening-6 .streak-flame {
   filter: none;
   opacity: 1;
 }
+/* VOLCANIC FLAME ENERGY */
+
+.streak-panel.awakening-4::before {
+  content: "🌋";
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 42px;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 12px rgba(255, 90, 20, 0.8));
+  animation: volcanicPulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.streak-panel.awakening-4 .streak-flame {
+  filter:
+    drop-shadow(0 0 7px #ff6b24)
+    drop-shadow(0 0 15px #ff3d00);
+}
+
+@keyframes volcanicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.13);
+    opacity: 1;
+  }
+}
+/* VOLCANIC FLAME ENERGY */
+
+.streak-panel.awakening-4::before {
+  content: "🌋";
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 42px;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 12px rgba(255, 90, 20, 0.8));
+  animation: volcanicPulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.streak-panel.awakening-4 .streak-flame {
+  filter:
+    drop-shadow(0 0 7px #ff6b24)
+    drop-shadow(0 0 15px #ff3d00);
+}
+
+@keyframes volcanicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.13);
+    opacity: 1;
+  }
+}
+body.performance-mode .streak-panel.awakening-4::before {
+  animation: none !important;
+}
+
+body.performance-mode .streak-panel.awakening-4 {
+  box-shadow: 0 0 12px rgba(255, 75, 20, 0.15);
+}
+/* LEGENDARY FLAME — AWAKENING LEVEL 5 */
+
+.streak-panel.awakening-5 {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 220, 120, 0.38),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 15% 100%,
+      rgba(218, 165, 32, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(135deg, #49300e, #211606 60%, #110d08);
+
+  border: 1px solid rgba(255, 215, 120, 0.85);
+
+  box-shadow:
+    0 0 40px rgba(255, 190, 65, 0.3),
+    inset 0 0 35px rgba(255, 215, 100, 0.12);
+}
+/* LEGENDARY FLAME AURA */
+
+.streak-panel.awakening-5::before {
+  content: "✨";
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 44px;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 14px rgba(255, 215, 100, 0.9));
+  animation: legendaryPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.streak-panel.awakening-5 .streak-flame {
+  filter:
+    drop-shadow(0 0 8px #ffe08a)
+    drop-shadow(0 0 18px #ffb300);
+  animation: legendaryFlame 2.5s ease-in-out infinite;
+}
+
+@keyframes legendaryPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes legendaryFlame {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+/* PERFORMANCE MODE — LEGENDARY FLAME */
+
+body.performance-mode .streak-panel.awakening-5::before,
+body.performance-mode .streak-panel.awakening-5 .streak-flame {
+  animation: none !important;
+}
+
+body.performance-mode .streak-panel.awakening-5 {
+  box-shadow: 0 0 12px rgba(255, 190, 65, 0.15);
+}
+
 /* Advanced flame badge progression */
 
 .streak-panel.awakening-4 .streak-flame {
@@ -6876,9 +7088,83 @@ body.performance-mode .cbt-nav-links {
   box-shadow: 0 0 38px rgba(255, 190, 50, 0.5);
 }
 
+/* ETERNAL FLAME — AWAKENING LEVEL 6 */
+
+.streak-panel.awakening-6 {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 230, 160, 0.38),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 15% 100%,
+      rgba(120, 100, 255, 0.22),
+      transparent 48%
+    ),
+    linear-gradient(135deg, #211c43, #100e27 60%, #080817);
+
+  border: 1px solid rgba(255, 220, 145, 0.85);
+
+  box-shadow:
+    0 0 45px rgba(255, 205, 90, 0.25),
+    inset 0 0 40px rgba(180, 150, 255, 0.12);
+}
+/* ETERNAL FLAME — ROYAL CROWN */
+
+.streak-panel.awakening-6::before {
+  content: "👑";
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 44px;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 14px rgba(255, 220, 120, 0.9));
+  animation: eternalCrown 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .streak-panel.awakening-6 .streak-flame {
   background: linear-gradient(145deg, #fff0b3, #ff9d00, #e85d04);
-  box-shadow: 0 0 48px rgba(255, 205, 90, 0.65);
+  box-shadow:
+    0 0 20px rgba(255, 205, 90, 0.65),
+    0 0 38px rgba(255, 180, 60, 0.3);
+  animation: eternalFlame 3s ease-in-out infinite;
+}
+
+@keyframes eternalCrown {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes eternalFlame {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+/* PERFORMANCE MODE — ETERNAL FLAME */
+
+body.performance-mode .streak-panel.awakening-6::before,
+body.performance-mode .streak-panel.awakening-6 .streak-flame {
+  animation: none !important;
+}
+
+body.performance-mode .streak-panel.awakening-6 {
+  box-shadow: 0 0 14px rgba(255, 205, 90, 0.16);
 }
 /* =====================================
    STUDYSPACE — LIGHT THEME STREAK CARD
