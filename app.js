@@ -1087,10 +1087,17 @@ ${!state.streakIdentitySetupComplete ? `
   </section>
 ` : ""}
 
-<div style="margin-top:16px">
-  <button class="btn secondary" data-go="subjects">Change subjects</button>
-</div>
+<div class="section-head subjects-section-head">
+  <div>
+    <span class="eyebrow">YOUR 2027 UTME PREPARATION</span>
+    <h2>Your subjects</h2>
+    <p>${subjects.length} subjects selected for your journey.</p>
+  </div>
 
+  <button class="btn secondary" data-go="subjects">
+    Change subjects
+  </button>
+</div>
 
 <div class="grid subject-grid">
 ${subjectSummaries.map(({ name, stats: s, colour: c }) => {
