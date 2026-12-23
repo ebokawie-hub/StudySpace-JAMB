@@ -1120,7 +1120,27 @@ ${subjectSummaries.map(({ name, stats: s, colour: c }) => {
       <h2>Coming up in your planner</h2>
       <button class="btn ghost" data-go="planner">View planner</button>
     </div>
-    <div class="panel">${state.tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="quick-row"><span class="dot"></span><span>${esc(t.title)}</span><span class="muted" style="margin-left:auto">${esc(t.date||"")}</span></div>`).join("")||'<div class="empty">No upcoming tasks yet. Add your first study goal.</div>'}</div>
+<div class="panel">
+${state.tasks
+  .map((t, i) => ({ task: t, index: i }))
+  .filter(item => !item.task.done)
+  .slice(0, 4)
+  .map(({ task: t, index: i }) => `
+    <div class="task-card">
+      <input type="checkbox" data-overview-task="${i}">
+      <div class="task-text">
+        <b>${esc(t.title)}</b>
+        <small>
+          ${esc(t.subject || "General revision")} ·
+          ${esc(t.date || "No date")}
+          ${t.time ? " · " + esc(t.time) : ""}
+          ${t.detail ? " · " + esc(t.detail) : ""}
+        </small>
+      </div>
+    </div>
+  `).join("")
+  || '<div class="empty">No upcoming tasks yet. Add your first study goal.</div>'}
+</div>
   </div>
   <div>
     <div class="section-head"><h2>Quick actions</h2></div>
@@ -1138,9 +1158,17 @@ $$("[data-subject]").forEach(el => {
     setView("syllabus");
   };
 });
-$$("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go))
-  
-  startJambCountdown();
+$$("[data-overview-task]").forEach(el => {
+  el.onchange = () => {
+    const index = Number(el.dataset.overviewTask);
+
+    if (!state.tasks[index]) return;
+
+    state.tasks[index].done = el.checked;
+    save();
+    overview();
+  };
+});
 }
 function analyticsView() {
   const subjects = selectedSubjects();
