@@ -717,24 +717,6 @@
 }
 /* THUNDER FLAME LIGHTNING EFFECT */
 
-.streak-panel.awakening-3::before {
-  content: "⚡";
-  position: absolute;
-  width: auto;
-  height: auto;
-  top: 12px;
-  right: 24px;
-  font-size: 42px;
-  opacity: 0.85;
-  color: #c4b5fd;
-  background: none;
-  border-radius: 0;
-  z-index: 1;
-  filter: drop-shadow(0 0 12px #a78bfa);
-  animation: thunderPulse 2s ease-in-out infinite;
-  pointer-events: none;
-}
-
 @keyframes thunderPulse {
   0%, 100% {
     opacity: 0.45;
