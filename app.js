@@ -1126,18 +1126,21 @@ ${state.tasks
   .filter(item => !item.task.done)
   .slice(0, 4)
   .map(({ task: t, index: i }) => `
-    <div class="task-card">
-      <input type="checkbox" data-overview-task="${i}">
-      <div class="task-text">
-        <b>${esc(t.title)}</b>
-        <small>
-          ${esc(t.subject || "General revision")} ·
-          ${esc(t.date || "No date")}
-          ${t.time ? " · " + esc(t.time) : ""}
-          ${t.detail ? " · " + esc(t.detail) : ""}
-        </small>
-      </div>
-    </div>
+   <div class="task-card">
+  <input type="checkbox" data-overview-task="${i}">
+  <div class="task-text">
+    <b>${esc(t.title)}</b>
+    <small>
+      ${esc(t.subject || "General revision")} ·
+      ${esc(t.date || "No date")}
+      ${t.time ? " · " + esc(t.time) : ""}
+      ${t.detail ? " · " + esc(t.detail) : ""}
+    </small>
+  </div>
+  <button class="btn ghost" data-overview-delete="${i}">
+    Remove
+  </button>
+</div>
   `).join("")
   || '<div class="empty">No upcoming tasks yet. Add your first study goal.</div>'}
 </div>
@@ -1158,13 +1161,13 @@ $$("[data-subject]").forEach(el => {
     setView("syllabus");
   };
 });
-$$("[data-overview-task]").forEach(el => {
-  el.onchange = () => {
-    const index = Number(el.dataset.overviewTask);
+$$("[data-overview-delete]").forEach(el => {
+  el.onclick = () => {
+    const index = Number(el.dataset.overviewDelete);
 
     if (!state.tasks[index]) return;
 
-    state.tasks[index].done = el.checked;
+    state.tasks.splice(index, 1);
     save();
     overview();
   };
