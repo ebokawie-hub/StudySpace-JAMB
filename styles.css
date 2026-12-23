@@ -7423,3 +7423,38 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   padding: 6px 9px;
   font-size: 11px;
 }
+/* OVERVIEW — QUICK ACTIONS REFINEMENT */
+.quick-list {
+  gap: 11px;
+}
+
+.quick-list .btn {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: 13px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-list .btn::after {
+  content: "↗";
+  font-size: 14px;
+  opacity: 0.65;
+  margin-left: 12px;
+}
+
+@media (hover: hover) {
+  .quick-list .btn:hover {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-list .btn {
+    transition: none;
+  }
+}
