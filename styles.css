@@ -7358,3 +7358,35 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     animation: none;
   }
 }
+/* OVERVIEW — SUBJECT SECTION */
+.subjects-section-head {
+  margin: 22px 0 12px;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.subjects-section-head > div {
+  min-width: 0;
+}
+
+.subjects-section-head .eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  letter-spacing: 1.2px;
+}
+
+.subjects-section-head h2 {
+  margin: 0;
+}
+
+.subjects-section-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .subjects-section-head {
+    align-items: flex-start;
+  }
+}
