@@ -7400,3 +7400,26 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     align-items: flex-start;
   }
 }
+/* OVERVIEW — COMPACT PLANNER TASKS */
+.two-col .task-card {
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.two-col .task-card .task-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.two-col .task-card .task-text small {
+  display: block;
+  line-height: 1.5;
+}
+
+.two-col .task-card .btn {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  font-size: 11px;
+}
