@@ -7458,3 +7458,161 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition: none;
   }
 }
+
+/* ROAD TO JAMB — NEW JOURNEY DISPLAY */
+
+.jamb-speedometer-card.jamb-journey-card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #151d35, #202e4b);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.journey-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.journey-eyebrow {
+  display: block;
+  color: #91a8d0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.journey-top h2 {
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 0;
+  letter-spacing: -.8px;
+}
+
+.journey-top p {
+  color: #b7c4dc;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.journey-countdown {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 32px 0 26px;
+}
+
+.journey-days {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.journey-days strong {
+  font-size: clamp(48px, 8vw, 76px);
+  line-height: .95;
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.journey-days span,
+.journey-time span {
+  color: #91a8d0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.journey-time {
+  display: flex;
+  gap: 20px;
+}
+
+.journey-time > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.journey-time strong {
+  color: #ffffff;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-progress-track {
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.13);
+}
+
+.journey-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #65c9e8;
+}
+
+.journey-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.journey-footer span {
+  color: #91a8d0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.journey-footer strong {
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: .7px;
+}
+
+@media (max-width: 600px) {
+  .jamb-speedometer-card.jamb-journey-card {
+    padding: 20px;
+  }
+
+  .journey-top {
+    flex-direction: column;
+  }
+
+  .journey-countdown {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    margin: 26px 0 22px;
+  }
+
+  .journey-time {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .journey-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress-fill {
+    transition: none;
+  }
+}
