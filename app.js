@@ -879,14 +879,14 @@ let streakMessage = [
   todayCount > 0 ? 1 : 0;
 $("#view").innerHTML=`
 
-<section class="jamb-speedometer-card">
 
-  <div class="jamb-speedometer-topline">
+<section class="jamb-speedometer-card jamb-journey-card">
+
+  <div class="journey-top">
     <div>
-      <span class="jamb-speedometer-label">
-        STUDYSPACE • 2027 UTME
-      </span>
-      <h2>THE ROAD TO JAMB</h2>
+      <span class="journey-eyebrow">STUDYSPACE • 2027 UTME</span>
+      <h2>Your JAMB journey.</h2>
+      <p>Every study session brings you closer.</p>
     </div>
 
     <span class="jamb-engine-status jamb-stage-green"
@@ -896,97 +896,41 @@ $("#view").innerHTML=`
     </span>
   </div>
 
-  <div class="jamb-speedometer-main">
+  <div class="journey-countdown">
 
-    <div class="jamb-countdown-readout">
-      <span class="jamb-countdown-eyebrow">
-        EXAM BEGINS IN
-      </span>
-
-      <div class="jamb-days-readout">
-        <strong id="jambGaugeDays">---</strong>
-        <span>DAYS</span>
-      </div>
-
-      <div class="jamb-stopwatch">
-
-        <div>
-          <strong id="jambHours">--</strong>
-          <span>HRS</span>
-        </div>
-
-        <div>
-          <strong id="jambMinutes">--</strong>
-          <span>MIN</span>
-        </div>
-
-        <div>
-          <strong id="jambSeconds">--</strong>
-          <span>SEC</span>
-        </div>
-
-      </div>
+    <div class="journey-days">
+      <strong id="jambGaugeDays">---</strong>
+      <span>DAYS TO EXAM WINDOW</span>
     </div>
 
-    <div class="jamb-gauge">
-
-      <svg viewBox="0 0 320 185"
-        class="jamb-gauge-svg">
-
-        <path
-          d="M 35 155 A 125 125 0 0 1 285 155"
-          class="jamb-gauge-track"
-        />
-
-        <path
-          d="M 35 155 A 125 125 0 0 1 97.5 46.75"
-          class="jamb-gauge-green"
-        />
-
-        <path
-          d="M 97.5 46.75 A 125 125 0 0 1 222.5 46.75"
-          class="jamb-gauge-gold"
-        />
-
-        <path
-          d="M 222.5 46.75 A 125 125 0 0 1 285 155"
-          class="jamb-gauge-red"
-        />
-
-        <g class="jamb-gauge-ticks">
-          <line x1="48" y1="155" x2="60" y2="155"/>
-          <line x1="63" y1="99" x2="73" y2="105"/>
-          <line x1="104" y1="58" x2="110" y2="68"/>
-          <line x1="160" y1="43" x2="160" y2="55"/>
-          <line x1="216" y1="58" x2="210" y2="68"/>
-          <line x1="257" y1="99" x2="247" y2="105"/>
-          <line x1="272" y1="155" x2="260" y2="155"/>
-        </g>
-
-        <g id="jambGaugeNeedle">
-          <path d="M160 155 L160 49"
-            class="jamb-gauge-needle"/>
-        </g>
-
-        <circle cx="160" cy="155" r="9"
-          class="jamb-gauge-hub"/>
-
-      </svg>
-
-      <span class="jamb-gauge-caption">
-        PREPARATION METER
-      </span>
-
+    <div class="journey-time">
+      <div>
+        <strong id="jambHours">--</strong>
+        <span>HOURS</span>
+      </div>
+      <div>
+        <strong id="jambMinutes">--</strong>
+        <span>MINUTES</span>
+      </div>
+      <div>
+        <strong id="jambSeconds">--</strong>
+        <span>SECONDS</span>
+      </div>
     </div>
 
   </div>
 
-  <div class="jamb-speedometer-footer">
+  <div class="journey-progress-track">
+    <div class="journey-progress-fill" id="jambProgressFill"></div>
+  </div>
+
+  <div class="journey-footer">
     <span>OFFICIAL EXAMINATION WINDOW</span>
     <strong>15–25 MARCH 2027</strong>
   </div>
 
 </section>
+
 
 <div class="grid stats">
 
