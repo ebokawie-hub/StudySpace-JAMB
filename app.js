@@ -1172,6 +1172,8 @@ $$("[data-overview-delete]").forEach(el => {
     overview();
   };
 });
+
+startJambCountdown();
 }
 function analyticsView() {
   const subjects = selectedSubjects();
