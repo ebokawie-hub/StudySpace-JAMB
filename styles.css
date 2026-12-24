@@ -7463,12 +7463,36 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
 
 .jamb-speedometer-card.jamb-journey-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   padding: 26px;
   border-radius: 22px;
-  background: linear-gradient(125deg, #151d35, #202e4b);
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(125deg, #151d35 0%, #202e4b 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 30px rgba(20, 30, 55, .16);
+}
+
+.jamb-speedometer-card.jamb-journey-card * {
+  color: inherit;
+}
+
+.jamb-speedometer-card.jamb-journey-card .journey-eyebrow,
+.jamb-speedometer-card.jamb-journey-card .journey-days span,
+.jamb-speedometer-card.jamb-journey-card .journey-time span,
+.jamb-speedometer-card.jamb-journey-card .journey-footer span {
+  color: #91a8d0 !important;
+}
+
+.jamb-speedometer-card.jamb-journey-card .journey-top p {
+  color: #b7c4dc !important;
+}
+
+.jamb-speedometer-card.jamb-journey-card .journey-top h2,
+.jamb-speedometer-card.jamb-journey-card .journey-days strong,
+.jamb-speedometer-card.jamb-journey-card .journey-time strong,
+.jamb-speedometer-card.jamb-journey-card .journey-footer strong {
+  color: #ffffff !important;
 }
 
 .journey-top {
