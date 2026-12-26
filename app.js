@@ -904,6 +904,8 @@ $("#view").innerHTML=`
   </button>
 </div>
 
+<div id="jambDisplayArea">
+
 <section class="jamb-speedometer-card jamb-journey-card">
 
   <div class="journey-top">
@@ -1210,11 +1212,7 @@ startJambCountdown();
 const jambToggle = document.getElementById("jambDisplayToggle");
 const jambArea = document.getElementById("jambDisplayArea");
 const jambTemplate = document.getElementById("jambSpeedometerTemplate");
-  alert(
-  "Button: " + !!jambToggle +
-  "\nDisplay area: " + !!jambArea +
-  "\nSpeedometer template: " + !!jambTemplate
-);
+
 
 if (jambToggle && jambArea && jambTemplate) {
   const journeyMarkup =
@@ -1225,7 +1223,6 @@ if (jambToggle && jambArea && jambTemplate) {
   let showingSpeedometer = false;
 
   jambToggle.onclick = () => {
-    alert("StudySpace display switch is working!");
     showingSpeedometer = !showingSpeedometer;
 
     jambArea.innerHTML = showingSpeedometer
