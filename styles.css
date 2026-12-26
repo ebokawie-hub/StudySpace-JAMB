@@ -6681,7 +6681,7 @@ body.performance-mode .cbt-nav-links {
 
 .topic-card {
   grid-template-columns: minmax(0, 1fr) 145px !important;
-  align-items: start;
+ align-items: stretch;;
   gap: 16px;
 }
 
@@ -8245,4 +8245,38 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
 
 .jamb-speedometer-original .jamb-speedometer-footer {
   border-top-color: rgba(255,255,255,.12);
+}
+
+/* OVERVIEW — STREAK & DAILY GOAL POLISH */
+
+.streak-dashboard-grid > .panel {
+  padding: 22px;
+  border-radius: 20px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.streak-dashboard-grid .section-head {
+  margin: 0 0 20px;
+}
+
+.streak-dashboard-grid .daily-goal-panel .bar {
+  height: 9px;
+  margin: 16px 0 12px;
+  border-radius: 20px;
+}
+
+.streak-dashboard-grid .daily-goal-panel > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .streak-dashboard-grid > .panel {
+    min-height: 175px;
+    padding: 19px;
+  }
 }
