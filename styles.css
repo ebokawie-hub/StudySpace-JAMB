@@ -7720,3 +7720,47 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   background: rgba(237, 102, 94, .13);
   border-color: rgba(237, 102, 94, .28);
 }
+/* ROAD TO JAMB — COUNTDOWN TYPOGRAPHY */
+
+.jamb-journey-card .journey-days strong,
+.jamb-journey-card .journey-time strong {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  text-shadow: 0 2px 18px rgba(101, 201, 232, .12);
+}
+
+.jamb-journey-card .journey-time > div {
+  min-width: 54px;
+}
+
+@media (max-width: 380px) {
+  .jamb-journey-card .journey-time {
+    gap: 10px;
+  }
+
+  .jamb-journey-card .journey-time strong {
+    font-size: 21px;
+  }
+
+  .jamb-journey-card .journey-time > div {
+    min-width: 0;
+  }
+}
+/* ROAD TO JAMB — DESKTOP INTERACTION */
+
+@media (hover: hover) and (pointer: fine) {
+  .jamb-journey-card {
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+
+  .jamb-journey-card:hover {
+    border-color: rgba(101, 201, 232, .28);
+    box-shadow: 0 16px 36px rgba(20, 30, 55, .22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jamb-journey-card {
+    transition: none;
+  }
+}
