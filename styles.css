@@ -8280,3 +8280,37 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     padding: 19px;
   }
 }
+/* OVERVIEW — SUBJECT PROGRESS REFINEMENT */
+
+.subject-progress-grid {
+  gap: 14px;
+}
+
+.subject-progress-grid .subject-card {
+  padding: 17px;
+  border-radius: 16px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.subject-progress-grid .subject-card .bar {
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.subject-progress-grid .subject-card .bar i {
+  border-radius: inherit;
+}
+
+@media (hover: hover) {
+  .subject-progress-grid .subject-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(101, 88, 211, .3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subject-progress-grid .subject-card {
+    transition: none;
+  }
+}
