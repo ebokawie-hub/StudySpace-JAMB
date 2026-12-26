@@ -954,7 +954,70 @@ $("#view").innerHTML=`
   </div>
 
 </section>
+<template id="jambSpeedometerTemplate">
+  <section class="jamb-speedometer-original jamb-speedometer-card">
 
+    <div class="jamb-speedometer-topline">
+      <div>
+        <span class="jamb-speedometer-label">STUDYSPACE • 2027 UTME</span>
+        <h2>THE ROAD TO JAMB</h2>
+      </div>
+
+      <span class="jamb-engine-status jamb-stage-green" id="jambEngineStatus">
+        <i></i>
+        <span id="jambStageLabel">PLENTY OF TIME</span>
+      </span>
+    </div>
+
+    <div class="jamb-speedometer-main">
+
+      <div class="jamb-countdown-readout">
+        <span class="jamb-countdown-eyebrow">EXAM BEGINS IN</span>
+
+        <div class="jamb-days-readout">
+          <strong id="jambGaugeDays">---</strong>
+          <span>DAYS</span>
+        </div>
+
+        <div class="jamb-stopwatch">
+          <div><strong id="jambHours">--</strong><span>HRS</span></div>
+          <div><strong id="jambMinutes">--</strong><span>MIN</span></div>
+          <div><strong id="jambSeconds">--</strong><span>SEC</span></div>
+        </div>
+      </div>
+
+      <div class="jamb-gauge">
+        <svg viewBox="0 0 320 185" class="jamb-gauge-svg">
+          <path d="M45 155 A115 115 0 0 1 275 155"
+            fill="none" stroke="rgba(255,255,255,.13)"
+            stroke-width="12" stroke-linecap="round"/>
+
+          <path d="M45 155 A115 115 0 0 1 275 155"
+            fill="none" stroke="#65c9e8"
+            stroke-width="4" stroke-linecap="round"
+            opacity=".75"/>
+
+          <g id="jambGaugeNeedle">
+            <path d="M160 155 L160 49" class="jamb-gauge-needle"/>
+          </g>
+
+          <circle cx="160" cy="155" r="9" class="jamb-gauge-hub"/>
+        </svg>
+
+        <span class="jamb-gauge-caption">PREPARATION METER</span>
+      </div>
+
+    </div>
+
+    <div class="jamb-speedometer-footer">
+      <span>OFFICIAL EXAMINATION WINDOW</span>
+      <strong>15–25 MARCH 2027</strong>
+    </div>
+
+  </section>
+</template>
+
+</div>
 
 <div class="grid stats">
 
@@ -1142,6 +1205,34 @@ $$("[data-overview-delete]").forEach(el => {
 });
 
 startJambCountdown();
+
+/* ROAD TO JAMB — DISPLAY SWITCH */
+const jambToggle = document.getElementById("jambDisplayToggle");
+const jambArea = document.getElementById("jambDisplayArea");
+const jambTemplate = document.getElementById("jambSpeedometerTemplate");
+
+if (jambToggle && jambArea && jambTemplate) {
+  const journeyMarkup =
+    jambArea.querySelector(".jamb-journey-card").outerHTML;
+
+  const speedometerMarkup = jambTemplate.innerHTML;
+
+  let showingSpeedometer = false;
+
+  jambToggle.onclick = () => {
+    showingSpeedometer = !showingSpeedometer;
+
+    jambArea.innerHTML = showingSpeedometer
+      ? speedometerMarkup
+      : journeyMarkup;
+
+    jambToggle.textContent = showingSpeedometer
+      ? "Switch to Journey View ↗"
+      : "Switch to Speedometer ↗";
+
+    startJambCountdown();
+  };
+}
 }
 function analyticsView() {
   const subjects = selectedSubjects();
