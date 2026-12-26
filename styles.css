@@ -8314,3 +8314,82 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition: none;
   }
 }
+/* OVERVIEW — SUBJECT PROGRESS REFINEMENT */
+
+.subject-grid {
+  gap: 14px;
+}
+
+.subject-grid .subject-card {
+  padding: 19px;
+  border-radius: 17px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.subject-grid .subject-card .subject-icon {
+  border-radius: 13px;
+}
+
+.subject-grid .subject-card .bar {
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.subject-grid .subject-card .bar i {
+  border-radius: inherit;
+}
+
+@media (hover: hover) {
+  .subject-grid .subject-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(101, 88, 211, .3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subject-grid .subject-card {
+    transition: none;
+  }
+}
+/* OVERVIEW — SUBJECT CARD TYPOGRAPHY */
+
+.subject-grid .subject-card h3 {
+  margin: 13px 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+
+.subject-grid .subject-card > p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.subject-grid .subject-card .subject-foot {
+  margin-top: 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.subject-grid .subject-card .subject-foot span:last-child {
+  color: var(--purple);
+}
+/* OVERVIEW — SUBJECT CARD TAP FEEDBACK */
+
+.subject-grid .subject-card {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.subject-grid .subject-card:active {
+  transform: scale(.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subject-grid .subject-card:active {
+    transform: none;
+  }
+}
