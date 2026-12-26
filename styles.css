@@ -8393,3 +8393,63 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transform: none;
   }
 }
+/* OVERVIEW — TODAY'S GOAL PREMIUM REFINEMENT */
+
+.daily-goal-panel {
+  position: relative;
+  padding: 23px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.daily-goal-panel .section-head {
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.daily-goal-panel .section-head h2 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.daily-goal-panel .section-head strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: rgba(101, 88, 211, .14);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.daily-goal-panel .bar {
+  height: 10px;
+  margin: 17px 0 13px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: rgba(128, 128, 128, .16);
+}
+
+.daily-goal-panel .bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width .35s ease;
+}
+
+.daily-goal-panel > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-goal-panel .bar i {
+    transition: none;
+  }
+}
