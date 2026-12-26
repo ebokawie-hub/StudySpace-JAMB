@@ -1220,6 +1220,7 @@ if (jambToggle && jambArea && jambTemplate) {
   let showingSpeedometer = false;
 
   jambToggle.onclick = () => {
+    alert("StudySpace display switch is working!");
     showingSpeedometer = !showingSpeedometer;
 
     jambArea.innerHTML = showingSpeedometer
