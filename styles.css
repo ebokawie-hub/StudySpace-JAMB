@@ -7640,3 +7640,49 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition: none;
   }
 }
+/* ROAD TO JAMB — DYNAMIC PROGRESS COLOURS */
+
+.journey-progress-fill {
+  transition: width 0.8s ease, background 0.4s ease;
+}
+
+.journey-progress-fill.jamb-stage-green {
+  background: linear-gradient(90deg, #39c6d8, #65e0c1);
+}
+
+.journey-progress-fill.jamb-stage-gold {
+  background: linear-gradient(90deg, #e9a83c, #ffd477);
+}
+
+.journey-progress-fill.jamb-stage-red {
+  background: linear-gradient(90deg, #ed665e, #ff9b78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress-fill {
+    transition: none;
+  }
+}
+/* ROAD TO JAMB — SUBTLE AMBIENT LIGHT */
+
+.jamb-journey-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -100px;
+  top: -120px;
+  border-radius: 50%;
+  background: rgba(101, 201, 232, 0.13);
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.jamb-journey-card .journey-top,
+.jamb-journey-card .journey-countdown,
+.jamb-journey-card .journey-progress-track,
+.jamb-journey-card .journey-footer {
+  position: relative;
+  z-index: 1;
+}
