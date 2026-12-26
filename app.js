@@ -897,6 +897,13 @@ let streakMessage = [
 $("#view").innerHTML=`
 
 
+<div class="jamb-display-controls">
+  <span>COUNTDOWN DISPLAY</span>
+  <button type="button" id="jambDisplayToggle">
+    Switch to Speedometer ↗
+  </button>
+</div>
+
 <section class="jamb-speedometer-card jamb-journey-card">
 
   <div class="journey-top">
