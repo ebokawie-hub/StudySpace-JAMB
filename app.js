@@ -623,6 +623,17 @@ function updateJambCountdown() {
     ];
 
     const card = document.querySelector(".jamb-speedometer-card");
+    const progressFill = document.getElementById("jambProgressFill");
+
+if (progressFill) {
+  progressFill.classList.remove(
+    "jamb-stage-green",
+    "jamb-stage-gold",
+    "jamb-stage-red"
+  );
+
+  progressFill.classList.add(stage);
+}
 
     if (statusEl && !statusEl.classList.contains(stage)) {
       statusEl.classList.remove(...stageClasses);
