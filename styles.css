@@ -7764,3 +7764,50 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition: none;
   }
 }
+/* ROAD TO JAMB — DISPLAY SWITCH */
+.jamb-display-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.jamb-display-controls > span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+}
+
+.jamb-display-controls button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+@media (hover: hover) {
+  .jamb-display-controls button:hover {
+    border-color: #65c9e8;
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jamb-display-controls button {
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .jamb-display-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
