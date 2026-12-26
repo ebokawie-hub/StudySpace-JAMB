@@ -8453,3 +8453,19 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition: none;
   }
 }
+/* TODAY'S GOAL — COUNTER BADGE FIX */
+
+.daily-goal-panel .section-head > strong {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--purple) !important;
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(101, 88, 211, .22);
+}
