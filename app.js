@@ -676,6 +676,12 @@ function updateJambCountdown() {
   const progress = totalDuration > 0
     ? Math.min(1, Math.max(0, 1 - remaining / totalDuration))
     : 1;
+  const progressFill = document.getElementById("jambProgressFill");
+
+if (progressFill) {
+  progressFill.style.width = `${progress * 100}%`;
+}
+
 
   const angle = -90 + progress * 180;
 
