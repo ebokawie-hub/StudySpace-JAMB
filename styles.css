@@ -8145,3 +8145,37 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     scroll-behavior: auto;
   }
 }
+
+/* ROAD TO JAMB — GAUGE PRESENCE */
+
+.jamb-speedometer-original .jamb-gauge-svg {
+  max-width: 420px;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(101, 201, 232, .12));
+}
+
+.jamb-speedometer-original .jamb-gauge-needle {
+  stroke: #75d9f2;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(101, 201, 232, .65));
+}
+
+.jamb-speedometer-original .jamb-gauge-hub {
+  fill: #75d9f2;
+  stroke: rgba(255,255,255,.45);
+  stroke-width: 3;
+}
+
+.jamb-speedometer-original .jamb-gauge-caption {
+  margin-top: 3px;
+  letter-spacing: 1.6px;
+  text-shadow: 0 0 12px rgba(101, 201, 232, .2);
+}
+
+@media (max-width: 600px) {
+  .jamb-speedometer-original .jamb-gauge-svg {
+    max-width: 320px;
+  }
+}
