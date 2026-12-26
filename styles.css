@@ -8179,3 +8179,38 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     max-width: 320px;
   }
 }
+
+/* ROAD TO JAMB — FINAL GAUGE PROPORTIONS */
+
+.jamb-speedometer-original .jamb-gauge {
+  width: 100%;
+  min-width: 0;
+  transform: scale(1.12);
+  transform-origin: center center;
+}
+
+.jamb-speedometer-original .jamb-gauge-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+.jamb-speedometer-original .jamb-speedometer-main {
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .jamb-speedometer-original .jamb-gauge {
+    transform: scale(1.04);
+  }
+
+  .jamb-speedometer-original .jamb-gauge-svg {
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jamb-speedometer-original .jamb-gauge {
+    transform: none;
+  }
+}
