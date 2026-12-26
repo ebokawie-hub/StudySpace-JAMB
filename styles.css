@@ -7686,3 +7686,37 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   position: relative;
   z-index: 1;
 }
+/* ROAD TO JAMB — STAGE BADGE */
+
+.jamb-journey-card .jamb-engine-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  background: rgba(57, 198, 216, .13);
+  color: #75dce9;
+  border: 1px solid rgba(57, 198, 216, .25);
+}
+
+.jamb-journey-card .jamb-engine-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.jamb-journey-card .jamb-engine-status.jamb-stage-gold {
+  color: #ffd477;
+  background: rgba(233, 168, 60, .13);
+  border-color: rgba(233, 168, 60, .28);
+}
+
+.jamb-journey-card .jamb-engine-status.jamb-stage-red {
+  color: #ff9788;
+  background: rgba(237, 102, 94, .13);
+  border-color: rgba(237, 102, 94, .28);
+}
