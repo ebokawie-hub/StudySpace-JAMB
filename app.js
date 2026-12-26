@@ -1210,6 +1210,11 @@ startJambCountdown();
 const jambToggle = document.getElementById("jambDisplayToggle");
 const jambArea = document.getElementById("jambDisplayArea");
 const jambTemplate = document.getElementById("jambSpeedometerTemplate");
+  alert(
+  "Button: " + !!jambToggle +
+  "\nDisplay area: " + !!jambArea +
+  "\nSpeedometer template: " + !!jambTemplate
+);
 
 if (jambToggle && jambArea && jambTemplate) {
   const journeyMarkup =
