@@ -915,7 +915,7 @@ $("#view").innerHTML=`
 
 <div id="jambDisplayArea">
 
-<section class="jamb-speedometer-card jamb-journey-card">
+<div class="jamb-gauge"> jamb-journey-card">
 
   <div class="journey-top">
     <div>
@@ -1003,11 +1003,20 @@ $("#view").innerHTML=`
             fill="none" stroke="rgba(255,255,255,.13)"
             stroke-width="12" stroke-linecap="round"/>
 
-          <path d="M45 155 A115 115 0 0 1 275 155"
-            fill="none" stroke="#65c9e8"
-            stroke-width="4" stroke-linecap="round"
-            opacity=".75"/>
+<defs>
+  <linearGradient id="jambGaugeGradient"
+    x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#35d399"/>
+    <stop offset="50%" stop-color="#f5c451"/>
+    <stop offset="100%" stop-color="#f06b75"/>
+  </linearGradient>
+</defs>
 
+<path d="M45 155 A115 115 0 0 1 275 155"
+  fill="none"
+  stroke="url(#jambGaugeGradient)"
+  stroke-width="4"
+  stroke-linecap="round"/>
           <g id="jambGaugeNeedle">
             <path d="M160 155 L160 49" class="jamb-gauge-needle"/>
           </g>
