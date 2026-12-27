@@ -572,9 +572,17 @@ function render() {
 
   const renderPage = viewRenderers[view];
 
-  if (renderPage) {
-    renderPage();
-  }
+if (renderPage) {
+  renderPage();
+
+  const viewContainer = $("#view");
+
+  viewContainer.classList.remove("page-enter");
+
+  // Restart the animation on every navigation
+  void viewContainer.offsetWidth;
+
+  viewContainer.classList.add("page-enter");
 }
 
 /* =================================
