@@ -8568,3 +8568,25 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     border-color: rgba(165, 148, 255, .5) !important;
   }
 }
+/* STUDYSPACE — GLOBAL PAGE TRANSITIONS */
+
+@keyframes studySpacePageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#view.page-enter {
+  animation: studySpacePageEnter .32s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view.page-enter {
+    animation: none;
+  }
+}
