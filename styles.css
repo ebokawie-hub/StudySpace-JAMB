@@ -8590,3 +8590,142 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     animation: none;
   }
 }
+/* ROAD TO JAMB — COMPACT MOBILE JOURNEY */
+
+@media (max-width: 600px) {
+
+  .jamb-speedometer-card.jamb-journey-card {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .journey-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .journey-top h2 {
+    font-size: 20px;
+  }
+
+  .journey-top p {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+
+  .journey-eyebrow {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+
+  .journey-countdown {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 23px 0 17px;
+  }
+
+  .journey-days strong {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .journey-days span,
+  .journey-time span {
+    font-size: 8px;
+    letter-spacing: .6px;
+  }
+
+  .journey-time {
+    width: auto;
+    gap: 12px;
+  }
+
+  .journey-time > div {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .journey-time strong {
+    font-size: 19px;
+  }
+
+  .journey-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .journey-footer span {
+    font-size: 8px;
+  }
+
+  .journey-footer strong {
+    font-size: 9px;
+  }
+}
+/* ROAD TO JAMB — COMPACT MOBILE SPEEDOMETER */
+
+@media (max-width: 600px) {
+
+  .jamb-speedometer-original {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    min-height: auto;
+  }
+
+  .jamb-countdown-readout {
+    align-items: flex-start;
+  }
+
+  .jamb-countdown-readout .days {
+    font-size: 48px;
+  }
+
+  .jamb-stopwatch {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .jamb-stopwatch > div {
+    min-width: 0;
+    flex: 1;
+    padding: 8px 4px;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: 17px;
+  }
+
+  .jamb-stopwatch span {
+    font-size: 8px;
+  }
+
+  .jamb-gauge {
+    min-width: 0;
+  }
+
+  .jamb-gauge-svg {
+    max-width: 100%;
+    transform: scale(1);
+  }
+
+  .jamb-speedometer-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}
