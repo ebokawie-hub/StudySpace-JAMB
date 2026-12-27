@@ -8729,3 +8729,57 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     margin-top: 12px;
   }
 }
+/* SPEEDOMETER — EXTRA COMPACT MOBILE */
+
+@media (max-width: 600px) {
+
+  .jamb-speedometer-original {
+    padding: 13px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 4px;
+    margin: 8px 0;
+  }
+
+  .jamb-countdown-readout .days {
+    font-size: 38px;
+  }
+
+  .jamb-stopwatch {
+    gap: 4px;
+  }
+
+  .jamb-stopwatch > div {
+    padding: 6px 3px;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: 14px;
+  }
+
+  .jamb-gauge-svg {
+    max-width: 190px;
+    width: 100%;
+    transform: none;
+  }
+
+  .jamb-speedometer-footer {
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr 0.75fr;
+  }
+
+  .jamb-countdown-readout .days {
+    font-size: 34px;
+  }
+
+  .jamb-gauge-svg {
+    max-width: 160px;
+  }
+}
