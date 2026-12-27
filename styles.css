@@ -8783,3 +8783,126 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     max-width: 160px;
   }
 }
+
+/* ROAD TO JAMB — REFINED MOBILE SPEEDOMETER */
+@media (max-width: 600px) {
+
+  .jamb-speedometer-original {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .jamb-speedometer-topline {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .jamb-speedometer-topline h2 {
+    font-size: 17px;
+  }
+
+  .jamb-speedometer-label {
+    font-size: 8px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5px;
+    margin: 12px 0;
+    min-height: 0;
+  }
+
+  .jamb-countdown-readout {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .jamb-countdown-eyebrow {
+    font-size: 8px;
+  }
+
+  .jamb-days-readout {
+    gap: 4px;
+  }
+
+  .jamb-days-readout strong {
+    font-size: clamp(34px, 10vw, 43px);
+    line-height: 1;
+  }
+
+  .jamb-days-readout span {
+    font-size: 9px;
+  }
+
+  .jamb-stopwatch {
+    width: 100%;
+    gap: 4px;
+    margin-top: 9px;
+  }
+
+  .jamb-stopwatch > div {
+    min-width: 0;
+    flex: 1;
+    padding: 6px 2px;
+  }
+
+  .jamb-stopwatch strong {
+    font-size: 15px;
+  }
+
+  .jamb-stopwatch span {
+    font-size: 8px;
+  }
+
+  .jamb-gauge {
+    min-width: 0;
+    width: 100%;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .jamb-gauge-svg {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+  }
+
+  .jamb-gauge-caption {
+    font-size: 8px;
+    margin-top: -2px;
+  }
+
+  .jamb-speedometer-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .jamb-speedometer-footer span,
+  .jamb-speedometer-footer strong {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .jamb-speedometer-original {
+    padding: 12px;
+  }
+
+  .jamb-speedometer-main {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 2px;
+  }
+
+  .jamb-days-readout strong {
+    font-size: 34px;
+  }
+
+  .jamb-gauge-svg {
+    max-width: 165px;
+  }
+}
