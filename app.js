@@ -584,6 +584,7 @@ if (renderPage) {
 
   viewContainer.classList.add("page-enter");
 }
+}
 
 /* =================================
    STUDYSPACE — JAMB 2027 TIMER
