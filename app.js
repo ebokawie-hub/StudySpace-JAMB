@@ -1212,6 +1212,12 @@ $$("[data-subject]").forEach(el => {
     setView("syllabus");
   };
 });
+  $$("[data-go]").forEach(el => {
+  el.onclick = () => {
+    const destination = el.dataset.go;
+    setView(destination);
+  };
+});
 $$("[data-overview-delete]").forEach(el => {
   el.onclick = () => {
     const index = Number(el.dataset.overviewDelete);
