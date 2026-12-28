@@ -1229,18 +1229,29 @@ $$("[data-overview-delete]").forEach(el => {
     overview();
   };
 });
-  $$("[data-overview-task]").forEach(el => {
+$$("[data-overview-task]").forEach(el => {
   el.onchange = () => {
     const index = Number(el.dataset.overviewTask);
+    const task = state.tasks[index];
 
-    if (!state.tasks[index]) return;
+    if (!task || !el.checked) return;
 
-    state.tasks[index].done = el.checked;
+    const card = el.closest(".task-card");
+
+    task.done = true;
+    el.disabled = true;
+
     save();
-    overview();
+
+    if (card) {
+      card.classList.add("task-completing");
+    }
+
+    setTimeout(() => {
+      overview();
+    }, 400);
   };
 });
-
 startJambCountdown();
 
 /* ROAD TO JAMB — DISPLAY SWITCH */
