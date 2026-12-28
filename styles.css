@@ -9064,21 +9064,22 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
 /* OVERVIEW — COMPLETED REMINDER FAREWELL */
 .task-card.task-completing {
   opacity: 0;
-  transform: translateX(18px) scale(.97);
-  max-height: 0;
+  transform: translateY(-5px) scale(.985);
+  max-height: 100px;
   margin-top: 0;
   margin-bottom: 0;
   padding-top: 0;
   padding-bottom: 0;
   border-width: 0;
   overflow: hidden;
+
   transition:
-    opacity .38s ease,
-    transform .38s ease,
-    max-height .38s ease,
-    margin .38s ease,
-    padding .38s ease,
-    border-width .38s ease;
+    opacity .65s ease,
+    transform .65s ease,
+    max-height .85s ease,
+    margin .85s ease,
+    padding .85s ease,
+    border-width .85s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
