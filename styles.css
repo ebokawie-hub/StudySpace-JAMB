@@ -8693,44 +8693,83 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 }
 
-/* ROAD TO JAMB — COMPACT MOBILE SPEEDOMETER */
+/* ROAD TO JAMB — REFINED MOBILE SPEEDOMETER */
 
 @media (max-width: 600px) {
 
   .jamb-speedometer-original {
-    padding: 17px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px;
     border-radius: 18px;
   }
 
+  .jamb-speedometer-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .jamb-speedometer-topline h2 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .jamb-speedometer-label {
+    font-size: 8px;
+  }
+
   .jamb-speedometer-main {
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 8px;
-    margin: 16px 0;
-    min-height: auto;
+    margin: 15px 0 10px;
+    min-height: 0;
   }
 
   .jamb-countdown-readout {
+    width: 100%;
+    min-width: 0;
     align-items: flex-start;
+    gap: 8px;
   }
 
-  .jamb-countdown-readout .days {
-    font-size: 48px;
+  .jamb-countdown-eyebrow {
+    font-size: 8px;
+  }
+
+  .jamb-days-readout {
+    gap: 5px;
+  }
+
+  .jamb-days-readout strong {
+    font-size: clamp(42px, 11vw, 52px);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .jamb-days-readout span {
+    font-size: 9px;
   }
 
   .jamb-stopwatch {
-    gap: 5px;
-    flex-wrap: wrap;
+    width: 100%;
+    gap: 7px;
+    margin-top: 5px;
   }
 
   .jamb-stopwatch > div {
     min-width: 0;
     flex: 1;
-    padding: 8px 4px;
+    padding: 7px 3px;
   }
 
   .jamb-stopwatch strong {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .jamb-stopwatch span {
@@ -8738,20 +8777,55 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 
   .jamb-gauge {
+    display: flex;
+    width: 100%;
     min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: 0;
   }
 
   .jamb-gauge-svg {
-    max-width: 100%;
-    transform: scale(1);
+    display: block;
+    width: 100%;
+    max-width: 155px;
+    height: auto;
+    transform: none;
+  }
+
+  .jamb-gauge-caption {
+    font-size: 8px;
+    margin-top: -3px;
   }
 
   .jamb-speedometer-footer {
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .jamb-speedometer-footer span,
+  .jamb-speedometer-footer strong {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .jamb-speedometer-original {
+    padding: 12px;
+  }
+
+  .jamb-days-readout strong {
+    font-size: 42px;
+  }
+
+  .jamb-gauge-svg {
+    max-width: 135px;
   }
 }
 /* SPEEDOMETER — EXTRA COMPACT MOBILE */
