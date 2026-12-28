@@ -8809,10 +8809,15 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 }
 
-/* ROAD TO JAMB — REFINED MOBILE SPEEDOMETER */
+/* ROAD TO JAMB — COMPACT MOBILE SPEEDOMETER */
+
 @media (max-width: 600px) {
 
   .jamb-speedometer-original {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 15px;
     border-radius: 18px;
   }
@@ -8824,6 +8829,7 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
 
   .jamb-speedometer-topline h2 {
     font-size: 17px;
+    line-height: 1.2;
   }
 
   .jamb-speedometer-label {
@@ -8831,9 +8837,10 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 
   .jamb-speedometer-main {
-    grid-template-columns: 1fr 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     align-items: center;
-    gap: 5px;
+    gap: 8px;
     margin: 12px 0;
     min-height: 0;
   }
@@ -8841,6 +8848,7 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   .jamb-countdown-readout {
     min-width: 0;
     align-items: flex-start;
+    gap: 9px;
   }
 
   .jamb-countdown-eyebrow {
@@ -8852,8 +8860,9 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 
   .jamb-days-readout strong {
-    font-size: clamp(34px, 10vw, 43px);
+    font-size: clamp(32px, 9vw, 42px);
     line-height: 1;
+    letter-spacing: -2px;
   }
 
   .jamb-days-readout span {
@@ -8863,7 +8872,7 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   .jamb-stopwatch {
     width: 100%;
     gap: 4px;
-    margin-top: 9px;
+    margin-top: 5px;
   }
 
   .jamb-stopwatch > div {
@@ -8873,11 +8882,11 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 
   .jamb-stopwatch strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .jamb-stopwatch span {
-    font-size: 8px;
+    font-size: 7px;
   }
 
   .jamb-gauge {
@@ -8890,12 +8899,13 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   .jamb-gauge-svg {
     display: block;
     width: 100%;
-    max-width: 190px;
+    max-width: 155px;
     height: auto;
+    transform: none;
   }
 
   .jamb-gauge-caption {
-    font-size: 8px;
+    font-size: 7px;
     margin-top: -2px;
   }
 
@@ -8919,15 +8929,15 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
   }
 
   .jamb-speedometer-main {
-    grid-template-columns: 1fr 0.9fr;
-    gap: 2px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 5px;
   }
 
   .jamb-days-readout strong {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .jamb-gauge-svg {
-    max-width: 165px;
+    max-width: 140px;
   }
 }
