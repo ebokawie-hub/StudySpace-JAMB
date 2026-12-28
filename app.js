@@ -1249,7 +1249,7 @@ $$("[data-overview-task]").forEach(el => {
 
     setTimeout(() => {
       overview();
-    }, 400);
+    }, 850);
   };
 });
 startJambCountdown();
