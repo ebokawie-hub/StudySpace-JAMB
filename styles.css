@@ -8590,84 +8590,109 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     animation: none;
   }
 }
-/* ROAD TO JAMB — COMPACT MOBILE JOURNEY */
+
+/* ROAD TO JAMB — COMPACT FULL-WIDTH MOBILE CARD */
 
 @media (max-width: 600px) {
 
+  #jambDisplayArea,
   .jamb-speedometer-card.jamb-journey-card {
-    padding: 17px;
-    border-radius: 18px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
-  .journey-top {
+  .jamb-speedometer-card.jamb-journey-card {
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .jamb-journey-card .journey-top {
+    display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
 
-  .journey-top h2 {
-    font-size: 20px;
-  }
-
-  .journey-top p {
-    font-size: 11px;
-    margin-top: 5px;
-  }
-
-  .journey-eyebrow {
+  .jamb-journey-card .journey-eyebrow {
     font-size: 8px;
-    margin-bottom: 6px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
   }
 
-  .journey-countdown {
+  .jamb-journey-card .journey-top h2 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .jamb-journey-card .journey-top p {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  .jamb-journey-card .jamb-engine-status {
+    flex-shrink: 0;
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .jamb-journey-card .journey-countdown {
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin: 23px 0 17px;
+    margin: 17px 0 13px;
   }
 
-  .journey-days strong {
-    font-size: 48px;
+  .jamb-journey-card .journey-days strong {
+    font-size: clamp(38px, 10vw, 48px);
     letter-spacing: -2px;
   }
 
-  .journey-days span,
-  .journey-time span {
+  .jamb-journey-card .journey-days span,
+  .jamb-journey-card .journey-time span {
     font-size: 8px;
-    letter-spacing: .6px;
+    letter-spacing: .5px;
   }
 
-  .journey-time {
+  .jamb-journey-card .journey-time {
     width: auto;
-    gap: 12px;
+    gap: clamp(9px, 3vw, 16px);
   }
 
-  .journey-time > div {
+  .jamb-journey-card .journey-time > div {
     min-width: 0;
-    gap: 4px;
+    gap: 3px;
   }
 
-  .journey-time strong {
-    font-size: 19px;
+  .jamb-journey-card .journey-time strong {
+    font-size: 17px;
   }
 
-  .journey-footer {
+  .jamb-journey-card .journey-progress-track {
+    height: 5px;
+  }
+
+  .jamb-journey-card .journey-footer {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 13px;
+    margin-top: 10px;
   }
 
-  .journey-footer span {
-    font-size: 8px;
+  .jamb-journey-card .journey-footer span {
+    font-size: 7px;
   }
 
-  .journey-footer strong {
+  .jamb-journey-card .journey-footer strong {
     font-size: 9px;
   }
 }
+
 /* ROAD TO JAMB — COMPACT MOBILE SPEEDOMETER */
 
 @media (max-width: 600px) {
