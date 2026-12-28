@@ -915,7 +915,7 @@ $("#view").innerHTML=`
 
 <div id="jambDisplayArea">
 
-<div class="jamb-gauge"> jamb-journey-card">
+<section class="jamb-speedometer-card jamb-journey-card">
 
   <div class="journey-top">
     <div>
