@@ -1229,6 +1229,17 @@ $$("[data-overview-delete]").forEach(el => {
     overview();
   };
 });
+  $$("[data-overview-task]").forEach(el => {
+  el.onchange = () => {
+    const index = Number(el.dataset.overviewTask);
+
+    if (!state.tasks[index]) return;
+
+    state.tasks[index].done = el.checked;
+    save();
+    overview();
+  };
+});
 
 startJambCountdown();
 
