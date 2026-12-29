@@ -3660,7 +3660,16 @@ function combineUnique(first, second) {
     const seen = new Set();
 
     return combined.filter(item => {
-      const signature = JSON.stringify(item);
+      const signature = JSON.stringify(item, (key, value) => {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return Object.keys(value).sort().reduce((sorted, key) => {
+      sorted[key] = value[key];
+      return sorted;
+    }, {});
+  }
+
+  return value;
+});
 
       if (seen.has(signature)) return false;
 
