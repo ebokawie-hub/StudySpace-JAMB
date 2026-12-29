@@ -65,10 +65,50 @@ function getStudentStorageKey(userId = null) {
 }
 
 function saveStudentBackup(data, label = "safety") {
-  const backupKey =
-    `${STORAGE_PREFIX}:backup:${label}:${Date.now()}`;
+  const backupPrefix =
+    `${STORAGE_PREFIX}:backup:${label}:`;
 
-  localStorage.setItem(backupKey, JSON.stringify(data));
+  const backupKey =
+    `${backupPrefix}${Date.now()}`;
+
+  try {
+    // Find previous backups for this category
+    const previousKeys = Object.keys(localStorage)
+      .filter(key => key.startsWith(backupPrefix))
+      .sort();
+
+    // Keep the newest existing backup before saving
+    previousKeys.slice(0, -1).forEach(key => {
+      localStorage.removeItem(key);
+    });
+
+    // Save the newest backup
+    localStorage.setItem(
+      backupKey,
+      JSON.stringify(data)
+    );
+
+    // Remove older backups after successful saving
+    Object.keys(localStorage)
+      .filter(key =>
+        key.startsWith(backupPrefix) &&
+        key !== backupKey
+      )
+      .forEach(key => {
+        localStorage.removeItem(key);
+      });
+
+    return true;
+
+  } catch (error) {
+    // A backup failure must never block progress restoration
+    console.warn(
+      "Student backup skipped. Existing progress is preserved:",
+      error
+    );
+
+    return false;
+  }
 }
 
 function readStudentStorage(userId = null) {
