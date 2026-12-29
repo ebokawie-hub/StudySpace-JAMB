@@ -9087,3 +9087,31 @@ body:not(.dark-theme) .streak-panel.awakening-3 > p {
     transition-duration: .01ms;
   }
 }
+/* WHITE THEME — QUICK ACTION CONTRAST */
+body:not(.dark-theme) .quick-list .btn.secondary {
+  background: #eeeaff;
+  color: #5143a8;
+  border: 1px solid #d3cbfa;
+  font-weight: 700;
+  opacity: 1;
+  filter: none;
+}
+
+body:not(.dark-theme) .quick-list .btn.secondary::after {
+  color: #6558d3;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  body:not(.dark-theme) .quick-list .btn.secondary:hover {
+    background: #e4deff;
+    color: #40328f;
+    border-color: #b8aaff;
+    transform: translateX(3px);
+  }
+}
+
+body:not(.dark-theme) .quick-list .btn.secondary:focus-visible {
+  outline: 3px solid rgba(101, 88, 211, .3);
+  outline-offset: 3px;
+}
