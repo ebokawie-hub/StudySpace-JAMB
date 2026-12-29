@@ -9115,3 +9115,17 @@ body:not(.dark-theme) .quick-list .btn.secondary:focus-visible {
   outline: 3px solid rgba(101, 88, 211, .3);
   outline-offset: 3px;
 }
+/* WHITE THEME — FORCE SECONDARY BUTTON READABILITY */
+body:not(.dark-theme) .quick-list button.btn.secondary {
+  color: #40328f !important;
+  -webkit-text-fill-color: #40328f !important;
+  opacity: 1 !important;
+  filter: none !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+body:not(.dark-theme) .quick-list button.btn.secondary::after {
+  color: #5143a8 !important;
+  opacity: 1 !important;
+}
